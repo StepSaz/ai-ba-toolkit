@@ -68,4 +68,4 @@ The smoke suite verifies downloads against their source signatures (malformed, e
 
 ## Deployment
 
-Dependency-free static site prepared for Netlify. Recommended production URL: `https://toolkit.sazanavets.cc/`. Deploy this folder as its own Netlify site, then add `toolkit.sazanavets.cc` as the custom domain; the portfolio at `sazanavets.cc` can link to it.
+Dependency-free static site deployed as its own Netlify project and reverse-proxied from the canonical production URL: `https://sazanavets.cc/toolkit`.

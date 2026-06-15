@@ -70,7 +70,7 @@ const checks = [
   ["reader has a render target and a next-step action", html.includes('id="reader-body"') && html.includes('id="next-step"')],
   ["language controls exist", html.includes('data-lang="en"') && html.includes('data-lang="ru"')],
   ["mobile menu control exists", html.includes('id="menu-toggle"')],
-  ["production subdomain documented", html.includes("toolkit.sazanavets.cc")],
+  ["canonical production path documented", html.includes("https://sazanavets.cc/toolkit")],
 
   // --- Chapter model + maturity statuses ---
   ["every Alpha chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],
