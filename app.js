@@ -147,7 +147,7 @@ const chapters = {
           { h: "Score the result", b: "Run the five checks in Check the Output. Decide whether to keep, change, or drop the workflow." }
         ] },
         { t: "prompt", title: "Init prompt (starter)", file: "init-workspace-prompt.md", body: INIT_PROMPT_EN },
-        { t: "prompt", title: "Meeting notes → BRD (workflow prompt)", file: "brd-template.md", body: WORKFLOW_PROMPT_EN },
+        { t: "prompt", title: "Meeting notes → BRD (workflow prompt)", file: "meeting-notes-to-brd-prompt-en.md", body: WORKFLOW_PROMPT_EN },
         { t: "note", h: "Why BRD first?", html: "The BRD is the artifact that genuinely flows from raw meeting notes — it is the first step of the measured workflow. User Stories are more atomic to validate, but they sit at the <em>end</em> of the chain (after research, PRD, and use cases). The full chain and the User Story template are in BA Workflows and Templates." }
       ]
     },
@@ -296,7 +296,7 @@ const chapters = {
           { h: "Оцени результат", b: "Прогони пять проверок из «Проверь результат». Реши: оставить, поменять или отказаться от воркфлоу." }
         ] },
         { t: "prompt", title: "Init-промпт (стартовый)", file: "init-workspace-prompt.md", body: INIT_PROMPT_RU },
-        { t: "prompt", title: "Заметки встречи → BRD (workflow-промпт)", file: "brd-template.md", body: WORKFLOW_PROMPT_RU },
+        { t: "prompt", title: "Заметки встречи → BRD (workflow-промпт)", file: "meeting-notes-to-brd-prompt-ru.md", body: WORKFLOW_PROMPT_RU },
         { t: "note", h: "Почему сначала BRD?", html: "BRD — это артефакт, который реально вырастает из сырых заметок встречи: это первый шаг измеренного воркфлоу. User Stories валидировать атомарнее, но они стоят в <em>конце</em> цепочки (после research, PRD и use cases). Полная цепочка и шаблон User Story — в «BA-воркфлоу» и «Шаблонах»." }
       ]
     },
@@ -567,7 +567,7 @@ const enterApp = (openNav) => {
   $("#cover").hidden = true;
   $("#app-shell").hidden = false;
   renderChapter();
-  if (openNav) openMenu();
+  if (openNav && window.matchMedia("(max-width: 860px)").matches) openMenu();
 };
 
 const showCover = () => {

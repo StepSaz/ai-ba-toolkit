@@ -19,6 +19,8 @@ const downloads = [
   "init-workspace-prompt.md",
   "context-template.md",
   "brd-template.md",
+  "meeting-notes-to-brd-prompt-en.md",
+  "meeting-notes-to-brd-prompt-ru.md",
   "formats.md",
   "alpha-scorecard.md"
 ];
@@ -51,6 +53,10 @@ const checks = [
   ["BRD template follows the canonical Alpha route", ["Executive Summary", "Business Objectives", "Problem Statement", "Success Criteria", "Next Steps"].every(text => downloadContent["brd-template.md"].includes(text))],
   ["BRD template keeps all nine sections in source order", inOrder(downloadContent["brd-template.md"], ["Executive Summary", "Business Objectives", "Problem Statement", "Proposed Solution", "Scope", "Stakeholders", "Success Criteria", "Assumptions and Constraints", "Next Steps"])],
   ["BRD template names meeting notes as its source", /meeting notes/i.test(downloadContent["brd-template.md"])],
+  ["workflow prompt downloads match their displayed language", [
+    ["meeting-notes-to-brd-prompt-en.md", "Read `context.md` and `formats.md` before you start.", "Paste your notes or transcript here."],
+    ["meeting-notes-to-brd-prompt-ru.md", "Сначала прочитай `context.md` и `formats.md`.", "Вставь сюда свои заметки или транскрипт."]
+  ].every(([file, start, end]) => downloadContent[file].includes(start) && downloadContent[file].includes(end))],
   ["context template stays minimal and indexed", downloadContent["context-template.md"].length < 1200 && ["## Goal", "## Scope", "## Key Constraints", "## Stakeholders", "## Current State"].every(text => downloadContent["context-template.md"].includes(text))],
   ["context template keeps decisions separate", downloadContent["context-template.md"].includes("decisions.md") && !downloadContent["context-template.md"].includes("## Decisions")],
   ["scorecard includes all five Alpha checks in order", inOrder(downloadContent["alpha-scorecard.md"], ["Time before vs now", "Correction iterations", "Review findings", "Context survival", "Team usability"])],
@@ -83,7 +89,8 @@ const checks = [
 
   // --- Interactions + persistence ---
   ["one-click copy is implemented", js.includes("navigator.clipboard.writeText")],
-  ["downloadable artifacts are linked", ["init-workspace-prompt.md", "brd-template.md", "alpha-scorecard.md", "context-template.md", "formats.md"].every(file => js.includes(`downloads/${file}`))],
+  ["downloadable artifacts are linked", ["init-workspace-prompt.md", "brd-template.md", "meeting-notes-to-brd-prompt-en.md", "meeting-notes-to-brd-prompt-ru.md", "alpha-scorecard.md", "context-template.md", "formats.md"].every(file => js.includes(file))],
+  ["Browse the map opens the overlay only on mobile", js.includes('openNav && window.matchMedia("(max-width: 860px)").matches')],
   ["language, current chapter, and completion persist", js.includes("playbook-lang") && js.includes("playbook-current") && js.includes("playbook-completed")],
 
   // --- Old generic content must be gone ---

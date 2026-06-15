@@ -39,6 +39,8 @@ Verified working artifacts under `downloads/`, each grounded in a real source:
 | `context-template.md` | the init prompt + `ai-context.md` system |
 | `formats.md` | the init prompt's `formats.md` block + `business-analysis-artifacts` |
 | `brd-template.md` | `business-analysis-artifacts/templates/brd.md`, canonical 9-section order |
+| `meeting-notes-to-brd-prompt-en.md` | the English Start Here workflow prompt |
+| `meeting-notes-to-brd-prompt-ru.md` | the Russian Start Here workflow prompt |
 | `alpha-scorecard.md` | the five checks from the product design |
 
 ## Source policy
