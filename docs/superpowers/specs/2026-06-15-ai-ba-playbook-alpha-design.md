@@ -195,11 +195,20 @@ Topics may include:
 - specifications as executable context;
 - reusable skills;
 - knowledge connectors and MCP;
-- Codex and Claude cross-review;
+- model-to-model consultation and cross-review: Codex can ask Claude, Gemini, or another model to challenge an idea, review an artifact, or inspect code;
+- role-based model routing: use one model to create, another to criticize, and a human to make the final decision;
 - Shapiro autonomy levels mapped to BA work;
 - agent design and evaluation.
 
 Alpha must not teach these as a complete system or claim mature evaluation capability.
+
+The model-to-model consultation pattern is concrete enough to appear in Alpha as a short field note, even though the broader Agentic BA chapter remains Coming Next. It should explicitly show that:
+
+- a primary agent can open or invoke another AI for an independent opinion;
+- a free or already-available model such as Gemini can be useful as a product critic;
+- Claude and Codex can review each other's work;
+- the second model receives a focused review prompt, not vague permission to redesign everything;
+- the human compares opinions and owns the decision.
 
 ### 9. Real Cases and Field Notes - Early Access
 
@@ -210,6 +219,7 @@ Initial cases:
 - PersonalOS: raw inputs and voice-driven work becoming durable context and actions;
 - Kesha: an autonomous content pipeline, dated experiments, weak evaluation tooling, and unlogged cost;
 - CV Hero: moving from prototype to deployed product, then finding a broken viral loop, early email gate, and missing analytics.
+- AI BA Playbook itself: Codex used Claude Opus for product/content review and Gemini as a skeptical product critic; Gemini challenged the first artifact and onboarding friction before implementation continued.
 
 Each case must state:
 
@@ -358,4 +368,3 @@ Before Alpha is presented as usable:
 5. Test the route in Russian and English.
 6. Confirm every quantitative or project claim against its source.
 7. Request content and design review from Claude Opus after implementation.
-

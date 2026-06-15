@@ -212,6 +212,8 @@ The bilingual content must:
 - present the `Meeting Notes -> BRD -> Research -> PRD -> Use Cases -> User Stories` workflow;
 - include the approximately `17.5 hours -> 5.75 hours` claim with a link to post 197;
 - show PersonalOS as a raw-input workflow;
+- include a concrete field note explaining that Codex can consult Claude or Gemini for an independent critique, with the primary agent creating, the second model reviewing, and the human making the final decision;
+- mention that Gemini can be a useful free product critic for promise, activation, scope, and drop-off;
 - provide honest Kesha and CV Hero field notes;
 - show Agentic BA only as Coming Next;
 - link source posts 89, 129, 156, 195, 197, 200, 238, 251, and 257 where relevant.
@@ -344,4 +346,3 @@ Address material findings, rerun verification, and report Claude usage.
 git add README.md index.html styles.css app.js tests/smoke.mjs downloads
 git commit -m "docs: document and verify Playbook alpha"
 ```
-
