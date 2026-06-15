@@ -4,6 +4,17 @@
 
 **Goal:** Replace the generic AI BA Toolkit with a bilingual early-access Playbook whose complete Start Here route turns meeting notes into a review-ready BRD using reusable project context.
 
+> **Addendum (2026-06-15) — implemented architecture.** The build is a cover (approved pixel-art
+> hero) + a learning **app-shell** (sidebar chapter nav with maturity statuses + progress, focused
+> 800px reader, mobile off-canvas menu), not a scrolling one-pager. `app.js` holds a chapter model
+> keyed by the IDs in Task 2 plus a small block render engine (lead/steps/prompt/pipeline/flow/
+> scorecard/cards/links/note/code). State (language, current chapter, completed chapters) persists
+> in `localStorage` (`playbook-lang`, `playbook-current`, `playbook-completed`). The smoke suite was
+> rewritten accordingly and download checks were strengthened to verify artifacts against their
+> source signatures. First artifact stays **BRD** (see spec addendum for the reasoning). Task steps
+> below remain the source of truth for content, downloads, and source links; only the page shape
+> changed from one-page to app-shell.
+
 **Architecture:** Keep the dependency-free static site and approved hero image. Move real reusable artifacts into downloadable Markdown files under `downloads/`, render concise bilingual chapter content from `app.js`, and use small vanilla-JavaScript helpers for language switching, copy buttons, disclosure controls, and navigation.
 
 **Tech Stack:** HTML5, CSS, vanilla JavaScript, Node.js smoke tests, Netlify static hosting

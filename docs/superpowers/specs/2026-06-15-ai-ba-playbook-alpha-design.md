@@ -3,6 +3,29 @@
 Date: 2026-06-15
 Status: approved direction, awaiting written-spec review
 
+> ## Addendum (2026-06-15) — landing → learning app, and first-artifact decision
+>
+> **UX decision (overrides the one-page IA below for the implemented build).** The long landing
+> page is a poor learning product. The approved dark Warsaw pixel-art hero is kept as a **cover /
+> entry page**. *Start Playbook* transitions into a utilitarian **learning app-shell**: a fixed
+> left sidebar (chapters, maturity statuses, progress, language) and a focused reader capped at
+> 800px; on mobile, a sticky top bar with an off-canvas menu and a clear next-step action.
+> Chapters are non-linear and one click away. `localStorage` persists language, current chapter,
+> and completed chapters. Prompts/templates are working blocks with one-click Copy and Download
+> .md; long content uses route/scorecard/flow components and disclosures. The dark theme, pixel-art
+> identity, fonts, and approved hero are retained; landing-style decorative bulk is removed inside
+> the reader. The IA sections below are preserved as the **chapter map** that the app-shell renders.
+>
+> **First artifact: BRD kept (not user stories).** Gemini (product critic) recommended User Stories
+> / a PRD slice as more atomic and easier to validate. Decision: keep **BRD**, because it is the
+> artifact that genuinely flows from raw meeting notes and is the *first* step of the measured
+> workflow (`Meeting Notes → BRD → Research → PRD → Use Cases → User Stories`); user stories sit at
+> the end of that chain and producing them straight from raw notes would contradict the Playbook's
+> own "garbage in, garbage out" lesson. Gemini's insight is honored by keeping the User Story
+> template + INVEST review checklist prominent in `formats.md` and showing the full chain in BA
+> Workflows. The route stays internally consistent: BRD is the produced Alpha artifact; the library
+> retains every other format.
+
 ## Product Definition
 
 AI BA Playbook: Alpha is an early-access, bilingual public playbook for working Business Analysts and Product Owners who already use AI but do so through disconnected chats, repeated context, and inconsistent outputs.
