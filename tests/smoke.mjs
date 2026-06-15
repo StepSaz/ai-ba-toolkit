@@ -14,15 +14,34 @@ const downloadContent = Object.fromEntries(downloads.map(file => [
   readFileSync(new URL(`../downloads/${file}`, import.meta.url), "utf8")
 ]));
 
+// True only if every needle appears, in the given order, inside haystack.
+const inOrder = (haystack, needles) => {
+  let cursor = -1;
+  return needles.every(needle => {
+    const next = haystack.indexOf(needle, cursor + 1);
+    if (next === -1) return false;
+    cursor = next;
+    return true;
+  });
+};
+
 const checks = [
   ["approved hero illustration exists", existsSync(new URL("../assets/hero-warsaw-office.png", import.meta.url))],
   ["all Alpha downloads exist", downloads.every(file => existsSync(new URL(`../downloads/${file}`, import.meta.url)))],
   ["Alpha downloads are not truncated", Object.values(downloadContent).every(text => text.length > 200)],
+  ["every download is real Markdown with an H1", Object.values(downloadContent).every(text => /^#\s+\S/m.test(text.trimStart()))],
   ["init prompt keeps project anchors", ["AGENTS.md", "CLAUDE.md", "formats.md", "INVEST"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
+  ["init prompt keeps the full 7-step skeleton and artifact folders", inOrder(downloadContent["init-workspace-prompt.md"], ["## Step 1", "## Step 2", "## Step 3", "## Step 4", "## Step 5", "## Step 6", "## Step 7"]) && ["artifacts/", "brd/", "prd/", "use-cases/", "user-stories/", "diagrams/"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
+  ["init prompt stays cross-tool portable", ["Codex", "Claude Code"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
   ["formats collection keeps verified artifact sections", ["## BRD", "## PRD", "## Use Case", "## User Story", "PlantUML", "Mermaid"].every(text => downloadContent["formats.md"].includes(text))],
+  ["formats collection keeps the BA artifact rules", ["No implementation details", "No test cases", "Given-When-Then", "INVEST"].every(text => downloadContent["formats.md"].includes(text))],
   ["BRD template follows the canonical Alpha route", ["Executive Summary", "Business Objectives", "Problem Statement", "Success Criteria", "Next Steps"].every(text => downloadContent["brd-template.md"].includes(text))],
+  ["BRD template keeps all nine sections in source order", inOrder(downloadContent["brd-template.md"], ["Executive Summary", "Business Objectives", "Problem Statement", "Proposed Solution", "Scope", "Stakeholders", "Success Criteria", "Assumptions and Constraints", "Next Steps"])],
+  ["BRD template names meeting notes as its source", /meeting notes/i.test(downloadContent["brd-template.md"])],
+  ["context template stays minimal and indexed", downloadContent["context-template.md"].length < 1200 && ["## Goal", "## Scope", "## Key Constraints", "## Stakeholders", "## Current State"].every(text => downloadContent["context-template.md"].includes(text))],
   ["context template keeps decisions separate", downloadContent["context-template.md"].includes("decisions.md") && !downloadContent["context-template.md"].includes("## Decisions")],
-  ["scorecard includes all five Alpha checks", ["Time before vs now", "Correction iterations", "Review findings", "Context survival", "Team usability"].every(text => downloadContent["alpha-scorecard.md"].includes(text))],
+  ["scorecard includes all five Alpha checks in order", inOrder(downloadContent["alpha-scorecard.md"], ["Time before vs now", "Correction iterations", "Review findings", "Context survival", "Team usability"])],
+  ["scorecard ends with a decision and adds no sixth check", downloadContent["alpha-scorecard.md"].includes("## Decision") && !downloadContent["alpha-scorecard.md"].includes("### 6.")],
   ["language controls exist", html.includes('data-lang="en"') && html.includes('data-lang="ru"')],
   ["core sections exist", ["workflows", "principles", "templates"].every(id => html.includes(`id="${id}"`))],
   ["English and Russian content exist", js.includes("Business analysis for systems") && js.includes("Бизнес-анализ для систем")],
