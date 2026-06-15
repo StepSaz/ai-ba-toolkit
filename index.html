@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI BA Toolkit — Stepan Sazanavets</title>
-  <meta name="description" content="Practical workflows, templates, and field notes for business analysts working with AI systems and agents.">
-  <meta property="og:title" content="AI BA Toolkit — Stepan Sazanavets">
-  <meta property="og:description" content="Practical workflows and templates for business analysts working with AI.">
+  <title>AI BA Playbook: Alpha — Stepan Sazanavets</title>
+  <meta name="description" content="An early-access, bilingual playbook for business analysts who already use AI: turn messy meeting notes into a review-ready BA artifact using reusable project context.">
+  <meta property="og:title" content="AI BA Playbook: Alpha — Stepan Sazanavets">
+  <meta property="og:description" content="Turn messy meeting notes into a review-ready BA artifact in one working session, using context you can reuse afterward.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://toolkit.sazanavets.cc/assets/hero-warsaw-office.png">
   <link rel="canonical" href="https://toolkit.sazanavets.cc/">
@@ -18,136 +18,74 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#workflows" data-i18n="skipLink">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="AI BA Toolkit home">
-      <span class="brand-mark" aria-hidden="true">◆</span>
-      <span>AI BA TOOLKIT</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#workflows" data-i18n="navWorkflows">Workflows</a>
-      <a href="#principles" data-i18n="navPrinciples">Principles</a>
-      <a href="#templates" data-i18n="navTemplates">Templates</a>
-    </nav>
-    <div class="language-switch" role="group" aria-label="Language">
+  <!-- COVER: approved dark Warsaw pixel-art hero, kept as the entry page -->
+  <section class="cover" id="cover">
+    <img class="cover-art" src="assets/hero-warsaw-office.png" alt="" width="1900" height="828">
+    <div class="cover-shade"></div>
+    <div class="cover-copy">
+      <p class="cover-utility">
+        <span class="status-badge" data-status="early-access" data-i18n="coverBadge">Early access</span>
+        <span data-i18n="coverUpdated">Updated Jun 2026</span>
+      </p>
+      <h1 data-i18n="coverTitle">AI BA Playbook: Alpha</h1>
+      <p class="cover-lead" data-i18n="coverLead">Turn messy meeting notes into a review-ready BA artifact in one working session, using context you can reuse afterward.</p>
+      <div class="cover-actions">
+        <button class="button button-primary" id="start-playbook" type="button" data-i18n="coverStart">Start Playbook</button>
+        <button class="button button-ghost" id="browse-map" type="button" data-i18n="coverBrowse">Browse the map</button>
+      </div>
+      <p class="cover-note" data-i18n="coverNote">Built from real product work, not prompt folklore. Honest about what is proven, experimental, or planned.</p>
+    </div>
+    <div class="cover-lang language-switch" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="ru" aria-pressed="false">RU</button>
     </div>
-  </header>
+  </section>
 
-  <main id="top">
-    <section class="hero">
-      <img class="hero-art" src="assets/hero-warsaw-office.png" alt="" width="1900" height="828">
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="utility" data-i18n="heroUtility">FIELD MANUAL / UPDATED JUN 2026</p>
-        <h1 data-i18n="heroTitle">Business analysis for systems that can think, act, and fail.</h1>
-        <p class="hero-lead" data-i18n="heroLead">Practical workflows, quality checks, and reusable artifacts for analysts working with AI products and coding agents.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#workflows" data-i18n="heroPrimary">Start with a workflow</a>
-          <a class="button button-ghost" href="#principles" data-i18n="heroSecondary">Read the principles</a>
-        </div>
-      </div>
-      <div class="hero-status">
-        <span class="status-light"></span>
-        <span data-i18n="heroStatus">Built from real product work, not prompt folklore</span>
-      </div>
-    </section>
+  <!-- APP SHELL: utilitarian learning reader -->
+  <div class="app-shell" id="app-shell" hidden>
+    <div class="mobile-bar">
+      <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="sidebar">
+        <span aria-hidden="true">☰</span> <span data-i18n="menu">Chapters</span>
+      </button>
+      <span class="mobile-title" id="mobile-title">AI BA PLAYBOOK</span>
+    </div>
 
-    <section class="thesis section-shell">
-      <p class="section-label" data-i18n="thesisLabel">THE SHIFT</p>
-      <div class="thesis-grid">
-        <h2 data-i18n="thesisTitle">AI does not remove analysis. It makes weak analysis expensive faster.</h2>
-        <div class="thesis-copy">
-          <p data-i18n="thesisBody">When agents can implement a vague idea in minutes, the analyst’s leverage moves upstream: framing the problem, layering context, defining observable behavior, and building review loops.</p>
-          <p class="accent-line" data-i18n="thesisAccent">Your specification is no longer just documentation. It is executable context.</p>
-        </div>
+    <aside class="sidebar" id="sidebar" aria-label="Playbook chapters">
+      <div class="sidebar-head">
+        <button class="brand" id="to-cover" type="button" aria-label="Back to cover">
+          <span class="brand-mark" aria-hidden="true">◆</span>
+          <span>AI BA PLAYBOOK</span>
+        </button>
+        <span class="status-badge" data-status="early-access" data-i18n="coverBadge">Early access</span>
       </div>
-    </section>
 
-    <section class="workflows section-shell" id="workflows">
-      <div class="section-heading">
-        <div>
-          <p class="section-label" data-i18n="workflowsLabel">USE IT MONDAY MORNING</p>
-          <h2 data-i18n="workflowsTitle">Five workflows that survive contact with real work</h2>
-        </div>
-        <p data-i18n="workflowsIntro">Each workflow ends with an artifact a team can review, test, or implement.</p>
+      <div class="progress" aria-hidden="true">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <p class="progress-label" id="progress-label"></p>
       </div>
-      <div class="workflow-list" id="workflow-list"></div>
-    </section>
 
-    <section class="principles" id="principles">
-      <div class="section-shell principles-inner">
-        <div class="principles-intro">
-          <p class="section-label" data-i18n="principlesLabel">QUALITY GATES</p>
-          <h2 data-i18n="principlesTitle">AI-aware requirements are different</h2>
-          <p data-i18n="principlesIntro">For an AI feature, “the system returns the correct answer” is not testable enough. These are baseline requirements, not optional polish.</p>
-        </div>
-        <div class="principle-grid" id="principle-grid"></div>
-      </div>
-    </section>
+      <nav class="chapter-nav" id="chapter-nav" aria-label="Chapters"></nav>
 
-    <section class="templates section-shell" id="templates">
-      <div class="section-heading">
-        <div>
-          <p class="section-label" data-i18n="templatesLabel">ARTIFACTS</p>
-          <h2 data-i18n="templatesTitle">Reusable starting points</h2>
+      <div class="sidebar-foot">
+        <div class="language-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
         </div>
-        <p data-i18n="templatesIntro">The first release is deliberately focused. More practical templates will be added as they prove useful in real projects.</p>
+        <a class="sidebar-link" href="https://t.me/psyreq" target="_blank" rel="noreferrer">@psyreq</a>
       </div>
-      <div class="template-rail" id="template-rail"></div>
-    </section>
+    </aside>
 
-    <section class="agentic section-shell">
-      <div class="agentic-card">
-        <div class="agentic-visual" aria-hidden="true">
-          <span class="node node-a">SPEC</span>
-          <span class="node node-b">AGENT</span>
-          <span class="node node-c">EVAL</span>
-          <span class="node node-d">HUMAN</span>
-          <svg viewBox="0 0 500 320" role="presentation">
-            <path d="M110 80 C220 20 280 70 375 75 M105 90 C120 180 180 230 260 245 M380 90 C390 180 350 230 275 250 M130 90 C230 145 280 145 365 90" />
-          </svg>
-        </div>
-        <div class="agentic-copy">
-          <p class="section-label" data-i18n="agenticLabel">AGENTIC BA</p>
-          <h2 data-i18n="agenticTitle">Design the loop, not just the prompt</h2>
-          <p data-i18n="agenticBody">Useful agents need a bounded objective, layered instructions, the right tools, permission rules, observable traces, evaluation criteria, and a clear human decision point.</p>
-          <ul id="agentic-list"></ul>
-        </div>
-      </div>
-    </section>
+    <div class="scrim" id="scrim" hidden></div>
 
-    <section class="cases section-shell">
-      <div class="section-heading">
-        <div>
-          <p class="section-label" data-i18n="casesLabel">FIELD NOTES</p>
-          <h2 data-i18n="casesTitle">Lessons from systems I actually built</h2>
-        </div>
-      </div>
-      <div class="case-grid" id="case-grid"></div>
-    </section>
+    <main class="reader" id="reader" tabindex="-1">
+      <article class="reader-body" id="reader-body"></article>
+      <footer class="reader-foot">
+        <button class="button button-ghost" id="prev-step" type="button" hidden></button>
+        <button class="button button-primary" id="next-step" type="button"></button>
+      </footer>
+    </main>
+  </div>
 
-    <section class="closing section-shell">
-      <div>
-        <p class="section-label" data-i18n="closingLabel">KEEP IN TOUCH</p>
-        <h2 data-i18n="closingTitle">This toolkit grows through practice.</h2>
-        <div class="closing-author">
-          <img class="closing-avatar" src="assets/psyreq-avatar.jpg" alt="Stepan Sazanavets — @psyreq" width="56" height="56">
-          <p data-i18n="closingBody">I am Stepan Sazanavets, a Senior Business Analyst and AI consultant building products with AI-assisted development.</p>
-        </div>
-      </div>
-      <div class="closing-actions">
-        <a class="button button-primary" href="https://sazanavets.cc/" data-i18n="closingPortfolio">Open my portfolio</a>
-        <a class="button button-ghost" href="https://t.me/psyreq" target="_blank" rel="noreferrer" data-i18n="closingTelegram">Telegram channel</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>© 2026 STEPAN SAZANAVETS</span>
-    <span data-i18n="footer">A living field manual for AI-enabled analysis.</span>
-  </footer>
   <script src="app.js"></script>
 </body>
 </html>

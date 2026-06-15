@@ -2,6 +2,19 @@ import { readFileSync, existsSync } from "node:fs";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const js = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+
+const chapterIds = [
+  "start-here",
+  "workspace",
+  "feed-real-work",
+  "ba-workflows",
+  "templates",
+  "check-output",
+  "agentic-ba",
+  "real-cases",
+  "resources"
+];
 const downloads = [
   "init-workspace-prompt.md",
   "context-template.md",
@@ -42,11 +55,42 @@ const checks = [
   ["context template keeps decisions separate", downloadContent["context-template.md"].includes("decisions.md") && !downloadContent["context-template.md"].includes("## Decisions")],
   ["scorecard includes all five Alpha checks in order", inOrder(downloadContent["alpha-scorecard.md"], ["Time before vs now", "Correction iterations", "Review findings", "Context survival", "Team usability"])],
   ["scorecard ends with a decision and adds no sixth check", downloadContent["alpha-scorecard.md"].includes("## Decision") && !downloadContent["alpha-scorecard.md"].includes("### 6.")],
+
+  // --- App shell: cover + learning reader ---
+  ["Playbook brand is present", html.includes("AI BA PLAYBOOK")],
+  ["approved pixel-art cover is retained as the entry page", html.includes('id="cover"') && html.includes("assets/hero-warsaw-office.png")],
+  ["cover has a Start Playbook entry control", html.includes('id="start-playbook"')],
+  ["app shell, sidebar nav, and focused reader exist", html.includes('id="app-shell"') && html.includes('id="chapter-nav"') && html.includes('id="reader"')],
+  ["reader has a render target and a next-step action", html.includes('id="reader-body"') && html.includes('id="next-step"')],
   ["language controls exist", html.includes('data-lang="en"') && html.includes('data-lang="ru"')],
-  ["core sections exist", ["workflows", "principles", "templates"].every(id => html.includes(`id="${id}"`))],
-  ["English and Russian content exist", js.includes("Business analysis for systems") && js.includes("Бизнес-анализ для систем")],
-  ["language preference persists", js.includes("localStorage.setItem")],
-  ["production subdomain documented", html.includes("toolkit.sazanavets.cc")]
+  ["mobile menu control exists", html.includes('id="menu-toggle"')],
+  ["production subdomain documented", html.includes("toolkit.sazanavets.cc")],
+
+  // --- Chapter model + maturity statuses ---
+  ["every Alpha chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],
+  ["all three maturity statuses are used", ["works-now", "early-access", "coming-next"].every(status => js.includes(status))],
+  ["chapters are reachable non-linearly from the nav", js.includes("chapter-nav") && js.includes("data-goto")],
+
+  // --- Truthful, sourced bilingual content ---
+  ["the alpha promise and name are present", js.includes("AI BA Playbook: Alpha")],
+  ["measured BA workflow is quoted with both numbers", js.includes("17.5") && js.includes("5.75")],
+  ["the real BA workflow chain is shown", ["BRD", "PRD", "Use Cases", "User Stories"].every(stage => js.includes(stage))],
+  ["PersonalOS raw-input pipeline is present", js.includes("PersonalOS") && js.includes("transcription")],
+  ["meeting notes route exists in both languages", js.includes("meeting notes") && js.includes("заметки")],
+  ["model-to-model consultation field note is present", js.includes("Gemini") && js.includes("Codex") && js.includes("Claude")],
+  ["honest field cases are present", js.includes("Kesha") && js.includes("CV Hero")],
+  ["required source posts are linked", ["89", "129", "156", "195", "197", "200", "238", "251", "257"].every(id => js.includes(`t.me/psyreq/${id}`))],
+
+  // --- Interactions + persistence ---
+  ["one-click copy is implemented", js.includes("navigator.clipboard.writeText")],
+  ["downloadable artifacts are linked", ["init-workspace-prompt.md", "brd-template.md", "alpha-scorecard.md", "context-template.md", "formats.md"].every(file => js.includes(`downloads/${file}`))],
+  ["language, current chapter, and completion persist", js.includes("playbook-lang") && js.includes("playbook-current") && js.includes("playbook-completed")],
+
+  // --- Old generic content must be gone ---
+  ["generic invented content is removed", ["Frame before prompting", "OBS-01", "Five workflows that survive", "Business analysis for systems"].every(text => !js.includes(text))],
+
+  // --- Visual system for the Playbook reader ---
+  ["Playbook component styles exist", [".status-badge", ".app-shell", ".prompt-card", ".copy-button", ".scorecard", ".pipeline"].every(selector => css.includes(selector))]
 ];
 
 const failed = checks.filter(([, result]) => !result);
