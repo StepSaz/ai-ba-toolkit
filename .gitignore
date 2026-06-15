@@ -1,0 +1,6 @@
+# Local Netlify folder
+.netlify
+
+# Local QA / browser-automation artifacts
+.playwright-cli
+output
