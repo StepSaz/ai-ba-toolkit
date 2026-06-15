@@ -1,10 +1,10 @@
 # Project Context
 
-Keep this file short: one or two pages. Move detailed research, architecture, and meeting notes into separate files.
+Keep this file short: one or two pages. Store decisions in `decisions.md` and move detailed notes or research into separate files.
 
 ## Goal
 
-What are we trying to achieve, for whom, and why?
+Describe the project goal in one paragraph, two or three sentences maximum.
 
 ## Scope
 
@@ -13,36 +13,14 @@ What are we trying to achieve, for whom, and why?
 
 ## Key Constraints
 
-- Business:
-- Technical:
-- Security or compliance:
-- Time or budget:
+- Constraint:
 
 ## Stakeholders
 
-- Role / name / what they care about:
-
-## Decisions
-
-- Confirmed decisions:
-- Open decisions:
+- Role - name - what they care about:
 
 ## Current State
 
-- Done:
+- What's done:
 - In progress:
 - Next:
-
-## Source Material
-
-- Meeting notes:
-- Research:
-- Existing artifacts:
-
-## Working Rules
-
-- Ask before assuming missing business facts.
-- Use the project's artifact formats.
-- Keep implementation details out of BA artifacts unless explicitly requested.
-- After a significant session, propose updates to this file and the decisions log.
-

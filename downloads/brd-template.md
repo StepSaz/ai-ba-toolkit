@@ -1,46 +1,43 @@
-# [Project/Feature Name] — Business Requirements Document
+# BRD (Business Requirements Document)
+
+Use these sections in this order:
 
 ## 1. Executive Summary
-[2-3 параграфа: что, почему, ожидаемый эффект]
 
-## 2. Business Context & Problem Statement
-[Текущая ситуация, pain points, возможность]
+Summarize the initiative, the problem, and the intended business outcome.
 
-## 3. Stakeholders
-| Role | Name/Team | Interest |
-|------|-----------|----------|
-| ... | ... | ... |
+## 2. Business Objectives
 
-## 4. Business Requirements
-### BR-001: [Название требования]
-- **Description:** [Что нужно]
-- **Priority:** Must / Should / Could
-- **Rationale:** [Почему важно]
-- **Success Metric:** [Как измеряем]
+State the business objectives this initiative must support.
 
-## 5. Functional Requirements
-[Сгруппировано по feature area или user flow]
+## 3. Problem Statement
 
-## 6. Non-Functional Requirements
-**Для AI-систем обязательно:**
-- Latency SLA (TTFT, TPS targets at p50/p95/p99)
-- Cost per inference (budget per request/session)
-- Model serving uptime SLA
-- Data privacy для промтов и training data
-- Bias/fairness considerations если применимо
+Describe the current problem and its impact.
 
-## 7. Data Requirements
-**Для AI:** training data, vector store contents, prompt templates, evaluation datasets, PII handling в промтах
+## 4. Proposed Solution
 
-## 8. Integration Points
-[External systems, APIs, third-party services]
+Describe the proposed solution at a high level only.
 
-## 9. Constraints & Assumptions
+## 5. Scope
 
-## 10. Risks & Mitigations
-**AI-специфичные риски:** model hallucination, prompt injection, vendor lock-in, cost overruns, prompt regression при обновлениях модели
+- In scope:
+- Out of scope:
 
-## 11. Success Criteria & KPIs
+## 6. Stakeholders
 
-## 12. Appendix
-[Diagrams, glossary, references]
+- Role - name - what they care about:
+
+## 7. Success Criteria
+
+- Measurable criterion:
+
+## 8. Assumptions and Constraints
+
+- Assumption:
+- Constraint:
+
+## 9. Next Steps
+
+- Next action:
+
+Source for BRD: meeting notes, voice memos, or an initial stakeholder discussion.
