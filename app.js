@@ -1,6 +1,6 @@
 "use strict";
 
-/* AI BA Playbook: Alpha — utilitarian learning app-shell.
+/* AI BA Playbook — utilitarian learning app-shell.
    Cover (approved pixel-art hero) -> focused chapter reader.
    Dependency-free. State (language, current chapter, completed) lives in localStorage. */
 
@@ -8,7 +8,7 @@ const KEY_LANG = "playbook-lang";
 const KEY_CURRENT = "playbook-current";
 const KEY_COMPLETED = "playbook-completed";
 
-// Maturity status per chapter — single source of truth, honest about Alpha.
+// Maturity status per chapter — single source of truth, honest about readiness.
 const STATUS = {
   "start-here": "works-now",
   "workspace": "early-access",
@@ -23,16 +23,16 @@ const STATUS = {
 
 const UI = {
   en: {
-    coverBadge: "Early access",
+    coverBadge: "Alpha 0.1",
     coverUpdated: "Updated Jun 2026",
-    coverTitle: "AI BA Playbook: Alpha",
+    coverTitle: "AI BA Playbook",
     coverLead: "Turn messy meeting notes into a review-ready BA artifact in one working session, using context you can reuse afterward.",
     coverStart: "Start Playbook",
     coverResume: "Resume Playbook",
     coverBrowse: "Browse the map",
     coverNote: "Built from real product work, not prompt folklore. Honest about what is proven, experimental, or planned.",
     menu: "Chapters",
-    status: { "works-now": "Works now", "early-access": "Early access", "coming-next": "Coming next" },
+    status: { "works-now": "Works now", "early-access": "Draft", "coming-next": "Coming next" },
     copy: "Copy",
     copied: "Copied",
     download: "Download .md",
@@ -42,16 +42,16 @@ const UI = {
     progress: (done, total) => `${done} of ${total} chapters done`
   },
   ru: {
-    coverBadge: "Ранний доступ",
+    coverBadge: "Alpha 0.1",
     coverUpdated: "Обновлено в июне 2026",
-    coverTitle: "AI BA Playbook: Alpha",
+    coverTitle: "AI BA Playbook",
     coverLead: "Превратите сырые заметки со встречи в готовый к ревью BA-артефакт за одну рабочую сессию — на контексте, который потом переиспользуете.",
     coverStart: "Начать Playbook",
     coverResume: "Продолжить Playbook",
     coverBrowse: "Открыть карту",
     coverNote: "Собрано из реальной продуктовой работы, а не из мифов о промптах. Честно про то, что проверено, что в эксперименте, а что только в планах.",
     menu: "Главы",
-    status: { "works-now": "Работает", "early-access": "Ранний доступ", "coming-next": "В планах" },
+    status: { "works-now": "Работает", "early-access": "Черновик", "coming-next": "В планах" },
     copy: "Копировать",
     copied: "Скопировано",
     download: "Скачать .md",
@@ -186,7 +186,7 @@ const chapters = {
           "project context update (context.md, decisions.md)",
           "BA artifact or next action"
         ] },
-        { t: "note", h: "Alpha honesty:", html: "Meeting notes or an existing transcript are fully supported today — that is the route in Start Here. Voice notes, recorded meetings, video, and PDF are real PersonalOS workflows, but they stay <em>early access</em> here until the instructions are independently testable." },
+        { t: "note", h: "Alpha 0.1 honesty:", html: "Meeting notes or an existing transcript are fully supported today — that is the route in Start Here. Voice notes, recorded meetings, video, and PDF are real PersonalOS workflows, but they stay <em>draft material</em> here until the instructions are independently testable." },
         { t: "p", html: "The unlock is treating text as the interface: once your standards live in Markdown files, even a bot built next to that folder inherits your voice and rules for free." }
       ]
     },
@@ -335,7 +335,7 @@ const chapters = {
           "обновление контекста проекта (context.md, decisions.md)",
           "BA-артефакт или следующее действие"
         ] },
-        { t: "note", h: "Честно про Alpha:", html: "Заметки встречи или готовый транскрипт поддержаны полностью — это и есть маршрут в «Начни здесь». Голосовые заметки, записи встреч, видео и PDF — это реальные воркфлоу PersonalOS, но здесь они остаются в <em>раннем доступе</em>, пока инструкции нельзя проверить независимо." },
+        { t: "note", h: "Честно про Alpha 0.1:", html: "Заметки встречи или готовый транскрипт поддержаны полностью — это и есть маршрут в «Начни здесь». Голосовые заметки, записи встреч, видео и PDF — это реальные воркфлоу PersonalOS, но здесь они остаются <em>черновым материалом</em>, пока инструкции нельзя проверить независимо." },
         { t: "p", html: "Главный разлом — относиться к тексту как к интерфейсу: когда твои стандарты лежат в Markdown-файлах, даже бот рядом с этой папкой бесплатно наследует твой голос и правила." }
       ]
     },

@@ -78,7 +78,7 @@ const checks = [
   ["chapters are reachable non-linearly from the nav", js.includes("chapter-nav") && js.includes("data-goto")],
 
   // --- Truthful, sourced bilingual content ---
-  ["the alpha promise and name are present", js.includes("AI BA Playbook: Alpha")],
+  ["the product name and alpha version are present", js.includes("AI BA Playbook") && js.includes("Alpha 0.1")],
   ["measured BA workflow is quoted with both numbers", js.includes("17.5") && js.includes("5.75")],
   ["the real BA workflow chain is shown", ["BRD", "PRD", "Use Cases", "User Stories"].every(stage => js.includes(stage))],
   ["PersonalOS raw-input pipeline is present", js.includes("PersonalOS") && js.includes("transcription")],

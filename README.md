@@ -1,6 +1,6 @@
-# AI BA Playbook: Alpha
+# AI BA Playbook
 
-An early-access, bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
+Alpha 0.1 of a bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
 
 It shows Stepan Sazanavets' real working system through copyable artifacts, a measured workflow, and honest field notes — not a finished methodology.
 
@@ -23,10 +23,10 @@ One complete route, finishable in a 60–90 minute sitting:
 
 Gemini, used as a product critic, argued for User Stories / a PRD slice as the first artifact because they are more atomic and easier to validate. We kept **BRD** because it is the artifact that genuinely flows from raw meeting notes — it is the *first* step of Stepan's measured workflow (`Meeting Notes → BRD → Research → PRD → Use Cases → User Stories`). User stories sit at the *end* of that chain; producing them straight from raw notes would skip the real workflow and contradict the "garbage in, garbage out" lesson the Playbook teaches. Gemini's point is honored by keeping the User Story template + INVEST review checklist prominent in the library (inside `formats.md`) and showing the full chain in **BA Workflows**.
 
-## Chapter maturity (honest Alpha status)
+## Chapter maturity
 
 - **Works now:** Start Here, AI-Aware Templates, Check the Output, Resources
-- **Early access:** Build Your AI Workspace, Feed It Real Work, BA Workflows, Real Cases
+- **Draft:** Build Your AI Workspace, Feed It Real Work, BA Workflows, Real Cases
 - **Coming next:** Agentic BA (direction only — no claim of mature evaluation capability)
 
 ## Downloads
