@@ -4,72 +4,63 @@ Rules that apply to every artifact:
 - No implementation details in BA artifacts. Implementation is for engineers.
 - No test cases inside user stories. Test cases are a separate step.
 - Use Given-When-Then for acceptance criteria where it fits.
-- Always include at least one non-functional requirement per user story.
+- NFRs belong at the PRD slice level (Non-functional requirements section) or in a shared Definition of Done. User stories may reference a relevant global NFR constraint when it directly affects acceptance criteria; do not invent one per story.
+- Keep traceability to source notes, context, decisions, or the prior approved artifact.
 
 ---
 
-## BRD (Business Requirements Document)
+## Intermediate Notes
+
+Use this as the first structured layer after raw meeting notes, voice memos, transcripts, or workshop notes.
 
 Sections, in this order:
 
-1. Executive Summary
-2. Business Objectives
-3. Problem Statement
-4. Proposed Solution (high-level only)
-5. Scope (In / Out)
-6. Stakeholders
-7. Success Criteria
-8. Assumptions and Constraints
-9. Next Steps
+1. Facts from source
+2. Decisions
+3. Assumptions
+4. Contradictions
+5. Open questions
+6. Risks
+7. Scope candidates
+8. Candidate requirements
+9. Suggested decisions.md updates
 
-Source for BRD: meeting notes, voice memos, initial stakeholder discussion.
+Rules:
+- Do not resolve contradictions silently.
+- Mark assumptions explicitly.
+- Keep facts separate from interpretations.
+- Do not write the final product artifact yet.
+
+Source for Intermediate Notes: raw notes, transcripts, voice memo transcripts, workshop notes, context.md, decisions.md.
 
 ---
 
 ## PRD (Product Requirements Document)
 
+For the Early Access route, produce a compact PRD slice for one useful product increment.
+
 Sections, in this order:
 
-1. Product Overview
-   - Vision statement
-   - Target users
-   - Key value proposition
-2. User Personas (2–3 primary)
-   - Name, role
-   - Goals & motivations
-   - Pain points
-   - How the product helps
-3. User Journey Map
-   - Key touchpoints
-   - Actions at each stage
-   - Emotions / pain points
-4. Features (detailed, per feature)
-   - Name and description
-   - User benefit
-   - Acceptance criteria (high-level)
-   - Priority (MoSCoW)
-   - Dependencies
-5. User Flows
-   - Happy path for primary scenarios
-   - Alternative flows
-   - Error handling
-6. Non-Functional Requirements
-   - Performance
-   - Security
-   - Scalability
-   - Usability
-7. Technical Considerations
-   - Integrations
-   - Constraints
-   - Suggested approach (high-level)
-8. Success Metrics
-   - KPIs
-   - How they'll be measured
-9. Implementation Phases
-   - MVP scope
-   - Phase 2, 3 …
+1. Product overview
+2. Target users
+3. Problem
+4. Key value
+5. MVP scope
+6. Out of scope
+7. Feature requirements
+8. Non-functional requirements (global constraints: performance, security, compliance, reliability; stories reference them when relevant)
+9. Dependencies
+10. Success metrics
+11. Open questions before build
+12. Traceability notes
 
-Source for PRD: BRD + research findings.
+Rules:
+- Source the PRD from intermediate notes plus confirmed research.
+- Keep implementation details out.
+- Do not close open questions by guessing.
+- Keep the slice small enough for review in one pass.
+
+Source for PRD: intermediate notes, confirmed decisions, research findings.
 
 ---
 
@@ -91,7 +82,8 @@ For each use case include:
 Rules:
 - Steps must be atomic.
 - No implementation details.
-- Focus on actor–system interaction.
+- Focus on actor-system interaction.
+- Use only after the PRD slice is stable enough to need flow detail.
 
 ---
 
@@ -101,7 +93,7 @@ Rules:
 **Title:** [Action] as [Role] to [Benefit]
 
 **Description:**
-Brief context (2–3 sentences max):
+Brief context (2-3 sentences max):
 - Who is the user
 - What they want to achieve
 - Why it matters
@@ -112,10 +104,8 @@ Functional:
 - [ ] Given [context] When [action] Then [outcome]
 - [ ] ...
 
-Non-Functional:
-- [ ] Performance: [specific metric]
-- [ ] Security: [specific requirement]
-- [ ] Usability: [specific guideline]
+NFR reference (optional - only when a global PRD constraint directly affects this story):
+- [ ] [Relevant NFR from PRD Non-functional requirements]
 
 **Edge Cases:**
 - What if [scenario]?
@@ -131,8 +121,10 @@ Non-Functional:
 Rules:
 - NO implementation details.
 - NO test cases.
-- Each story independently deliverable.
+- Each story independently deliverable where possible.
 - Verify against INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable.
+
+Source for User Stories: reviewed PRD slice plus intermediate notes for traceability.
 
 ---
 

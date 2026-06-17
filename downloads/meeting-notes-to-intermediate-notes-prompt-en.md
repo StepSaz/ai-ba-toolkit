@@ -1,0 +1,44 @@
+# Meeting Notes to Intermediate Notes Prompt
+
+Use this as the first Early Access workflow step. The goal is not to write the final artifact yet. The goal is to turn messy source material into a source-grounded working layer.
+
+---
+
+Read `context.md`, `decisions.md`, and `formats.md` before you start.
+
+I am pasting raw meeting notes or a transcript below. Convert them into intermediate notes.
+
+Rules:
+- Use only the source material and the reusable project context.
+- Do not invent answers, names, dates, metrics, or decisions.
+- Preserve contradictions instead of resolving them silently.
+- Mark assumptions explicitly.
+- Keep the output structured enough that a second model can use it without reading the whole transcript again.
+- When a fact has a clear source in the notes (speaker name, timestamp, or a direct quote), add a lightweight anchor in parentheses, e.g. (Аня), ("200 tickets per week"), (see slide 3). Skip anchors for obvious context or widely shared statements.
+
+Output format:
+
+1. `Facts from source`
+   - Concrete statements supported by the notes.
+2. `Decisions`
+   - Things the team actually settled.
+3. `Assumptions`
+   - Things that appear likely but were not confirmed.
+4. `Contradictions`
+   - Conflicting statements, unclear boundaries, or competing interpretations.
+5. `Open questions`
+   - Questions a BA should ask before locking scope.
+6. `Risks`
+   - Product, operational, legal, UX, analytics, or delivery risks.
+7. `Scope candidates`
+   - Possible MVP items and possible later items.
+8. `Candidate requirements`
+   - Early requirement statements, still traceable to the notes.
+9. `Suggested decisions.md updates`
+   - One-line decisions only. Do not update files silently.
+
+**Human checkpoint before Step 2 (PRD Slice):**
+After reviewing the output above, stop before running the next prompt. Read the Contradictions and Open questions sections. For each open item: decide whether to discuss it with stakeholders, record a provisional decision, or mark it explicitly as "remains open - do not resolve in PRD." Update `decisions.md` with anything you settled. Only then run the Intermediate Notes → PRD Slice prompt.
+
+===== PASTE MEETING NOTES OR TRANSCRIPT BELOW =====
+<paste your notes or transcript here>

@@ -1,5 +1,7 @@
 # AI BA Toolkit Implementation Plan
 
+> ARCHIVED: this early toolkit brochure plan is superseded by `2026-06-15-ai-ba-playbook-alpha.md` and the AI BA Playbook Alpha product direction. Keep it only as historical context; do not use it as the current implementation plan.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Build a polished bilingual public toolkit that demonstrates practical AI-enabled business analysis.
