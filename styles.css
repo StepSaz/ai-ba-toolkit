@@ -42,10 +42,8 @@ h1, h2, h3 { margin-top: 0; }
   text-transform: uppercase;
   white-space: nowrap;
 }
-.status-badge[data-status="works-now"] { color: var(--lime); border-color: rgba(197,255,72,.4); }
 .status-badge[data-status="early-access"] { color: var(--amber); border-color: rgba(255,194,108,.4); }
-.status-badge[data-status="draft"] { color: var(--amber); border-color: rgba(255,194,108,.4); }
-.status-badge[data-status="coming-next"] { color: var(--muted); }
+.status-badge[data-status="to-be-delivered"] { color: var(--amber); border-color: rgba(255,194,108,.4); }
 
 .button {
   display: inline-flex;

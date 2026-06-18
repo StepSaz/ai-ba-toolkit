@@ -207,7 +207,7 @@ For each use case include:
 Rules:
 - Steps must be atomic.
 - No implementation details.
-- Focus on actor–system interaction.
+- Focus on actor-system interaction.
 
 ---
 
@@ -217,7 +217,7 @@ Rules:
 **Title:** [Action] as [Role] to [Benefit]
 
 **Description:**
-Brief context (2–3 sentences max):
+Brief context (2-3 sentences max):
 - Who is the user
 - What they want to achieve
 - Why it matters

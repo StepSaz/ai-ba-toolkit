@@ -1,6 +1,6 @@
 "use strict";
 
-/* AI BA Playbook - utilitarian learning app-shell.
+/* AI BA/PO Playbook - utilitarian learning app-shell.
    Cover (approved pixel-art hero) -> focused chapter reader.
    Dependency-free. State (language, current chapter, completed) lives in localStorage. */
 
@@ -10,30 +10,30 @@ const KEY_COMPLETED = "playbook-completed";
 
 // Maturity status per chapter - single source of truth, honest about readiness.
 const STATUS = {
-  "start-here": "works-now",
-  "workspace": "works-now",
-  "feed-real-work": "draft",
-  "ba-workflows": "draft",
-  "templates": "works-now",
-  "check-output": "works-now",
-  "agentic-ba": "coming-next",
-  "real-cases": "draft",
-  "resources": "works-now"
+  "start-here": "available",
+  "workspace": "available",
+  "feed-real-work": "available",
+  "ba-workflows": "available",
+  "templates": "available",
+  "check-output": "available",
+  "agentic-ba": "to-be-delivered",
+  "real-cases": "available",
+  "resources": "available"
 };
 
 const UI = {
   en: {
     coverBadge: "Early Access · v0.1",
     coverUpdated: "Updated Jun 2026",
-    coverTitle: "AI BA Playbook",
-    coverLead: "Messy meeting notes to intermediate notes, a PRD slice, and user stories - in one sitting, on context you reuse.",
+    coverTitle: "AI BA/PO Playbook",
+    coverLead: "BA/PO artifacts in one working session - plus project context that stays: update the PRD, add new stories, and stop starting from scratch.",
     coverStart: "Start Playbook",
     coverResume: "Resume Playbook",
     coverBrowse: "Browse chapters",
-    coverNote: "Built from real product work, not prompt folklore. Honest about what is proven, experimental, or planned.",
+    coverNote: "Start with the hard part: create an AI-ready project, put context in files, and get the first working artifact set. Keep growing it instead of rebuilding each new chat.",
     feedback: "Early access - report an issue",
     menu: "Chapters",
-    status: { "works-now": "Works now", "draft": "Draft", "coming-next": "Coming next" },
+    status: { "to-be-delivered": "to be delivered" },
     copy: "Copy",
     copied: "Copied",
     download: "Download .md",
@@ -48,15 +48,15 @@ const UI = {
   ru: {
     coverBadge: "Early Access · v0.1",
     coverUpdated: "Обновлено в июне 2026",
-    coverTitle: "AI BA Playbook",
-    coverLead: "Сырые заметки встречи - в промежуточные заметки, PRD-срез и user stories за одну сессию, на контексте, который переиспользуешь.",
+    coverTitle: "AI BA/PO Playbook",
+    coverLead: "BA/PO-артефакты за одну сессию - и контекст проекта, который остаётся: обновляешь PRD, добавляешь новые stories, а не начинаешь каждый раз заново.",
     coverStart: "Начать Playbook",
     coverResume: "Продолжить Playbook",
     coverBrowse: "Открыть главы",
-    coverNote: "Собрано из реальной продуктовой работы, а не из мифов о промптах. Честно про то, что проверено, что в эксперименте, а что только в планах.",
+    coverNote: "Начинаем с самого сложного: заводим AI-ready проект, кладём контекст в файлы и получаем первый рабочий набор артефактов. Дальше это можно развивать, а не пересобирать в каждом новом чате.",
     feedback: "Ранний доступ - сообщить о проблеме",
     menu: "Главы",
-    status: { "works-now": "Работает", "draft": "Черновик", "coming-next": "В планах" },
+    status: { "to-be-delivered": "to be delivered" },
     copy: "Копировать",
     copied: "Скопировано",
     download: "Скачать .md",
@@ -253,7 +253,7 @@ const chapters = {
     "start-here": {
       title: "Start here - the route",
       blocks: [
-        { t: "lead", html: "One complete route you can finish in a 60–90 minute sitting: create an AI-ready project, add real meeting notes or a transcript, turn them into intermediate notes, then produce a PRD slice and user stories." },
+        { t: "lead", html: "One complete route you can finish in a 60-90 minute sitting: create an AI-ready project, add real meeting notes or a transcript, turn them into intermediate notes, then produce a PRD slice and user stories." },
         { t: "note", h: "Before you start:", html: "Three things. <strong>A capable model</strong> - a paid Claude or OpenAI plan, or API credits; Gemini in browser and Perplexity in browser are optional for second opinions and research. <strong>An agent that reads a project folder</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> or <a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> in a terminal (<code>npm i -g @openai/codex</code> or <code>npm i -g @anthropic-ai/claude-code</code>). <strong>An empty project folder</strong> - GitHub is optional but lets you switch between the two agents without losing context. No terminal? Run the route in a browser chat: create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session." },
         { t: "note", h: "Tip:", html: "Open this playbook on half your screen and Codex or Claude Code on the other half, then work the route step by step." },
         { t: "steps", items: [
@@ -339,14 +339,14 @@ const chapters = {
           "Intermediate Notes → PRD Slice (step 2)",
           "PRD Slice → Source Review Gate → User Stories (step 3)"
         ] },
-        { t: "p", html: "The timed rows below are references from Stepan's wider measured field workflow, not a second ordered route." },
+        { t: "p", html: "The timed rows below are references from the wider measured field workflow, not a second ordered route." },
         { t: "flow", items: [
           { name: "Research for features", time: "~3h → 45m" },
           { name: "PRD → Use Cases", time: "~2.5h → 1h" },
           { name: "PRD + Use Cases → User Stories", time: "~4h → 1h" }
-        ], total: "Measured full cycle from the source post, including discovery/context work beyond this Early Access slice: ~17.5 hours → ~5.75 hours (~67% saved)" },
-        { t: "p", html: "The Use Cases rows are part of Stepan's full cycle, not the Early Access slice - the Use Case template still ships in <strong>formats.md</strong> if you need that step." },
-        { t: "p", html: "Source for the measured cycle: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">post 197 - from kick-off to user stories in a day</a>. The visible rows above show the Early Access slice; the total is Stepan's measured result on the full tuned workflow, not a guarantee. Your numbers will differ depending on domain, context quality, and review depth." },
+        ], total: "Measured result on the full tuned workflow from the source post, including discovery/context work beyond this Early Access slice: ~17.5 hours → ~5.75 hours (~67% saved)" },
+        { t: "p", html: "The Use Cases rows are part of the full cycle, not the Early Access slice - the Use Case template still ships in <strong>formats.md</strong> if you need that step." },
+        { t: "p", html: "Source for the measured cycle: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">post 197 - from kick-off to user stories in a day</a>. The visible rows above show the Early Access slice; the total is the measured result on the full tuned workflow, not a guarantee. Your numbers will differ depending on domain, context quality, and review depth." },
         { t: "note", h: "Warnings:", html: "The time moves to review, not away. Cognitive load goes <em>up</em> - you're constantly checking the AI, framing prompts, and deciding. And context quality decides output quality: garbage in, garbage out. See <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">post 156 on writing good prompts</a>." }
       ]
     },
@@ -383,7 +383,7 @@ const chapters = {
     "agentic-ba": {
       title: "Agentic BA",
       blocks: [
-        { t: "note", h: "Coming next.", html: "This chapter is the direction, not a promise. Early access does not teach this as a complete system and makes no claim of mature evaluation capability." },
+        { t: "note", h: "to be delivered.", html: "This chapter is the direction, not a promise. Early access does not teach this as a complete system and makes no claim of mature evaluation capability." },
         { t: "lead", html: "Where the broader Playbook is heading: specifications as executable context, reusable skills, knowledge connectors and MCP, role-based model routing, and Shapiro autonomy levels mapped to BA work." },
         { t: "h", html: "Field note: model-to-model consultation" },
         { t: "p", html: "One concrete pattern is usable today. A primary agent can open or invoke a second AI for an independent opinion. A free, already-available tool like Gemini in browser makes a sharp product critic for promise, activation, scope, and drop-off." },
@@ -434,7 +434,7 @@ const chapters = {
     "start-here": {
       title: "Начни здесь - маршрут",
       blocks: [
-        { t: "lead", html: "Один полный маршрут за 60–90 минут: создай AI-ready проект, добавь реальные заметки или транскрипт, сделай промежуточные заметки, затем PRD-срез и user stories." },
+        { t: "lead", html: "Один полный маршрут за 60-90 минут: создай AI-ready проект, добавь реальные заметки или транскрипт, сделай промежуточные заметки, затем PRD-срез и user stories." },
         { t: "note", h: "Перед стартом:", html: "Нужны три вещи. <strong>Доступ к сильной модели</strong> - платный план Claude или OpenAI, либо кредиты API; Gemini in browser и Perplexity in browser - опционально, для второго мнения и ресёрча. <strong>Агент, который читает папку проекта</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> или <a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> в терминале (<code>npm i -g @openai/codex</code> или <code>npm i -g @anthropic-ai/claude-code</code>). <strong>Пустая папка под проект</strong> - GitHub опционален, но позволяет переключаться между агентами без потери контекста. Нет терминала? Пройди маршрут в браузерном чате: создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии." },
         { t: "note", h: "Совет:", html: "Открой этот плейбук на половину экрана, а Codex или Claude Code - на вторую, и иди по шагам маршрута." },
         { t: "steps", items: [
@@ -520,14 +520,14 @@ const chapters = {
           "Intermediate Notes → PRD Slice (step 2)",
           "PRD Slice → Source Review Gate → User Stories (step 3)"
         ] },
-        { t: "p", html: "Строки с временем ниже - это reference из более широкого измеренного воркфлоу Степана, а не второй последовательный маршрут." },
+        { t: "p", html: "Строки с временем ниже - это reference из более широкого измеренного воркфлоу, а не второй последовательный маршрут." },
         { t: "flow", items: [
           { name: "Research для фич", time: "~3ч → 45м" },
           { name: "PRD → Use Cases", time: "~2.5ч → 1ч" },
           { name: "PRD + Use Cases → User Stories", time: "~4ч → 1ч" }
-        ], total: "Измеренный полный цикл из исходного поста, включая discovery/context work за пределами среза Early Access: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
-        { t: "p", html: "Строки с Use Cases - часть полного цикла Степана, а не среза Early Access; шаблон Use Case всё равно есть в <strong>formats.md</strong>, если этот шаг нужен." },
-        { t: "p", html: "Источник измеренного цикла: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">пост 197 - от kick-off до user stories за день</a>. Строки выше показывают срез Early Access; total - измеренный результат Степана на полном настроенном воркфлоу, а не гарантия. Ваши цифры будут отличаться в зависимости от домена, качества контекста и глубины ревью." },
+        ], total: "Измеренный результат на полном настроенном воркфлоу из исходного поста, включая discovery/context work за пределами среза Early Access: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
+        { t: "p", html: "Строки с Use Cases - часть полного цикла, а не среза Early Access; шаблон Use Case всё равно есть в <strong>formats.md</strong>, если этот шаг нужен." },
+        { t: "p", html: "Источник измеренного цикла: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">пост 197 - от kick-off до user stories за день</a>. Строки выше показывают срез Early Access; total - измеренный результат на полном настроенном воркфлоу, а не гарантия. Ваши цифры будут отличаться в зависимости от домена, качества контекста и глубины ревью." },
         { t: "note", h: "Предупреждения:", html: "Время уходит в ревью, а не исчезает. Когнитивная нагрузка <em>растёт</em> - ты постоянно проверяешь за AI, формулируешь промпты и принимаешь решения. И качество контекста решает качество результата: garbage in, garbage out. См. <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">пост 156 про хорошие промпты</a>." }
       ]
     },
@@ -564,7 +564,7 @@ const chapters = {
     "agentic-ba": {
       title: "Agentic BA",
       blocks: [
-        { t: "note", h: "В планах.", html: "Эта глава - направление, а не обещание. Early access не учит этому как готовой системе и не заявляет зрелую способность к оценке." },
+        { t: "note", h: "to be delivered.", html: "Эта глава - направление, а не обещание. Early access не учит этому как готовой системе и не заявляет зрелую способность к оценке." },
         { t: "lead", html: "Куда движется большой Playbook: спецификации как исполняемый контекст, переиспользуемые скиллы, коннекторы знаний и MCP, ролевая маршрутизация моделей и уровни автономности Шапиро, наложенные на работу BA." },
         { t: "h", html: "Полевая заметка: консультация модели с моделью" },
         { t: "p", html: "Один конкретный паттерн уже применим. Главный агент может открыть или вызвать вторую AI для независимого мнения. Бесплатный, уже доступный инструмент вроде Gemini in browser становится острым продуктовым критиком по обещанию, активации, scope и точкам отвала." },
@@ -697,6 +697,9 @@ const track = (name, data) => { try { if (window.umami) window.umami.track(name,
 
 const renderNav = () => {
   const ui = t();
+  const statusBadge = (status) => status !== "available"
+    ? `<span class="status-badge" data-status="${status}">${ui.status[status]}</span>`
+    : "";
   const homeLink = `<button class="chapter-link home-link" type="button" data-home>
       <span class="chapter-index">00</span>
       <span class="chapter-text"><span class="chapter-title">${ui.home}</span></span>
@@ -706,7 +709,7 @@ const renderNav = () => {
     const done = completed.includes(id);
     return `<button class="chapter-link${id === current ? " is-current" : ""}${done ? " is-done" : ""}" type="button" data-goto="${id}" aria-current="${id === current ? "true" : "false"}">
         <span class="chapter-index">${done ? "✓" : String(i + 1).padStart(2, "0")}</span>
-        <span class="chapter-text"><span class="chapter-title">${chapters[lang][id].title}</span><span class="status-badge" data-status="${status}">${ui.status[status]}</span></span>
+        <span class="chapter-text"><span class="chapter-title">${chapters[lang][id].title}</span>${statusBadge(status)}</span>
       </button>`;
   }).join("");
 };
@@ -722,13 +725,16 @@ const renderChapter = () => {
   const ui = t();
   const ch = chapters[lang][current];
   const status = STATUS[current];
+  const statusBadge = status !== "available"
+    ? `<span class="status-badge" data-status="${status}">${ui.status[status]}</span>`
+    : "";
   const routeDone = completed.length === ORDER.length;
   const milestone = routeDone
     ? `<aside class="milestone"><strong>${ui.routeDone.title}</strong><p>${ui.routeDone.body}</p><div class="milestone-actions"><button class="button button-primary" type="button" data-goto="check-output">${ui.routeDone.cta}</button><button class="button button-ghost" type="button" data-share>${ui.routeDone.share}</button></div><p class="milestone-invite">${ui.routeDone.invite}</p></aside>`
     : "";
   $("#reader-body").innerHTML =
     milestone +
-    `<header class="reader-head"><span class="status-badge" data-status="${status}">${ui.status[status]}</span><h1>${ch.title}</h1></header>` +
+    `<header class="reader-head">${statusBadge}<h1>${ch.title}</h1></header>` +
     ch.blocks.map(b => renderBlock(b, ui)).join("");
   $("#mobile-title").textContent = ch.title;
 
@@ -862,7 +868,7 @@ $("#reader-body").addEventListener("click", async (e) => {
   const shareBtn = e.target.closest("[data-share]");
   if (shareBtn) {
     track("share", { chapter: current });
-    const url = "https://sazanavets.cc/toolkit";
+    const url = "https://sazanavets.cc/toolkit/";
     const payload = { title: t().coverTitle, text: t().coverLead, url };
     if (navigator.share) {
       navigator.share(payload).catch(() => {});

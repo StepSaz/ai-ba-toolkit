@@ -1,4 +1,4 @@
-# AI BA Playbook: Early Access Scorecard
+# AI BA/PO Playbook: Early Access Scorecard
 
 This is a lightweight check for the Early Access workflow, not a mature evaluation framework.
 

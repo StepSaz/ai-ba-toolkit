@@ -1,21 +1,21 @@
-# AI BA Playbook
+# AI BA/PO Playbook
 
 Early access (v0.1) of a bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
 
-It shows Stepan Sazanavets' real working system through copyable artifacts, a measured workflow, and honest field notes - not a finished methodology.
+It shows Stepan Sazanavets' real working system for creating an AI-ready project context, producing the first BA/PO artifacts, and continuing the work without restarting from scratch - not a finished methodology.
 
 ## Product shape
 
 A dependency-free static site with two surfaces:
 
 1. **Cover** - the approved dark Warsaw pixel-art hero, kept as the entry page and visual identity.
-2. **Learning app-shell** - after *Start Playbook* you enter a utilitarian reader: a fixed left sidebar (chapters, maturity statuses, progress, language) and a focused reader capped at 800px. On mobile it becomes a sticky top bar with an off-canvas menu and a clear next-step action.
+2. **Learning app-shell** - after *Start Playbook* you enter a utilitarian reader: a fixed left sidebar (chapters, the single `to be delivered` marker, progress, language) and a focused reader capped at 800px. On mobile it becomes a sticky top bar with an off-canvas menu and a clear next-step action.
 
-State (language, current chapter, completed chapters) persists in `localStorage`. Chapters are non-linear - any chapter is one click away.
+State (language, current chapter, completed chapters) persists in `localStorage`. Chapters are non-linear - any chapter is one click away. Working chapters do not show status badges; only Agentic BA is marked `to be delivered`.
 
 ## The Start Here route
 
-One complete route, finishable in a 60–90 minute sitting:
+One complete route, finishable in a 60-90 minute sitting:
 
 > Create an AI-ready project → fill a minimal reusable context pack → add real meeting notes/transcript → produce intermediate notes → create a PRD slice → create user stories → run source review gates → revise and BA final pass → score it with five checks.
 
@@ -25,11 +25,13 @@ Start Here also includes a compact guided lab for the self-service refund demo: 
 
 Gemini, Claude, and the local agents converged on the same correction: raw meeting notes should not jump straight to a final-looking artifact. The Alpha route now creates an intermediate source-grounded layer first: facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements. That layer feeds a compact PRD slice, and the reviewed PRD slice feeds user stories with INVEST checks.
 
-## Chapter maturity
+## Current state
 
-- **Works now:** Start Here, Build Your AI Workspace, AI-Aware Templates, Check the Output, Resources
-- **Draft:** Feed It Real Work, BA Workflows, Real Cases
-- **Coming next:** Agentic BA (direction only - no claim of mature evaluation capability)
+See [`docs/current-state.md`](docs/current-state.md) for the launch-state summary: public naming, canonical URL, availability labels, cover promise, downloads, analytics, and known external checks.
+
+## Chapter availability
+
+All chapters are usable in Early Access except **Agentic BA**, which is marked `to be delivered` because it is still a direction, not a complete system.
 
 ## Downloads
 
@@ -53,8 +55,8 @@ Verified working artifacts under `downloads/`, each grounded in a real source:
 
 ## Source policy
 
-- No invented templates and no unsupported maturity claims.
-- Every quantitative claim links its source. The `~17.5h → ~5.75h (~67%)` documentation cycle is Stepan's measured result on one tuned workflow, sourced from [post 197](https://t.me/psyreq/197) - not a guaranteed outcome.
+- No invented templates and no unsupported readiness or availability claims.
+- Every quantitative claim links its source. The `~17.5h → ~5.75h (~67%)` documentation cycle is the measured result on one tuned workflow, sourced from [post 197](https://t.me/psyreq/197) - not a guaranteed outcome.
 - Russian copy is written in Stepan's natural voice, not translated corporate English.
 
 ## Local preview
@@ -72,8 +74,8 @@ node tests/smoke.mjs
 git diff --check
 ```
 
-The smoke suite verifies downloads against their source signatures (malformed, empty, truncated, or reordered files fail), the app-shell structure, the chapter model and maturity statuses, bilingual sourced content, copy support, persistence keys, required source links, and that the old generic content is gone.
+The smoke suite verifies downloads against their source signatures (malformed, empty, truncated, or reordered files fail), the app-shell structure, chapter availability, bilingual sourced content, copy support, persistence keys, required source links, public naming, and that the old generic content is gone.
 
 ## Deployment
 
-Dependency-free static site deployed as its own Netlify project and reverse-proxied from the canonical production URL: `https://sazanavets.cc/toolkit`.
+Dependency-free static site deployed as its own Netlify project and reverse-proxied from the canonical production URL: `https://sazanavets.cc/toolkit/`.

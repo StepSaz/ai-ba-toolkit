@@ -1,0 +1,49 @@
+# AI BA/PO Playbook - current state
+
+Last updated: 2026-06-18.
+
+## Public surface
+
+- Public name: **AI BA/PO Playbook**.
+- Canonical launch URL: `https://sazanavets.cc/toolkit/` with the trailing slash.
+- Direct custom domain `toolkit.sazanavets.cc` is not considered production-ready until DNS resolves publicly.
+- The approved Warsaw pixel-art cover image remains unchanged: `assets/hero-warsaw-office.png`.
+- Social preview uses the lightweight `1200x630` JPEG: `assets/og-ai-ba-playbook.jpg`.
+
+## Product promise
+
+The cover promise is not just "meeting notes to PRD to stories". The product shows how to:
+
+- start an AI-ready BA/PO project;
+- put reusable project context into files;
+- produce the first working artifact set;
+- keep updating PRD and user stories without restarting from a blank chat.
+
+The measured time-saving claim stays inside the BA Workflows chapter, where it is sourced and framed as one tuned workflow: `~17.5h -> ~5.75h (~67%)`, sourced to `https://t.me/psyreq/197`. Do not turn it into a general guarantee on the cover.
+
+## Chapter availability
+
+All chapters are usable in Early Access except **Agentic BA**.
+
+- Working chapters render without status badges.
+- Agentic BA is the only chapter marked `to be delivered`.
+- The old public labels `Works now`, `Draft`, `Coming next`, `Работает`, `Черновик`, and `В планах` should not reappear in the shipped UI.
+
+## Source policy
+
+- No invented templates, metrics, names, or readiness claims.
+- Every quantitative claim links its source.
+- Russian copy should sound like Stepan, not translated corporate English.
+- Only hyphen `-`; no em dash or en dash in shipped text.
+- No PersonalOS label and no iGaming/NDA examples in the shipped surface.
+
+## Verification
+
+Run before and after any change:
+
+```bash
+node tests/smoke.mjs
+git diff --check
+```
+
+The smoke suite checks downloads, app-shell structure, availability labels, sourced bilingual content, copy support, persistence keys, required source links, public naming, and old generic-content removal.

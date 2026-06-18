@@ -56,6 +56,7 @@ const inOrder = (haystack, needles) => {
   });
 };
 const jsConst = (name) => js.match(new RegExp(`const ${name} = \`([\\s\\S]*?)\`;`))?.[1] ?? "";
+const statusBlock = js.match(/const STATUS = \{([\s\S]*?)\n\};/)?.[1] ?? "";
 
 const checks = [
   ["approved hero illustration exists", existsSync(new URL("../assets/hero-warsaw-office.png", import.meta.url))],
@@ -104,7 +105,7 @@ const checks = [
   ["scorecard ends with a decision and adds no sixth check", downloadContent["early-access-scorecard.md"].includes("## Decision") && !downloadContent["early-access-scorecard.md"].includes("### 6.")],
 
   // --- App shell: cover + learning reader ---
-  ["Playbook brand is present", html.includes("AI BA PLAYBOOK")],
+  ["Playbook brand is present", html.includes("AI BA/PO PLAYBOOK")],
   ["approved pixel-art cover is retained as the entry page", html.includes('id="cover"') && html.includes("assets/hero-warsaw-office.png")],
   ["local preview does not load production assets through a base tag", !html.includes("<base ")],
   ["cover has a Start Playbook entry control", html.includes('id="start-playbook"')],
@@ -122,13 +123,15 @@ const checks = [
   ["completion milestone offers share and feedback to the channel", js.includes("data-share") && js.includes("navigator.share") && js.includes("t.me/psyreq") && js.includes("Share the playbook")],
   ["Umami analytics is wired with funnel events", html.includes("umami.is/script.js") && html.includes("data-website-id") && ["window.umami", '"chapter"', '"download"', '"share"', '"route-complete"'].every(t => js.includes(t))],
 
-  // --- Chapter model + maturity statuses ---
+  // --- Chapter model + availability labels ---
   ["every Alpha chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],
-  ["all three maturity statuses are used", ["works-now", "draft", "coming-next"].every(status => js.includes(status))],
+  ["only Agentic BA is marked to be delivered", statusBlock.includes('"agentic-ba": "to-be-delivered"') && !/"(?:feed-real-work|ba-workflows|real-cases)": "(?:draft|coming-next|to-be-delivered)"/.test(statusBlock)],
+  ["working chapters do not render status badges", js.includes('status !== "available"') && js.includes('"to-be-delivered": "to be delivered"')],
   ["chapters are reachable non-linearly from the nav", js.includes("chapter-nav") && js.includes("data-goto")],
 
   // --- Truthful, sourced bilingual content ---
-  ["the product name and early access version are present", js.includes("AI BA Playbook") && js.includes("Early Access") && js.includes("v0.1")],
+  ["the product name and early access version are present", js.includes("AI BA/PO Playbook") && js.includes("Early Access") && js.includes("v0.1")],
+  ["Russian cover explains persistent project context", js.includes("контекст проекта, который остаётся") && js.includes("не начинаешь каждый раз заново") && js.includes("AI-ready проект") && js.includes("первый рабочий набор артефактов")],
   ["HTML metadata describes the current Alpha route", html.includes("intermediate notes, a PRD slice, and user stories") && !html.includes("review-ready BA artifact")],
   ["measured BA workflow is quoted with both numbers", js.includes("17.5") && js.includes("5.75")],
   ["the Alpha BA workflow chain is shown", ["Intermediate Notes", "PRD Slice", "User Stories"].every(stage => js.includes(stage))],
@@ -136,7 +139,7 @@ const checks = [
 
   // --- Editorial consistency: voice, terminology, inline explanation ---
   ["PersonalOS is not exposed in the public shipped surface", !/PersonalOS/i.test(`${js}\n${html}`)],
-  ["no em dash in public page text", !js.includes("—") && !html.includes("—")],
+  ["no em or en dash in shipped text", !/[\u2014\u2013]/.test(`${js}\n${html}\n${readme}\n${Object.values(downloadContent).join("\n")}`)],
   ["public copy uses canonical tool names and avoids old aliases", !["Codex CLI", "Claude.ai", "ChatGPT", "Claude / ChatGPT"].some(text => `${js}\n${html}\n${downloadContent["init-workspace-prompt.md"]}`.includes(text)) && ["Codex", "Claude Code", "Gemini in browser", "Perplexity in browser"].every(text => js.includes(text) || downloadContent["init-workspace-prompt.md"].includes(text))],
   ["init prompt and toolbox are explained inline before the source links", js.includes("The init prompt and the toolbox") && js.includes("Init-промпт и ящик с инструментами") && js.indexOf("one paste that scaffolds") !== -1 && js.indexOf("one paste that scaffolds") < js.indexOf("t.me/psyreq/251")],
   ["meeting notes route exists in both languages", js.includes("meeting notes") && js.includes("заметки")],
