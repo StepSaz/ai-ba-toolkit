@@ -1,14 +1,25 @@
 # AI BA/PO Playbook - current state
 
-Last updated: 2026-06-18.
+Last updated: 2026-06-19.
 
 ## Public surface
 
 - Public name: **AI BA/PO Playbook**.
 - Canonical launch URL: `https://sazanavets.cc/toolkit/` with the trailing slash.
-- Direct custom domain `toolkit.sazanavets.cc` is not considered production-ready until DNS resolves publicly.
+- Direct custom domain `toolkit.sazanavets.cc` is configured in Netlify, but is not considered production-ready until DNS resolves publicly. Current launch URL remains `https://sazanavets.cc/toolkit/`.
 - The approved Warsaw pixel-art cover image remains unchanged: `assets/hero-warsaw-office.png`.
 - Social preview uses the lightweight `1200x630` JPEG: `assets/og-ai-ba-playbook.jpg`.
+
+## Git and deployment
+
+- GitHub source of truth: `https://github.com/StepSaz/ai-ba-toolkit` (private).
+- Production branch: `main`.
+- Netlify project: `ai-ba-toolkit-stepan`.
+- Netlify CI/CD is connected to GitHub and deploys from `main`.
+- Build command: no build command.
+- Publish directory: repo root (`.`).
+- Latest Git-connected release checkpoint: commit `2dd4668`, deploy `6a34ec0fd33124d15d77b833`.
+- Manual `netlify deploy --prod --dir .` was used during launch prep. Use it only for emergency/local recovery; normal production changes should go through `main`.
 
 ## Product promise
 
@@ -47,3 +58,5 @@ git diff --check
 ```
 
 The smoke suite checks downloads, app-shell structure, availability labels, sourced bilingual content, copy support, persistence keys, required source links, public naming, and old generic-content removal.
+
+GitHub Actions also runs the smoke suite on `main` and pull requests.

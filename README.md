@@ -78,4 +78,13 @@ The smoke suite verifies downloads against their source signatures (malformed, e
 
 ## Deployment
 
-Dependency-free static site deployed as its own Netlify project and reverse-proxied from the canonical production URL: `https://sazanavets.cc/toolkit/`.
+Dependency-free static site deployed from GitHub to Netlify:
+
+- GitHub source: `https://github.com/StepSaz/ai-ba-toolkit` (private)
+- Production branch: `main`
+- Netlify project: `ai-ba-toolkit-stepan`
+- Build command: none
+- Publish directory: `.`
+- Canonical production URL: `https://sazanavets.cc/toolkit/`
+
+Manual Netlify CLI deploys were used during launch prep. Going forward, production changes should be committed and pushed to `main` so Netlify deploys from GitHub.

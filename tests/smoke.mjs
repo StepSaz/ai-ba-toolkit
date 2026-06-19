@@ -4,6 +4,11 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const js = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+const agentDocs = [
+  "../AGENTS.md",
+  "../CLAUDE.md",
+  "../docs/current-state.md"
+].map(file => readFileSync(new URL(file, import.meta.url), "utf8")).join("\n");
 const docsContent = [
   "../docs/superpowers/specs/2026-06-15-ai-ba-playbook-alpha-design.md",
   "../docs/superpowers/plans/2026-06-15-ai-ba-playbook-alpha.md"
@@ -140,6 +145,7 @@ const checks = [
   // --- Editorial consistency: voice, terminology, inline explanation ---
   ["PersonalOS is not exposed in the public shipped surface", !/PersonalOS/i.test(`${js}\n${html}`)],
   ["no em or en dash in shipped text", !/[\u2014\u2013]/.test(`${js}\n${html}\n${readme}\n${Object.values(downloadContent).join("\n")}`)],
+  ["agent docs keep current Git and deploy source of truth", agentDocs.includes("https://github.com/StepSaz/ai-ba-toolkit") && agentDocs.includes("Production branch: `main`") && agentDocs.includes("Netlify CI/CD") && agentDocs.includes("docs/current-state.md") && !/[\u2014\u2013]/.test(agentDocs)],
   ["public copy uses canonical tool names and avoids old aliases", !["Codex CLI", "Claude.ai", "ChatGPT", "Claude / ChatGPT"].some(text => `${js}\n${html}\n${downloadContent["init-workspace-prompt.md"]}`.includes(text)) && ["Codex", "Claude Code", "Gemini in browser", "Perplexity in browser"].every(text => js.includes(text) || downloadContent["init-workspace-prompt.md"].includes(text))],
   ["init prompt and toolbox are explained inline before the source links", js.includes("The init prompt and the toolbox") && js.includes("Init-промпт и ящик с инструментами") && js.indexOf("one paste that scaffolds") !== -1 && js.indexOf("one paste that scaffolds") < js.indexOf("t.me/psyreq/251")],
   ["meeting notes route exists in both languages", js.includes("meeting notes") && js.includes("заметки")],
