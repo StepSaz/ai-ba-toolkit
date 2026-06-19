@@ -32,8 +32,15 @@ const UI = {
     coverResume: "Resume Playbook",
     coverBrowse: "Browse chapters",
     coverNote: "Start with the hard part: create an AI-ready project, put context in files, and get the first working artifact set. Keep growing it instead of rebuilding each new chat.",
+    coverMadeBy: "Made by",
+    coverAuthor: "Stepan Sazanavets",
+    coverCreated: "June 2026",
+    coverChannel: "@psyreq",
     feedback: "Early access - report an issue: @stepan_builds",
     menu: "Chapters",
+    navCase: "Case 1",
+    navInProgress: "In progress",
+    navReferences: "Reference materials",
     status: { "to-be-delivered": "to be delivered" },
     copy: "Copy",
     copied: "Copied",
@@ -42,6 +49,7 @@ const UI = {
     next: "Mark done & continue",
     nextLast: "Mark done",
     nextReference: "Continue to references",
+    nextResource: "Next: resources",
     prev: "Previous",
     progress: (done, total) => `${done} of ${total} chapters done`,
     lab: { source: "Source / input", prompt: "Prompt / action", output: "Output / check", openCopy: (f) => `Open or copy <code>${f}</code>.` },
@@ -56,8 +64,15 @@ const UI = {
     coverResume: "Продолжить Playbook",
     coverBrowse: "Открыть главы",
     coverNote: "Начинаем с самого сложного: заводим AI-ready проект, кладём контекст в файлы и получаем первый рабочий набор артефактов. Дальше это можно развивать, а не пересобирать в каждом новом чате.",
+    coverMadeBy: "Сделал",
+    coverAuthor: "Степан Сазанавец",
+    coverCreated: "июнь 2026",
+    coverChannel: "канал @psyreq",
     feedback: "Ранний доступ - сообщить о проблеме: @stepan_builds",
     menu: "Главы",
+    navCase: "Кейс 1",
+    navInProgress: "В работе",
+    navReferences: "Справочные материалы",
     status: { "to-be-delivered": "to be delivered" },
     copy: "Копировать",
     copied: "Скопировано",
@@ -66,6 +81,7 @@ const UI = {
     next: "Готово, дальше",
     nextLast: "Отметить готово",
     nextReference: "К справочным главам",
+    nextResource: "Дальше: ресурсы",
     prev: "Назад",
     progress: (done, total) => `${done} из ${total} глав пройдено`,
     lab: { source: "Источник / вход", prompt: "Промпт / действие", output: "Выход / проверка", openCopy: (f) => `Открой или скопируй <code>${f}</code>.` },
@@ -638,6 +654,7 @@ const chapters = {
 
 const ORDER = Object.keys(STATUS);
 const CASE_ROUTE = ORDER.slice(0, ORDER.indexOf("agentic-ba"));
+const REFERENCE_CHAPTERS = ["real-cases", "resources"];
 const LEGACY_CHAPTER_IDS = {
   "feed-real-work": "real-notes",
   "ba-workflows": "intermediate-notes",
@@ -714,7 +731,7 @@ if (!ORDER.includes(current)) current = ORDER[0];
 let completed = [];
 try {
   const stored = JSON.parse(localStorage.getItem(KEY_COMPLETED) || "[]");
-  if (Array.isArray(stored)) completed = [...new Set(stored.map(normalizeChapterId))].filter(id => ORDER.includes(id));
+  if (Array.isArray(stored)) completed = [...new Set(stored.map(normalizeChapterId))].filter(id => CASE_ROUTE.includes(id));
 } catch (_) { completed = []; }
 localStorage.setItem(KEY_CURRENT, current);
 localStorage.setItem(KEY_COMPLETED, JSON.stringify(completed));
@@ -732,18 +749,30 @@ const renderNav = () => {
   const statusBadge = (status) => status !== "available"
     ? `<span class="status-badge" data-status="${status}">${ui.status[status]}</span>`
     : "";
+  const renderChapterLink = (id, { index = null, showIndex = true } = {}) => {
+    const done = CASE_ROUTE.includes(id) && completed.includes(id);
+    const indexMarkup = showIndex
+      ? `<span class="chapter-index">${done ? "✓" : String(index).padStart(2, "0")}</span>`
+      : "";
+    return `<button class="chapter-link${showIndex ? "" : " chapter-link-no-index"}${id === current ? " is-current" : ""}${done ? " is-done" : ""}" type="button" data-goto="${id}" aria-current="${id === current ? "true" : "false"}">
+        ${indexMarkup}
+        <span class="chapter-text"><span class="chapter-title">${chapters[lang][id].title}</span>${statusBadge(STATUS[id])}</span>
+      </button>`;
+  };
+  const renderNavGroup = (label, links) => `<div class="chapter-group" role="group" aria-label="${label}">
+      <p class="chapter-group-label">${label}</p>${links}
+    </div>`;
   const homeLink = `<button class="chapter-link home-link" type="button" data-home>
       <span class="chapter-index">00</span>
       <span class="chapter-text"><span class="chapter-title">${ui.home}</span></span>
     </button>`;
-  $("#chapter-nav").innerHTML = homeLink + ORDER.map((id, i) => {
-    const status = STATUS[id];
-    const done = completed.includes(id);
-    return `<button class="chapter-link${id === current ? " is-current" : ""}${done ? " is-done" : ""}" type="button" data-goto="${id}" aria-current="${id === current ? "true" : "false"}">
-        <span class="chapter-index">${done ? "✓" : String(i + 1).padStart(2, "0")}</span>
-        <span class="chapter-text"><span class="chapter-title">${chapters[lang][id].title}</span>${statusBadge(status)}</span>
-      </button>`;
-  }).join("");
+  const caseLinks = CASE_ROUTE.map((id, i) => renderChapterLink(id, { index: i + 1 })).join("");
+  const agenticLink = renderChapterLink("agentic-ba", { showIndex: false });
+  const referenceLinks = REFERENCE_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false })).join("");
+  $("#chapter-nav").innerHTML = homeLink
+    + renderNavGroup(ui.navCase, caseLinks)
+    + renderNavGroup(ui.navInProgress, agenticLink)
+    + renderNavGroup(ui.navReferences, referenceLinks);
 };
 
 const renderProgress = () => {
@@ -761,7 +790,8 @@ const renderChapter = () => {
     ? `<span class="status-badge" data-status="${status}">${ui.status[status]}</span>`
     : "";
   const routeDone = CASE_ROUTE.every(id => completed.includes(id));
-  const milestone = routeDone
+  const showMilestone = routeDone && current === CASE_ROUTE[CASE_ROUTE.length - 1];
+  const milestone = showMilestone
     ? `<aside class="milestone"><strong>${ui.routeDone.title}</strong><p>${ui.routeDone.body}</p><div class="milestone-actions"><button class="button button-primary" type="button" data-goto="check-output">${ui.routeDone.cta}</button><button class="button button-ghost" type="button" data-share>${ui.routeDone.share}</button></div><p class="milestone-invite">${ui.routeDone.invite}</p></aside>`
     : "";
   $("#reader-body").innerHTML =
@@ -775,9 +805,12 @@ const renderChapter = () => {
   const nextBtn = $("#next-step");
   prevBtn.hidden = idx === 0;
   prevBtn.textContent = ui.prev;
+  nextBtn.hidden = current === REFERENCE_CHAPTERS[REFERENCE_CHAPTERS.length - 1];
   nextBtn.textContent = status !== "available"
     ? ui.nextReference
-    : current === CASE_ROUTE[CASE_ROUTE.length - 1] || idx === ORDER.length - 1
+    : current === REFERENCE_CHAPTERS[0]
+      ? ui.nextResource
+      : current === CASE_ROUTE[CASE_ROUTE.length - 1]
       ? ui.nextLast
       : ui.next;
 
@@ -800,7 +833,7 @@ const goTo = (id) => {
 };
 
 const markDone = (id) => {
-  if (STATUS[id] !== "available") return;
+  if (!CASE_ROUTE.includes(id)) return;
   if (!completed.includes(id)) {
     completed.push(id);
     localStorage.setItem(KEY_COMPLETED, JSON.stringify(completed));
@@ -886,10 +919,12 @@ $("#chapter-nav").addEventListener("click", (e) => {
 });
 
 $("#next-step").addEventListener("click", () => {
-  markDone(current);
-  if (current === CASE_ROUTE[CASE_ROUTE.length - 1]) {
-    renderChapter();
-    return;
+  if (CASE_ROUTE.includes(current)) {
+    markDone(current);
+    if (current === CASE_ROUTE[CASE_ROUTE.length - 1]) {
+      renderChapter();
+      return;
+    }
   }
   const idx = ORDER.indexOf(current);
   if (idx < ORDER.length - 1) goTo(ORDER[idx + 1]);

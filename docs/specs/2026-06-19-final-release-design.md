@@ -22,11 +22,11 @@ Add one compact inline attribution below the existing cover note. It must not be
 
 English:
 
-`Made by Stepan Sazanavets - June 2026 - @psyreq`
+`Made by Stepan Sazanavets · June 2026 · @psyreq`
 
 Russian:
 
-`Сделал Степан Сазанавец - июнь 2026 - канал @psyreq`
+`Сделал Степан Сазанавец · июнь 2026 · канал @psyreq`
 
 The author name links to `https://sazanavets.cc/`. The channel links to `https://t.me/psyreq`.
 
@@ -42,6 +42,7 @@ The sidebar group labels and reference links must fit the existing off-canvas me
 - Agentic BA remains visibly separate and cannot be completed.
 - Real cases and Resources appear under a separate bilingual reference heading without numbers.
 - Reference pages never show a mark-done action and never change progress or persisted completion state.
+- The Case 1 completion milestone appears only on Score Case 1, never on Agentic BA or reference pages.
 - The cover shows localized author, date, portfolio, and channel attribution in EN and RU.
 - All existing chapter content and the approved hero remain unchanged.
 - `node tests/smoke.mjs`, `node --check app.js`, and `git diff --check` pass.

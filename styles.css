@@ -94,6 +94,9 @@ h1, h2, h3 { margin-top: 0; }
 .cover-lead { max-width: 600px; margin: 0; color: #c4d0d9; font-size: clamp(18px, 2.1vw, 24px); }
 .cover-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 34px 0 22px; }
 .cover-note { max-width: 560px; margin: 0; color: var(--muted); font: 400 14px var(--body); }
+.cover-credit { display: flex; flex-wrap: wrap; gap: 6px; max-width: 560px; margin: 22px 0 0; color: var(--muted); font: 700 11px/1.5 var(--mono); }
+.cover-credit a { color: var(--ice); text-decoration: none; }
+.cover-credit a:hover { color: var(--lime); }
 .cover-lang { position: absolute; z-index: 2; top: clamp(20px, 4vw, 36px); right: clamp(20px, 4vw, 36px); }
 
 /* ---------- App shell ---------- */
@@ -136,7 +139,9 @@ h1, h2, h3 { margin-top: 0; }
 .progress-fill { height: 100%; width: 0; background: var(--lime); transition: width .3s ease; }
 .progress-label { margin: 8px 0 0; color: var(--muted); font: 700 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 
-.chapter-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.chapter-nav { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.chapter-group { display: flex; flex-direction: column; gap: 2px; }
+.chapter-group-label { margin: 0 12px 4px; color: var(--muted); font: 700 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .chapter-link {
   display: flex;
   gap: 12px;
@@ -154,6 +159,7 @@ h1, h2, h3 { margin-top: 0; }
 .chapter-link.is-current { background: var(--panel-2); border-left-color: var(--lime); }
 .home-link { margin-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--ice); }
 .home-link .chapter-index { color: var(--lime); }
+.chapter-link-no-index { padding-left: 46px; }
 .chapter-index { flex-shrink: 0; width: 22px; color: var(--violet); font: 700 11px var(--mono); padding-top: 2px; }
 .chapter-link.is-done .chapter-index { color: var(--lime); }
 .chapter-text { display: flex; flex-direction: column; gap: 5px; }
