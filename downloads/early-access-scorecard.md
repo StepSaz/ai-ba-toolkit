@@ -2,7 +2,7 @@
 
 This is a lightweight check for the Early Access workflow, not a mature evaluation framework.
 
-Use it after turning meeting notes or a transcript into intermediate notes, a PRD slice, and user stories.
+Use it after turning meeting notes or a transcript into intermediate notes, a PRD draft, and user stories.
 
 ## Result
 

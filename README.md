@@ -11,19 +11,26 @@ A dependency-free static site with two surfaces:
 1. **Cover** - the approved dark Warsaw pixel-art hero, kept as the entry page and visual identity.
 2. **Learning app-shell** - after *Start Playbook* you enter a utilitarian reader: a fixed left sidebar (chapters, the single `to be delivered` marker, progress, language) and a focused reader capped at 800px. On mobile it becomes a sticky top bar with an off-canvas menu and a clear next-step action.
 
-State (language, current chapter, completed chapters) persists in `localStorage`. Chapters are non-linear - any chapter is one click away. Working chapters do not show status badges; only Agentic BA is marked `to be delivered`.
+State (language, current chapter, completed chapters) persists in `localStorage`. Progress tracks the seven chapters of Case 1; Agentic BA and the reference chapters stay outside that route. Chapters are non-linear - any chapter is one click away. Working chapters do not show status badges; only Agentic BA is marked `to be delivered`.
+
+The chapter map has a clear sequential route for Case 1, then reference chapters:
+
+- Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map.
+- Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add notes, create intermediate notes, create a PRD draft, create user stories, score the result.
+- Chapter 8, **Agentic BA**, is work in progress.
+- Chapters 9-10 are reference chapters: Real cases, resources, and contacts are reference chapters, not route steps.
 
 ## The Start Here route
 
-One complete route, finishable in a 60-90 minute sitting:
+Case 1 is the first complete route, finishable in a 60-90 minute sitting:
 
-> Create an AI-ready project → fill a minimal reusable context pack → add real meeting notes/transcript → produce intermediate notes → create a PRD slice → create user stories → run source review gates → revise and BA final pass → score it with five checks.
+> Create an AI-ready project → fill a minimal reusable context pack → add real meeting notes/transcript → produce intermediate notes → create a PRD draft → create user stories → run source review gates → revise and BA final pass → score it with five checks.
 
-Start Here also includes a compact guided lab for the self-service refund demo: raw notes → intermediate notes → PRD slice → user stories, with checkpoint text before the full downloads.
+Add Real Notes includes a compact guided lab for the self-service refund demo: raw notes → intermediate notes → PRD draft → user stories, with checkpoint text before the full downloads.
 
 ### First artifact: why intermediate notes
 
-Gemini, Claude, and the local agents converged on the same correction: raw meeting notes should not jump straight to a final-looking artifact. The Alpha route now creates an intermediate source-grounded layer first: facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements. That layer feeds a compact PRD slice, and the reviewed PRD slice feeds user stories with INVEST checks.
+Gemini, Claude, and the local agents converged on the same correction: raw meeting notes should not jump straight to a final-looking artifact. The Alpha route now creates an intermediate source-grounded layer first: facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements. That layer feeds a compact PRD draft, and the reviewed PRD draft feeds user stories with INVEST checks.
 
 ## Current state
 
@@ -44,13 +51,13 @@ Verified working artifacts under `downloads/`, each grounded in a real source:
 | `formats.md` | the init prompt's `formats.md` block + `business-analysis-artifacts` |
 | `meeting-notes-to-intermediate-notes-prompt-en.md` | the English first-step workflow prompt |
 | `meeting-notes-to-intermediate-notes-prompt-ru.md` | the Russian first-step workflow prompt |
-| `intermediate-notes-to-prd-prompt-en.md` | the English PRD-slice workflow prompt |
-| `intermediate-notes-to-prd-prompt-ru.md` | the Russian PRD-slice workflow prompt |
+| `intermediate-notes-to-prd-prompt-en.md` | the English PRD-draft workflow prompt |
+| `intermediate-notes-to-prd-prompt-ru.md` | the Russian PRD-draft workflow prompt |
 | `prd-to-user-stories-prompt-en.md` | the English user-story workflow prompt |
 | `prd-to-user-stories-prompt-ru.md` | the Russian user-story workflow prompt |
 | `source-review-gate-prompt-en.md` | the English artifact-neutral review gate |
 | `source-review-gate-prompt-ru.md` | the Russian artifact-neutral review gate |
-| `demo-context.md`, `demo-meeting-notes.md`, `demo-intermediate-notes.md`, `demo-prd-slice.md`, `demo-user-stories.md` | the self-service refund input-output demo chain |
+| `demo-context.md`, `demo-meeting-notes.md`, `demo-intermediate-notes.md`, `demo-prd-draft.md`, `demo-user-stories.md` | the self-service refund input-output demo chain |
 | `early-access-scorecard.md` | the five checks from the product design |
 
 ## Source policy

@@ -1,4 +1,4 @@
-# Demo PRD Slice: Self-Service Refund
+# Demo PRD Draft: Self-Service Refund
 
 Source: `demo-intermediate-notes.md`.
 

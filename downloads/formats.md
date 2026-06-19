@@ -4,7 +4,7 @@ Rules that apply to every artifact:
 - No implementation details in BA artifacts. Implementation is for engineers.
 - No test cases inside user stories. Test cases are a separate step.
 - Use Given-When-Then for acceptance criteria where it fits.
-- NFRs belong at the PRD slice level (Non-functional requirements section) or in a shared Definition of Done. User stories may reference a relevant global NFR constraint when it directly affects acceptance criteria; do not invent one per story.
+- NFRs belong at the PRD draft level (Non-functional requirements section) or in a shared Definition of Done. User stories may reference a relevant global NFR constraint when it directly affects acceptance criteria; do not invent one per story.
 - Keep traceability to source notes, context, decisions, or the prior approved artifact.
 
 ---
@@ -37,7 +37,7 @@ Source for Intermediate Notes: raw notes, transcripts, voice memo transcripts, w
 
 ## PRD (Product Requirements Document)
 
-For the Early Access route, produce a compact PRD slice for one useful product increment.
+For the Early Access route, produce a compact PRD draft for one useful product increment.
 
 Sections, in this order:
 
@@ -83,7 +83,7 @@ Rules:
 - Steps must be atomic.
 - No implementation details.
 - Focus on actor-system interaction.
-- Use only after the PRD slice is stable enough to need flow detail.
+- Use only after the PRD draft is stable enough to need flow detail.
 
 ---
 
@@ -124,7 +124,7 @@ Rules:
 - Each story independently deliverable where possible.
 - Verify against INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable.
 
-Source for User Stories: reviewed PRD slice plus intermediate notes for traceability.
+Source for User Stories: reviewed PRD draft plus intermediate notes for traceability.
 
 ---
 

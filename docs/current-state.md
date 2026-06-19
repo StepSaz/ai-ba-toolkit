@@ -30,7 +30,9 @@ The cover promise is not just "meeting notes to PRD to stories". The product sho
 - produce the first working artifact set;
 - keep updating PRD and user stories without restarting from a blank chat.
 
-The measured time-saving claim stays inside the BA Workflows chapter, where it is sourced and framed as one tuned workflow: `~17.5h -> ~5.75h (~67%)`, sourced to `https://t.me/psyreq/197`. Do not turn it into a general guarantee on the cover.
+Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create intermediate notes, create a PRD draft, create user stories, score the result. Agentic BA is still work in progress. Real cases, resources, and contacts are reference chapters, not route steps.
+
+The measured time-saving claim stays inside Score Case 1, where it is sourced and framed as one tuned workflow: `~17.5h -> ~5.75h (~67%)`, sourced to `https://t.me/psyreq/197`. Do not turn it into a general guarantee on the cover.
 
 ## Chapter availability
 

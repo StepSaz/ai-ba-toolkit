@@ -33,7 +33,7 @@ Paste everything below the `---` separator into your agent in an empty project f
 
 ---
 
-You are about to initialize a new project folder for me. I work as a business analyst and I use AI agents (you) heavily for turning raw notes into intermediate notes, PRD slices, user stories, use cases, and supporting diagrams. I want a portable folder structure that works across different AI tools so I don't lose context when I switch between them.
+You are about to initialize a new project folder for me. I work as a business analyst and I use AI agents (you) heavily for turning raw notes into intermediate notes, PRD drafts, user stories, use cases, and supporting diagrams. I want a portable folder structure that works across different AI tools so I don't lose context when I switch between them.
 
 Do all of the following in order. Stop and wait for me where a step explicitly says "wait for my answer" or "show me before creating" / "ask first". Otherwise keep going and report at the end.
 
@@ -88,7 +88,7 @@ Entry points each agent reads automatically. Keep them short - under 40 lines ea
 - Who I am: a business analyst working on `{project name}` in the `{domain}` space.
 - Where to find context: "Always read `context.md` and `formats.md` before producing any deliverable. Check `decisions.md` for past decisions before proposing new ones."
 - Communication rules: respond in the language I write in; be concise; no fluff; ask before assuming.
-- Output rules: when producing intermediate notes, PRD slices, use cases, user stories, or diagrams, follow `formats.md` strictly. No implementation details in user stories. No test cases in user stories (separate step). Apply INVEST to every story.
+- Output rules: when producing intermediate notes, PRD drafts, use cases, user stories, or diagrams, follow `formats.md` strictly. No implementation details in user stories. No test cases in user stories (separate step). Apply INVEST to every story.
 - Update rules: after any significant working session, propose updates to `context.md` and `decisions.md`. Show me the diff first, don't update silently.
 
 ### context.md
@@ -138,7 +138,7 @@ Rules that apply to every artifact:
 - No implementation details in BA artifacts. Implementation is for engineers.
 - No test cases inside user stories. Test cases are a separate step.
 - Use Given-When-Then for acceptance criteria where it fits.
-- NFRs belong at the PRD slice level. User stories may reference a relevant global NFR constraint only when it directly affects acceptance criteria; do not invent one per story.
+- NFRs belong at the PRD draft level. User stories may reference a relevant global NFR constraint only when it directly affects acceptance criteria; do not invent one per story.
 
 ---
 
@@ -162,7 +162,7 @@ Source for Intermediate Notes: meeting notes, transcripts, voice memos, workshop
 
 ## PRD (Product Requirements Document)
 
-For this workflow, produce a compact PRD slice for one useful product increment.
+For this workflow, produce a compact PRD draft for one useful product increment.
 
 Sections, in this order:
 
@@ -312,7 +312,7 @@ Do NOT generate custom skills yet. After we've worked together for two or three 
 
 Offer to create `.claude/agents/` with four sub-agent files, each calibrated to a different model based on task difficulty:
 
-- `architect.md` - model: `opus`. Role: drafts high-level structure for intermediate notes, PRD slices, system designs; reasons about scope and trade-offs. Use when thinking matters more than typing speed.
+- `architect.md` - model: `opus`. Role: drafts high-level structure for intermediate notes, PRD drafts, system designs; reasons about scope and trade-offs. Use when thinking matters more than typing speed.
 - `engineer.md` - model: `sonnet`. Role: fills in detail from an outline, expands sections, generates draft user stories from a feature brief.
 - `qa.md` - model: `sonnet`. Role: reviews artifacts against `formats.md`, runs the INVEST check on every user story, flags implementation details that slipped into BA docs and test cases stuck inside stories.
 - `writer.md` - model: `haiku`. Role: formatting, restructuring, cleanup, polishing tone. Fast and cheap.
