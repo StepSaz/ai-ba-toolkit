@@ -18,7 +18,7 @@ Last updated: 2026-06-19.
 - Netlify CI/CD is connected to GitHub and deploys from `main`.
 - Build command: no build command.
 - Publish directory: repo root (`.`).
-- Latest Git-connected release checkpoint: commit `2dd4668`, deploy `6a34ec0fd33124d15d77b833`.
+- Git-connected production deploys are verified from `main`; use Netlify Deploys or GitHub commit history for the latest exact deploy id.
 - Manual `netlify deploy --prod --dir .` was used during launch prep. Use it only for emergency/local recovery; normal production changes should go through `main`.
 
 ## Product promise
