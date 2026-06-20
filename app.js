@@ -30,7 +30,6 @@ const UI = {
     coverLead: "BA/PO artifacts in one working session - plus project context that stays: update the PRD, add new stories, and stop starting from scratch.",
     coverStart: "Start Playbook",
     coverResume: "Resume Playbook",
-    coverBrowse: "Browse chapters",
     resetProgress: "Start over",
     resetConfirm: "Start over and clear your Case 1 progress?",
     close: "Close chapters",
@@ -65,7 +64,6 @@ const UI = {
     coverLead: "BA/PO-артефакты за одну сессию - и контекст проекта, который остаётся: обновляешь PRD, добавляешь новые stories, а не начинаешь каждый раз заново.",
     coverStart: "Начать Playbook",
     coverResume: "Продолжить Playbook",
-    coverBrowse: "Открыть главы",
     resetProgress: "Начать заново",
     resetConfirm: "Начать заново и сбросить прогресс Кейса 1?",
     close: "Закрыть главы",
@@ -946,7 +944,6 @@ document.querySelectorAll("[data-lang]").forEach(btn => {
 });
 
 $("#start-playbook").addEventListener("click", enterApp);
-$("#browse-map").addEventListener("click", openCoverPicker);
 $("#cover-chapters").addEventListener("click", openCoverPicker);
 $("#cover-picker-close").addEventListener("click", closeCoverPicker);
 $("#cover-picker-scrim").addEventListener("click", closeCoverPicker);
