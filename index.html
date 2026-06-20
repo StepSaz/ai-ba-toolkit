@@ -38,6 +38,7 @@
         <button class="button button-primary" id="start-playbook" type="button" data-i18n="coverStart">Start Playbook</button>
         <button class="button button-ghost" id="browse-map" type="button" data-i18n="coverBrowse">Browse chapters</button>
       </div>
+      <button class="cover-reset" id="reset-progress" type="button" data-i18n="resetProgress" hidden>Start over</button>
       <p class="cover-note" data-i18n="coverNote">Start with the hard part: create an AI-ready project, put context in files, and get the first working artifact set. Keep growing it instead of rebuilding each new chat.</p>
       <p class="cover-credit">
         <span data-i18n="coverMadeBy">Made by</span>
@@ -48,9 +49,14 @@
         <a href="https://t.me/psyreq" target="_blank" rel="noreferrer" data-i18n="coverChannel">@psyreq</a>
       </p>
     </div>
-    <div class="cover-lang language-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    <div class="cover-toolbar">
+      <button class="cover-chapters" id="cover-chapters" type="button">
+        <span aria-hidden="true">☰</span> <span data-i18n="menu">Chapters</span>
+      </button>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
     </div>
   </section>
 

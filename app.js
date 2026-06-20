@@ -31,6 +31,8 @@ const UI = {
     coverStart: "Start Playbook",
     coverResume: "Resume Playbook",
     coverBrowse: "Browse chapters",
+    resetProgress: "Start over",
+    resetConfirm: "Start over and clear your Case 1 progress?",
     coverNote: "Start with the hard part: create an AI-ready project, put context in files, and get the first working artifact set. Keep growing it instead of rebuilding each new chat.",
     coverMadeBy: "Made by",
     coverAuthor: "Stepan Sazanavets",
@@ -53,7 +55,7 @@ const UI = {
     prev: "Previous",
     progress: (done, total) => `${done} of ${total} chapters done`,
     lab: { source: "Source / input", prompt: "Prompt / action", output: "Output / check", openCopy: (f) => `Open or copy <code>${f}</code>.` },
-    routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. Agentic BA is still to be delivered; the reference chapters are available separately.", cta: "Open the scorecard", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
+    routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. Agentic BA is still to be delivered; the reference chapters are available separately.", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   },
   ru: {
     coverBadge: "Early Access · v0.1",
@@ -63,8 +65,10 @@ const UI = {
     coverStart: "Начать Playbook",
     coverResume: "Продолжить Playbook",
     coverBrowse: "Открыть главы",
-    coverNote: "Начинаем с самого сложного: заводим AI-ready проект, кладём контекст в файлы и получаем первый рабочий набор артефактов. Дальше это можно развивать, а не пересобирать в каждом новом чате.",
-    coverMadeBy: "Сделал",
+    resetProgress: "Начать заново",
+    resetConfirm: "Начать заново и сбросить прогресс Кейса 1?",
+    coverNote: "Заводим AI-ready проект, кладём контекст в файлы и получаем первый рабочий набор артефактов. Дальше это можно развивать, а не пересобирать в каждом новом чате.",
+    coverMadeBy: "",
     coverAuthor: "Степан Сазанавец",
     coverCreated: "июнь 2026",
     coverChannel: "канал @psyreq",
@@ -85,7 +89,7 @@ const UI = {
     prev: "Назад",
     progress: (done, total) => `${done} из ${total} глав пройдено`,
     lab: { source: "Источник / вход", prompt: "Промпт / действие", output: "Выход / проверка", openCopy: (f) => `Открой или скопируй <code>${f}</code>.` },
-    routeDone: { title: "Кейс 1 пройден", body: "Ты прошёл полный маршрут Кейса 1. Прогони scorecard из пяти проверок на своём результате и реши: оставить, поменять или отказаться. Agentic BA ещё в работе; справочные главы доступны отдельно.", cta: "Открыть scorecard", share: "Поделиться плейбуком", shared: "Ссылка скопирована", invite: "Собрал что-то по нему? Поделись в <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Нашёл проблему? Пиши в <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
+    routeDone: { title: "Кейс 1 пройден", body: "Ты прошёл полный маршрут Кейса 1. Прогони scorecard из пяти проверок на своём результате и реши: оставить, поменять или отказаться. Agentic BA ещё в работе; справочные главы доступны отдельно.", share: "Поделиться плейбуком", shared: "Ссылка скопирована", invite: "Собрал что-то по нему? Поделись в <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Нашёл проблему? Пиши в <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   }
 };
 
@@ -790,9 +794,9 @@ const renderChapter = () => {
     ? `<span class="status-badge" data-status="${status}">${ui.status[status]}</span>`
     : "";
   const routeDone = CASE_ROUTE.every(id => completed.includes(id));
-  const showMilestone = routeDone && current === CASE_ROUTE[CASE_ROUTE.length - 1];
-  const milestone = showMilestone
-    ? `<aside class="milestone"><strong>${ui.routeDone.title}</strong><p>${ui.routeDone.body}</p><div class="milestone-actions"><button class="button button-primary" type="button" data-goto="check-output">${ui.routeDone.cta}</button><button class="button button-ghost" type="button" data-share>${ui.routeDone.share}</button></div><p class="milestone-invite">${ui.routeDone.invite}</p></aside>`
+  const completedScore = routeDone && current === CASE_ROUTE[CASE_ROUTE.length - 1];
+  const milestone = completedScore
+    ? `<aside class="milestone"><strong>${ui.routeDone.title}</strong><p>${ui.routeDone.body}</p><div class="milestone-actions"><button class="button button-ghost" type="button" data-share>${ui.routeDone.share}</button></div><p class="milestone-invite">${ui.routeDone.invite}</p></aside>`
     : "";
   $("#reader-body").innerHTML =
     milestone +
@@ -805,7 +809,7 @@ const renderChapter = () => {
   const nextBtn = $("#next-step");
   prevBtn.hidden = idx === 0;
   prevBtn.textContent = ui.prev;
-  nextBtn.hidden = current === REFERENCE_CHAPTERS[REFERENCE_CHAPTERS.length - 1];
+  nextBtn.hidden = completedScore || current === REFERENCE_CHAPTERS[REFERENCE_CHAPTERS.length - 1];
   nextBtn.textContent = status !== "available"
     ? ui.nextReference
     : current === REFERENCE_CHAPTERS[0]
@@ -843,8 +847,19 @@ const markDone = (id) => {
 
 const refreshStartLabel = () => {
   const ui = t();
-  const started = completed.length > 0 || localStorage.getItem(KEY_CURRENT);
+  const started = completed.length > 0 || current !== CASE_ROUTE[0];
   $("#start-playbook").textContent = started ? ui.coverResume : ui.coverStart;
+  $("#reset-progress").hidden = !started;
+};
+
+const resetProgress = () => {
+  if (!window.confirm(t().resetConfirm)) return;
+  completed = [];
+  current = CASE_ROUTE[0];
+  localStorage.removeItem(KEY_CURRENT);
+  localStorage.removeItem(KEY_COMPLETED);
+  history.replaceState(null, "", location.pathname + location.search);
+  refreshStartLabel();
 };
 
 const setLanguage = (next) => {
@@ -902,6 +917,8 @@ document.querySelectorAll("[data-lang]").forEach(btn => {
 
 $("#start-playbook").addEventListener("click", () => enterApp(false));
 $("#browse-map").addEventListener("click", () => enterApp(true));
+$("#cover-chapters").addEventListener("click", () => enterApp(true));
+$("#reset-progress").addEventListener("click", resetProgress);
 $("#to-cover").addEventListener("click", showCover);
 $("#menu-toggle").addEventListener("click", () => {
   if ($("#sidebar").classList.contains("is-open")) closeMenu(); else openMenu();
