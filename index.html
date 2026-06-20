@@ -50,7 +50,7 @@
       </p>
     </div>
     <div class="cover-toolbar">
-      <button class="cover-chapters" id="cover-chapters" type="button">
+      <button class="cover-chapters" id="cover-chapters" type="button" aria-expanded="false" aria-controls="cover-chapter-picker">
         <span aria-hidden="true">☰</span> <span data-i18n="menu">Chapters</span>
       </button>
       <div class="language-switch" role="group" aria-label="Language">
@@ -58,6 +58,14 @@
         <button type="button" data-lang="ru" aria-pressed="false">RU</button>
       </div>
     </div>
+    <button class="cover-picker-scrim" id="cover-picker-scrim" type="button" data-i18n-aria="close" aria-label="Close chapters" hidden></button>
+    <aside class="cover-chapter-picker" id="cover-chapter-picker" aria-label="Chapters" hidden>
+      <div class="cover-picker-head">
+        <strong data-i18n="menu">Chapters</strong>
+        <button class="cover-picker-close" id="cover-picker-close" type="button" data-i18n-aria="close" aria-label="Close chapters">×</button>
+      </div>
+      <nav class="chapter-nav cover-picker-nav" id="cover-chapter-nav" aria-label="Chapters"></nav>
+    </aside>
   </section>
 
   <!-- APP SHELL: utilitarian learning reader -->

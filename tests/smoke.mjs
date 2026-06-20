@@ -116,7 +116,8 @@ const checks = [
   ["local preview does not load production assets through a base tag", !html.includes("<base ")],
   ["cover has a Start Playbook entry control", html.includes('id="start-playbook"')],
   ["cover credits the author, release month, portfolio, and channel in both languages", html.includes('class="cover-credit"') && html.includes('href="https://sazanavets.cc/"') && html.includes('href="https://t.me/psyreq"') && ["Made by", "Stepan Sazanavets", "June 2026", "Степан Сазанавец", "июнь 2026", "канал @psyreq"].every(text => js.includes(text) || html.includes(text)) && !js.includes('coverMadeBy: "Сделал"')],
-  ["cover header and main content both open the chapter browser", html.includes('id="cover-chapters"') && html.includes('id="browse-map"') && js.includes('$("#cover-chapters").addEventListener("click", () => enterApp(true))') && js.includes('$("#browse-map").addEventListener("click", () => enterApp(true))')],
+  ["cover chapter controls open a picker without starting the current chapter", html.includes('id="cover-chapter-picker"') && html.includes('id="cover-chapter-nav"') && js.includes('$("#cover-chapters").addEventListener("click", openCoverPicker)') && js.includes('$("#browse-map").addEventListener("click", openCoverPicker)') && !js.includes('$("#cover-chapters").addEventListener("click", () => enterApp(true))')],
+  ["cover chapter picker enters the reader only after a chapter choice", js.includes('$("#cover-chapter-nav").addEventListener("click"') && js.includes("enterChapterFromCover(btn.dataset.goto)") && js.includes("closeCoverPicker()")],
   ["cover offers a localized confirmed progress reset", html.includes('id="reset-progress"') && ["Start over", "Начать заново", "Start over and clear your Case 1 progress?", "Начать заново и сбросить прогресс Кейса 1?"].every(text => js.includes(text)) && js.includes("window.confirm(t().resetConfirm)")],
   ["progress reset clears route state, restores Start Here, and preserves language", js.includes("localStorage.removeItem(KEY_CURRENT)") && js.includes("localStorage.removeItem(KEY_COMPLETED)") && js.includes("current = CASE_ROUTE[0]") && !js.includes("localStorage.removeItem(KEY_LANG)")],
   ["app shell, sidebar nav, and focused reader exist", html.includes('id="app-shell"') && html.includes('id="chapter-nav"') && html.includes('id="reader"')],
@@ -200,7 +201,7 @@ const checks = [
   ["guided lab uses sandbox panels", ["lab-panels", "lab-panel", "Source / input", "Prompt / action", "Output / check"].every(text => js.includes(text) || css.includes(text))],
   ["user story chapter restores the final BA pass in both languages", js.includes("Apply the review findings, then make the BA final pass") && js.includes("Примени находки ревью, затем сделай финальный проход BA")],
   ["benchmark separates the broader Use Case workflow from Case 1", js.includes("The Use Case rows below belong to the broader measured workflow, not the Case 1 route") && js.includes("Строки про Use Cases ниже относятся к более широкому измеренному воркфлоу, а не к маршруту Кейса 1")],
-  ["Browse the map opens the overlay only on mobile", js.includes('openNav && window.matchMedia("(max-width: 860px)").matches')],
+  ["cover chapter picker replaces the old enter-app overlay path", !js.includes("openNav") && js.includes("openCoverPicker")],
   ["language, current chapter, and completion persist", js.includes("playbook-lang") && js.includes("playbook-current") && js.includes("playbook-completed")],
   ["mobile cover reveals the character with the approved crop and shade", css.includes(".cover-art { object-position: 86% center; }") && css.includes("rgba(4, 9, 20, 0.99) 0%") && css.includes("rgba(4, 9, 20, 0.28) 100%")],
 

@@ -33,6 +33,7 @@ const UI = {
     coverBrowse: "Browse chapters",
     resetProgress: "Start over",
     resetConfirm: "Start over and clear your Case 1 progress?",
+    close: "Close chapters",
     coverNote: "Start with the hard part: create an AI-ready project, put context in files, and get the first working artifact set. Keep growing it instead of rebuilding each new chat.",
     coverMadeBy: "Made by",
     coverAuthor: "Stepan Sazanavets",
@@ -67,6 +68,7 @@ const UI = {
     coverBrowse: "Открыть главы",
     resetProgress: "Начать заново",
     resetConfirm: "Начать заново и сбросить прогресс Кейса 1?",
+    close: "Закрыть главы",
     coverNote: "Заводим AI-ready проект, кладём контекст в файлы и получаем первый рабочий набор артефактов. Дальше это можно развивать, а не пересобирать в каждом новом чате.",
     coverMadeBy: "",
     coverAuthor: "Степан Сазанавец",
@@ -773,10 +775,11 @@ const renderNav = () => {
   const caseLinks = CASE_ROUTE.map((id, i) => renderChapterLink(id, { index: i + 1 })).join("");
   const agenticLink = renderChapterLink("agentic-ba", { showIndex: false });
   const referenceLinks = REFERENCE_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false })).join("");
-  $("#chapter-nav").innerHTML = homeLink
-    + renderNavGroup(ui.navCase, caseLinks)
+  const groupedLinks = renderNavGroup(ui.navCase, caseLinks)
     + renderNavGroup(ui.navInProgress, agenticLink)
     + renderNavGroup(ui.navReferences, referenceLinks);
+  $("#chapter-nav").innerHTML = homeLink + groupedLinks;
+  $("#cover-chapter-nav").innerHTML = groupedLinks;
 };
 
 const renderProgress = () => {
@@ -872,21 +875,48 @@ const setLanguage = (next) => {
     const val = ui[el.dataset.i18n];
     if (typeof val === "string") el.textContent = val;
   });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const val = ui[el.dataset.i18nAria];
+    if (typeof val === "string") el.setAttribute("aria-label", val);
+  });
   document.querySelectorAll("[data-lang]").forEach(btn => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
   });
   refreshStartLabel();
   if (!$("#app-shell").hidden) renderChapter();
+  else if (!$("#cover-chapter-picker").hidden) renderNav();
 };
 
 /* ---------- Cover <-> app + mobile menu ---------- */
 
-const enterApp = (openNav) => {
+const openCoverPicker = () => {
+  renderNav();
+  $("#cover-picker-scrim").hidden = false;
+  $("#cover-chapter-picker").hidden = false;
+  $("#cover-chapters").setAttribute("aria-expanded", "true");
+  $("#cover-picker-close").focus();
+};
+
+const closeCoverPicker = () => {
+  $("#cover-picker-scrim").hidden = true;
+  $("#cover-chapter-picker").hidden = true;
+  $("#cover-chapters").setAttribute("aria-expanded", "false");
+};
+
+const enterChapterFromCover = (id) => {
+  if (!ORDER.includes(id)) return;
+  current = id;
+  localStorage.setItem(KEY_CURRENT, current);
+  closeCoverPicker();
+  enterApp();
+  track("chapter", { chapter: id, lang });
+};
+
+const enterApp = () => {
   $("#cover").hidden = true;
   $("#app-shell").hidden = false;
   if (location.hash.slice(1) !== current) location.hash = current;
   renderChapter();
-  if (openNav && window.matchMedia("(max-width: 860px)").matches) openMenu();
   track("open-app", { chapter: current });
 };
 
@@ -915,9 +945,11 @@ document.querySelectorAll("[data-lang]").forEach(btn => {
   btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
 });
 
-$("#start-playbook").addEventListener("click", () => enterApp(false));
-$("#browse-map").addEventListener("click", () => enterApp(true));
-$("#cover-chapters").addEventListener("click", () => enterApp(true));
+$("#start-playbook").addEventListener("click", enterApp);
+$("#browse-map").addEventListener("click", openCoverPicker);
+$("#cover-chapters").addEventListener("click", openCoverPicker);
+$("#cover-picker-close").addEventListener("click", closeCoverPicker);
+$("#cover-picker-scrim").addEventListener("click", closeCoverPicker);
 $("#reset-progress").addEventListener("click", resetProgress);
 $("#to-cover").addEventListener("click", showCover);
 $("#menu-toggle").addEventListener("click", () => {
@@ -933,6 +965,15 @@ $("#chapter-nav").addEventListener("click", (e) => {
   }
   const btn = e.target.closest("[data-goto]");
   if (btn) goTo(btn.dataset.goto);
+});
+
+$("#cover-chapter-nav").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-goto]");
+  if (btn) enterChapterFromCover(btn.dataset.goto);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#cover-chapter-picker").hidden) closeCoverPicker();
 });
 
 $("#next-step").addEventListener("click", () => {
@@ -1002,7 +1043,7 @@ window.addEventListener("hashchange", () => {
   const rawId = location.hash.slice(1);
   const id = normalizeChapterId(rawId);
   if (ORDER.includes(id)) {
-    if ($("#app-shell").hidden) enterApp(false);
+    if ($("#app-shell").hidden) enterApp();
     if (id !== current || rawId !== id) goTo(id);
   } else if (!$("#app-shell").hidden) {
     showCover();
@@ -1015,5 +1056,5 @@ const initHash = normalizeChapterId(location.hash.slice(1));
 if (ORDER.includes(initHash)) {
   current = initHash;
   localStorage.setItem(KEY_CURRENT, current);
-  enterApp(false);
+  enterApp();
 }
