@@ -204,6 +204,7 @@ const checks = [
   ["cover chapter picker replaces the old enter-app overlay path", !js.includes("openNav") && js.includes("openCoverPicker")],
   ["language, current chapter, and completion persist", js.includes("playbook-lang") && js.includes("playbook-current") && js.includes("playbook-completed")],
   ["mobile cover reveals the character with the approved crop and shade", css.includes(".cover-art { object-position: 86% center; }") && css.includes("rgba(4, 9, 20, 0.99) 0%") && css.includes("rgba(4, 9, 20, 0.28) 100%")],
+  ["short mobile cover reserves space below the top toolbar", css.includes("@media (max-width: 560px) and (max-height: 720px)") && css.includes(".cover { align-items: flex-start; }") && css.includes(".cover-copy { padding-top: 96px; }")],
 
   // --- NFR rule: no forced per-story requirement ---
   ["no forced per-story NFR rule in app.js or downloads", !["at least one non-functional requirement per story", "одно нефункциональное требование в каждую story"].some(text => js.includes(text) || Object.values(downloadContent).some(c => c.includes(text)))],
