@@ -183,8 +183,9 @@ const checks = [
 
   // --- Truthful, sourced bilingual content ---
   ["the product name and early access version are present", js.includes("AI BA/PO Playbook") && js.includes("Early Access") && js.includes("v0.1")],
-  ["Russian cover explains persistent project context", js.includes("контекст проекта, который остаётся") && js.includes("не начинаешь каждый раз заново") && js.includes("AI-ready проект") && js.includes("первый рабочий набор артефактов")],
+  ["Russian cover explains persistent project context", js.includes("контекст проекта в файлах") && js.includes("в следующем чате не начинать заново") && js.includes("AI-ready проект")],
   ["Russian cover note starts directly with the project setup", js.includes('coverNote: "Заводим AI-ready проект') && !js.includes("Начинаем с самого сложного")],
+  ["cover limits review gates to PRD draft and user stories in both languages", js.includes("with review gates after the PRD draft and user stories") && js.includes("с review-гейтами после PRD draft и user stories") && !js.includes("each passed through a review gate")],
   ["HTML metadata describes the current Alpha route", html.includes("intermediate notes, a PRD draft, and user stories") && !html.includes("review-ready BA artifact")],
   ["measured BA workflow is quoted with both numbers", js.includes("17.5") && js.includes("5.75")],
   ["the Alpha BA workflow chain is shown", ["Intermediate Notes", "PRD Draft", "User Stories"].every(stage => js.includes(stage))],
