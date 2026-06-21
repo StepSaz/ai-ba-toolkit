@@ -4,7 +4,7 @@ Use this after the PRD draft is reviewed. The goal is a small set of usable stor
 
 ---
 
-Read `context.md`, `decisions.md`, `formats.md`, the PRD draft, and the intermediate notes.
+Read `context.md`, `decisions.md`, `formats.md`, the PRD draft, and the structured notes.
 
 Create 3-5 user stories for the MVP flow.
 
@@ -30,5 +30,5 @@ Output format:
 ===== PASTE PRD DRAFT BELOW =====
 <paste PRD draft here>
 
-===== PASTE INTERMEDIATE NOTES BELOW =====
-<paste intermediate notes here>
+===== PASTE STRUCTURED NOTES BELOW =====
+<paste structured notes here>

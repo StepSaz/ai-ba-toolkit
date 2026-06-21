@@ -1,4 +1,4 @@
-# Demo Intermediate Notes: Self-Service Refund
+# Demo Structured Notes: Self-Service Refund
 
 Source: `demo-context.md` + `demo-meeting-notes.md`.
 

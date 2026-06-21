@@ -13,7 +13,7 @@ const STATUS = {
   "start-here": "available",
   "workspace": "available",
   "real-notes": "available",
-  "intermediate-notes": "available",
+  "structured-notes": "available",
   "prd-draft": "available",
   "user-stories": "available",
   "check-output": "available",
@@ -27,13 +27,13 @@ const UI = {
     coverBadge: "Early Access · v0.1",
     coverUpdated: "Updated Jun 2026",
     coverTitle: "AI BA/PO Playbook",
-    coverLead: "Stop starting every chat from scratch. One finishable flow takes raw meeting notes to a PRD and user stories - and leaves you reusable project context, not another pile of throwaway chats.",
+    coverLead: "Stop starting every AI chat with a recap of \"what happened in the last episode\". Time to set up a workflow!",
     coverStart: "Start Playbook",
     coverResume: "Resume Playbook",
     resetProgress: "Start over",
     resetConfirm: "Start over and clear your Case 1 progress?",
     close: "Close chapters",
-    coverNote: "Set up an AI-ready project, put the context in files, and run one real route end to end: meeting notes, intermediate notes, PRD draft, user stories - with review gates after the PRD draft and user stories to keep the outputs grounded in your sources. No project yet? It onboards the AI from scratch. Already set up? Drop your notes in and run the same route, without rebuilding it each chat.",
+    coverNote: "Set up an AI-ready project, build coherent context, and run the flow: raw notes, structured notes, PRD draft, user stories - with review gates after the PRD draft and user stories so AI does not hallucinate. No project yet? The flow onboards AI from scratch. Already have one? Add to the context and go write stories.",
     coverMadeBy: "Made by",
     coverAuthor: "Stepan Sazanavets",
     coverCreated: "June 2026",
@@ -61,13 +61,13 @@ const UI = {
     coverBadge: "Early Access · v0.1",
     coverUpdated: "Обновлено в июне 2026",
     coverTitle: "AI BA/PO Playbook",
-    coverLead: "Хватит начинать каждый чат с нуля. Один проходимый флоу превращает сырые заметки встречи в PRD и user stories - и оставляет контекст проекта в файлах, чтобы в следующем чате не начинать заново.",
+    coverLead: "Хватит начинать каждый чат с ИИ с пересказа \"что было в прошлой серии\". Пора настроить воркфлоу!",
     coverStart: "Начать Playbook",
     coverResume: "Продолжить Playbook",
     resetProgress: "Начать заново",
     resetConfirm: "Начать заново и сбросить прогресс Кейса 1?",
     close: "Закрыть главы",
-    coverNote: "Заводим AI-ready проект, кладём контекст в файлы и проходим один реальный маршрут: заметки встречи, intermediate notes, PRD draft, user stories - с review-гейтами после PRD draft и user stories, чтобы AI не сочинял лишнего. Нет проекта - флоу онбордит AI с нуля. Уже есть - подкладываешь заметки и идёшь по маршруту, не пересобирая всё заново.",
+    coverNote: "Заводим AI-ready проект, создаем целостный контекст и проходим флоу: сырые заметки, структурированные заметки, PRD draft, user stories - с review-гейтами после PRD draft и user stories, чтобы AI не галлюционировал. Нет проекта - флоу онбордит AI с нуля. Уже есть - дополняешь контекст и идёшь делать стори.",
     coverMadeBy: "",
     coverAuthor: "Степан Сазанавец",
     coverCreated: "июнь 2026",
@@ -102,9 +102,9 @@ You are initializing a portable, AI-ready project folder for a business analyst.
 Work across tools: write BOTH AGENTS.md (Codex) and CLAUDE.md (Claude Code).
 
 1. Ask me three things: project name + one line, the domain, and personal (lives in GitHub) or work (local only).
-2. Create: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/, and artifacts/{intermediate-notes,prd,use-cases,user-stories,diagrams}/.
+2. Create: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/, and artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/.
 3. AGENTS.md and CLAUDE.md (same content, under 40 lines): who I am; "always read context.md and formats.md first, check decisions.md before proposing"; be concise; no implementation details in BA artifacts; no test cases in user stories; apply INVEST to every story; show me a diff before editing context.
-4. Pre-fill formats.md with Intermediate Notes, PRD, User Story, PlantUML and Mermaid templates.
+4. Pre-fill formats.md with Structured Notes, PRD, User Story, PlantUML and Mermaid templates.
 5. Show me the folder tree and the two entry files, then stop and wait.
 
 The full download adds the browser-chat flow, tooling, sub-agents, and MCP.`;
@@ -116,16 +116,16 @@ const INIT_PROMPT_RU = `Init-промпт (стартовый) - для Codex и
 Работай кросс-тульно: создай И AGENTS.md (Codex), И CLAUDE.md (Claude Code).
 
 1. Задай мне три вопроса: название проекта + одна строка, домен, и личный (живёт в GitHub) или рабочий (только локально).
-2. Создай: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/ и artifacts/{intermediate-notes,prd,use-cases,user-stories,diagrams}/.
+2. Создай: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/ и artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/.
 3. AGENTS.md и CLAUDE.md (одинаковые, до 40 строк): кто я; «всегда сначала читай context.md и formats.md, проверяй decisions.md перед предложениями»; коротко; никаких деталей реализации в BA-артефактах; никаких тест-кейсов в user stories; применяй INVEST к каждой story; показывай дифф перед правкой контекста.
-4. Заполни formats.md шаблонами Intermediate Notes, PRD, User Story, PlantUML и Mermaid.
+4. Заполни formats.md шаблонами Structured Notes, PRD, User Story, PlantUML и Mermaid.
 5. Покажи дерево папок и два входных файла, затем остановись и жди.
 
 Полный файл ниже добавляет вариант с браузерным чатом, тулинг, саб-агентов и MCP.`;
 
 const NOTES_PROMPT_EN = `Read context.md, decisions.md, and formats.md before you start.
 
-I'm pasting raw meeting notes or a transcript below. Convert them into intermediate notes.
+I'm pasting raw meeting notes or a transcript below. Convert them into structured notes.
 - Use only the source material and reusable project context.
 - Do not invent answers, names, dates, metrics, or decisions.
 - Preserve contradictions instead of resolving them silently.
@@ -142,7 +142,7 @@ Human checkpoint before Step 2: after reviewing the output, stop. Read Contradic
 
 const NOTES_PROMPT_RU = `Сначала прочитай context.md, decisions.md и formats.md.
 
-Ниже я вставлю сырые заметки со встречи или транскрипт. Преврати их в промежуточные заметки.
+Ниже я вставлю сырые заметки со встречи или транскрипт. Преврати их в структурированные заметки.
 - Используй только исходник и переиспользуемый контекст проекта.
 - Не выдумывай ответы, имена, даты, метрики или решения.
 - Сохраняй противоречия, а не решай их молча.
@@ -157,10 +157,10 @@ const NOTES_PROMPT_RU = `Сначала прочитай context.md, decisions.m
 ===== ВСТАВЬ СЫРЫЕ ЗАМЕТКИ ИЛИ ТРАНСКРИПТ НИЖЕ =====
 <вставь сюда свои заметки или транскрипт>`;
 
-const PRD_PROMPT_EN = `Read context.md, decisions.md, formats.md, and the intermediate notes.
+const PRD_PROMPT_EN = `Read context.md, decisions.md, formats.md, and the structured notes.
 
 Create a compact PRD draft for the smallest useful product increment.
-- Use the intermediate notes as the source of truth.
+- Use the structured notes as the source of truth.
 - Do not resolve open questions by guessing.
 - Keep assumptions explicit.
 - Keep implementation details out.
@@ -168,15 +168,15 @@ Create a compact PRD draft for the smallest useful product increment.
 Output sections:
 Product overview; Target users; Problem; Key value; MVP scope; Out of scope; Feature requirements; Non-functional requirements; Dependencies; Success metrics; Open questions before build; Traceability notes.
 
-After generating the PRD draft, run the source review gate prompt before moving to user stories. Validate the PRD against the intermediate notes and source material, fix findings, then proceed.
+After generating the PRD draft, run the source review gate prompt before moving to user stories. Validate the PRD against the structured notes and source material, fix findings, then proceed.
 
-===== PASTE INTERMEDIATE NOTES BELOW =====
-<paste intermediate notes here>`;
+===== PASTE STRUCTURED NOTES BELOW =====
+<paste structured notes here>`;
 
-const PRD_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md и промежуточные заметки.
+const PRD_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md и структурированные заметки.
 
 Создай компактный PRD draft для минимального полезного продуктового инкремента.
-- Используй промежуточные заметки как источник правды.
+- Используй структурированные заметки как источник правды.
 - Не закрывай открытые вопросы догадками.
 - Явно помечай допущения.
 - Не добавляй детали реализации.
@@ -184,12 +184,12 @@ const PRD_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md и 
 Разделы выхода:
 Обзор продукта; Целевые пользователи; Проблема; Ключевая ценность; MVP scope; Вне scope; Функциональные требования; Нефункциональные требования; Зависимости; Метрики успеха; Открытые вопросы до разработки; Traceability notes.
 
-После генерации PRD draft запусти source review gate перед переходом к user stories. Проверь PRD против промежуточных заметок и исходников, исправь находки, затем продолжай.
+После генерации PRD draft запусти source review gate перед переходом к user stories. Проверь PRD против структурированных заметок и исходников, исправь находки, затем продолжай.
 
-===== ВСТАВЬ ПРОМЕЖУТОЧНЫЕ ЗАМЕТКИ НИЖЕ =====
-<вставь промежуточные заметки сюда>`;
+===== ВСТАВЬ СТРУКТУРИРОВАННЫЕ ЗАМЕТКИ НИЖЕ =====
+<вставь структурированные заметки сюда>`;
 
-const STORIES_PROMPT_EN = `Read context.md, decisions.md, formats.md, the PRD draft, and the intermediate notes.
+const STORIES_PROMPT_EN = `Read context.md, decisions.md, formats.md, the PRD draft, and the structured notes.
 
 Create 3-5 user stories for the MVP flow.
 - Use Given-When-Then acceptance criteria.
@@ -203,10 +203,10 @@ After generating the stories, run the source review gate prompt before the BA fi
 ===== PASTE PRD DRAFT BELOW =====
 <paste PRD draft here>
 
-===== PASTE INTERMEDIATE NOTES BELOW =====
-<paste intermediate notes here>`;
+===== PASTE STRUCTURED NOTES BELOW =====
+<paste structured notes here>`;
 
-const STORIES_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md, PRD draft и промежуточные заметки.
+const STORIES_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md, PRD draft и структурированные заметки.
 
 Создай 3-5 user stories для MVP-флоу.
 - Добавь acceptance criteria в Given-When-Then.
@@ -220,8 +220,8 @@ const STORIES_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md
 ===== ВСТАВЬ PRD DRAFT НИЖЕ =====
 <вставь PRD draft сюда>
 
-===== ВСТАВЬ ПРОМЕЖУТОЧНЫЕ ЗАМЕТКИ НИЖЕ =====
-<вставь промежуточные заметки сюда>`;
+===== ВСТАВЬ СТРУКТУРИРОВАННЫЕ ЗАМЕТКИ НИЖЕ =====
+<вставь структурированные заметки сюда>`;
 
 const REVIEW_GATE_EN = `Read context.md, decisions.md, formats.md, the source material, and the draft artifact.
 
@@ -232,7 +232,7 @@ Find: unsupported claims; ambiguous wording; unmarked assumptions; hallucination
 Then produce: Review findings by Critical / Important / Minor; Required changes; Revised artifact; Ready for BA final pass: yes/no.
 
 ===== PASTE SOURCE MATERIAL BELOW =====
-<paste source notes, intermediate notes, or PRD draft here>
+<paste source notes, structured notes, or PRD draft here>
 
 ===== PASTE DRAFT ARTIFACT BELOW =====
 <paste draft artifact here>`;
@@ -246,7 +246,7 @@ const REVIEW_GATE_RU = `Прочитай context.md, decisions.md, formats.md, �
 Затем выдай: находки ревью по Critical / Important / Minor; обязательные правки; исправленный артефакт; готово к финальному проходу BA: да/нет.
 
 ===== ВСТАВЬ ИСХОДНЫЕ МАТЕРИАЛЫ НИЖЕ =====
-<вставь исходные заметки, промежуточные заметки или PRD draft>
+<вставь исходные заметки, структурированные заметки или PRD draft>
 
 ===== ВСТАВЬ ЧЕРНОВОЙ АРТЕФАКТ НИЖЕ =====
 <вставь черновой артефакт>`;
@@ -256,18 +256,18 @@ const TREE_EN = `project-name/
   CLAUDE.md       <- entry point for Claude Code
   context.md      <- 1-2 page, tool-agnostic project brief
   decisions.md    <- one-line log of what we settled
-  formats.md      <- templates: intermediate notes, PRD, user stories, diagrams
+  formats.md      <- templates: structured notes, PRD, user stories, diagrams
   notes/          <- meeting notes, transcripts, raw drafts
-  artifacts/      <- finished deliverables (intermediate-notes/ prd/ user-stories/ ...)`;
+  artifacts/      <- finished deliverables (structured-notes/ prd/ user-stories/ ...)`;
 
 const TREE_RU = `project-name/
   AGENTS.md       <- вход для Codex
   CLAUDE.md       <- вход для Claude Code
   context.md      <- бриф проекта на 1-2 страницы, без привязки к тулу
   decisions.md    <- однострочный лог принятых решений
-  formats.md      <- шаблоны: intermediate notes, PRD, user stories, диаграммы
+  formats.md      <- шаблоны: structured notes, PRD, user stories, диаграммы
   notes/          <- заметки со встреч, транскрипты, черновики
-  artifacts/      <- готовые документы (intermediate-notes/ prd/ user-stories/ ...)`;
+  artifacts/      <- готовые документы (structured-notes/ prd/ user-stories/ ...)`;
 
 /* ---------- Chapter content (per language) ---------- */
 
@@ -276,7 +276,7 @@ const chapters = {
     "start-here": {
       title: "Start here - Case 1",
       blocks: [
-        { t: "lead", html: "Case 1 is the first complete route: one 60-90 minute sitting that creates an AI-ready project, adds real meeting notes or a transcript, turns them into intermediate notes, then produces a PRD draft and user stories." },
+        { t: "lead", html: "Case 1 is the first complete route out of the recap loop: in one 60-90 minute sitting, you set up an AI-ready project, add real meeting notes or a transcript, turn them into structured notes, then produce a PRD draft and user stories." },
         { t: "note", h: "Case 1:", html: "This is the full Early Access path from empty folder to first usable artifact set. You can stop after this case, run the scorecard, and already have the core result. More cases can be added later without changing this one." },
         { t: "note", h: "Before you start:", html: "Three things. <strong>A capable model</strong> - a paid Claude or OpenAI plan, or API credits; Gemini in browser and Perplexity in browser are optional for second opinions and research. <strong>An agent that reads a project folder</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> or <a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> in a terminal (<code>npm i -g @openai/codex</code> or <code>npm i -g @anthropic-ai/claude-code</code>). <strong>An empty project folder</strong> - GitHub is optional but lets you switch between the two agents without losing context. No terminal? Run the route in a browser chat: create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session." },
         { t: "note", h: "Tip:", html: "Open this playbook on half your screen and Codex or Claude Code on the other half, then work the route step by step." },
@@ -284,8 +284,8 @@ const chapters = {
         { t: "steps", items: [
           { h: "Set up the AI workspace", b: "Create the AI-ready project folder and fill a minimal context pack. <a href=\"#workspace\">Chapter 2.</a>" },
           { h: "Add real notes", b: "Paste a real transcript or your meeting notes into notes/. Rough input is fine. <a href=\"#real-notes\">Chapter 3.</a>" },
-          { h: "Create intermediate notes", b: "Extract facts, decisions, assumptions, contradictions, open questions, risks, and scope candidates. This is the guardrail layer. <a href=\"#intermediate-notes\">Chapter 4.</a>" },
-          { h: "Create a PRD draft", b: "Use the intermediate notes to write a compact MVP PRD draft. Run the source review gate before moving on. <a href=\"#prd-draft\">Chapter 5.</a>" },
+          { h: "Create structured notes", b: "Extract facts, decisions, assumptions, contradictions, open questions, risks, and scope candidates. This is the guardrail layer. <a href=\"#structured-notes\">Chapter 4.</a>" },
+          { h: "Create a PRD draft", b: "Use the structured notes to write a compact MVP PRD draft. Run the source review gate before moving on. <a href=\"#prd-draft\">Chapter 5.</a>" },
           { h: "Create user stories", b: "Turn the reviewed PRD draft into 3-5 user stories with Given-When-Then acceptance criteria and INVEST self-review. <a href=\"#user-stories\">Chapter 6.</a>" },
           { h: "Score Case 1", b: "Run the five-check scorecard on your output. Decide whether to keep, change, or drop the workflow. <a href=\"#check-output\">Chapter 7.</a>" }
         ] },
@@ -297,7 +297,7 @@ const chapters = {
     "workspace": {
       title: "Set up the AI workspace",
       blocks: [
-        { t: "lead", html: "The reusable system behind the route is boring on purpose: one folder per project, a few Markdown files any agent can read. The point is that the box outlives whichever model you use today." },
+        { t: "lead", html: "The reusable system behind the route is boring on purpose: one folder per project, a few Markdown files any agent can read. Set it up once, and the next chat reads the project files instead of asking for another recap." },
         { t: "code", body: TREE_EN },
         { t: "h", html: "What each file does" },
         { t: "ul", items: [
@@ -314,7 +314,7 @@ const chapters = {
         { t: "prompt", title: "Init prompt (starter)", file: "init-workspace-prompt.md", body: INIT_PROMPT_EN },
         { t: "cards", items: [
           { tag: "CONTEXT", h: "Minimal context pack", b: "One-page context.md: goal, scope, constraints, stakeholders, state.", foot: "<a class=\"download-link\" href=\"downloads/context-template.md\" download>Download .md</a>" },
-          { tag: "FORMATS", h: "formats.md (all artifacts)", b: "Intermediate Notes, PRD, Use Case, User Story, PlantUML, Mermaid + INVEST review rules.", foot: "<a class=\"download-link\" href=\"downloads/formats.md\" download>Download .md</a>" }
+          { tag: "FORMATS", h: "formats.md (all artifacts)", b: "Structured Notes, PRD, Use Case, User Story, PlantUML, Mermaid + INVEST review rules.", foot: "<a class=\"download-link\" href=\"downloads/formats.md\" download>Download .md</a>" }
         ] },
         { t: "links", items: [
           { href: "https://t.me/psyreq/126", label: "Toolbox (post 1/5)" },
@@ -327,7 +327,7 @@ const chapters = {
     "real-notes": {
       title: "Add real notes",
       blocks: [
-        { t: "lead", html: "Raw input becomes durable project context. Meeting notes or an existing transcript are fully supported today - paste them into notes/ and the next chapter shows how to make them usable." },
+        { t: "lead", html: "Raw notes are source material, not reusable project context yet. Put meeting notes or an existing transcript into notes/; the next chapter turns them into structured notes you can safely use for the PRD." },
         { t: "pipeline", items: [
           "voice note / meeting recording / video / PDF / raw note",
           "transcription or extraction",
@@ -340,7 +340,7 @@ const chapters = {
         { t: "p", html: "The unlock is treating text as the interface: once your standards live in Markdown files, even a bot built next to that folder inherits your voice and rules for free." },
         { t: "lab", title: "Guided lab", eyebrow: "Before → structured outputs", intro: "Use the refund demo as a rehearsal before running the route on your own notes. These are short excerpts, not full outputs. The demo notes are in Russian with embedded English terms - the same mix that shows up in real product capture.", steps: [
           { label: "Raw input", h: "Start with ugly notes", body: "Support: ~200 refund tickets/week.\nProduct: MVP should cover self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Do not clean this up yet. Paste the mess as source material.", file: "demo-meeting-notes.md" },
-          { label: "Step 1", h: "Create intermediate notes", body: "Facts: ~200 refund tickets/week.\nDecision: self-service refund request is MVP candidate.\nAssumption: eligibility window is required but unconfirmed.\nOpen question: final refund window and approval threshold before build.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: review contradictions/open questions, update decisions.md, then continue.", file: "demo-intermediate-notes.md" },
+          { label: "Step 1", h: "Create structured notes", body: "Facts: ~200 refund tickets/week.\nDecision: self-service refund request is MVP candidate.\nAssumption: eligibility window is required but unconfirmed.\nOpen question: final refund window and approval threshold before build.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: review contradictions/open questions, update decisions.md, then continue.", file: "demo-structured-notes.md" },
           { label: "Step 2", h: "Create a PRD draft", body: "MVP scope: customer refund request + status tracking.\nOut of scope: partial refunds until policy is confirmed.\nGlobal NFR: customer status text must be clear and auditable.\nOpen question: final refund window.", check: "Source review gate after PRD: find unsupported claims before writing stories.", file: "demo-prd-draft.md" },
           { label: "Step 3", h: "Create user stories", body: "Story: request a refund as a customer.\nAcceptance criteria: Given an eligible order, When I submit a request, Then I receive a reference.\nNFR reference: only if a global PRD constraint directly affects this story.", check: "Source review gate after PRD and stories: run it once after the PRD draft, then again after the stories.", file: "demo-user-stories.md" }
         ] },
@@ -349,22 +349,22 @@ const chapters = {
         ] }
       ]
     },
-    "intermediate-notes": {
-      title: "Create intermediate notes",
+    "structured-notes": {
+      title: "Create structured notes",
       blocks: [
         { t: "lead", html: "The first source-grounded pass over raw meeting notes or a transcript. Extract facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements before writing any artifact." },
-        { t: "note", h: "Why intermediate notes first?", html: "Raw meeting notes are not a product artifact. Intermediate notes create a source-grounded layer: facts stay facts, assumptions stay assumptions, contradictions stay visible, and the PRD draft does not pretend the model understood the meeting better than the source allows." },
-        { t: "prompt", title: "Meeting notes → Intermediate Notes", file: "meeting-notes-to-intermediate-notes-prompt-en.md", body: NOTES_PROMPT_EN },
+        { t: "note", h: "Why structured notes first?", html: "Raw meeting notes are not a product artifact. Structured notes create a source-grounded layer: facts stay facts, assumptions stay assumptions, contradictions stay visible, and the PRD draft does not pretend the model understood the meeting better than the source allows." },
+        { t: "prompt", title: "Meeting notes → Structured Notes", file: "meeting-notes-to-structured-notes-prompt-en.md", body: NOTES_PROMPT_EN },
         { t: "cards", items: [
-          { tag: "STEP 1", h: "Intermediate notes", b: "Facts, decisions, assumptions, contradictions, questions, risks, and scope candidates.", foot: "<a class=\"download-link\" href=\"downloads/demo-intermediate-notes.md\" download>Download .md</a>" }
+          { tag: "STEP 1", h: "Structured notes", b: "Facts, decisions, assumptions, contradictions, questions, risks, and scope candidates.", foot: "<a class=\"download-link\" href=\"downloads/demo-structured-notes.md\" download>Download .md</a>" }
         ] }
       ]
     },
     "prd-draft": {
       title: "Create a PRD draft",
       blocks: [
-        { t: "lead", html: "Use the reviewed intermediate notes to write a compact MVP PRD draft. Keep implementation detail out, keep open questions open, and run the source review gate before moving to user stories." },
-        { t: "prompt", title: "Intermediate Notes → PRD Draft", file: "intermediate-notes-to-prd-prompt-en.md", body: PRD_PROMPT_EN },
+        { t: "lead", html: "Use the reviewed structured notes to write a compact MVP PRD draft. Keep implementation detail out, keep open questions open, and run the source review gate before moving to user stories." },
+        { t: "prompt", title: "Structured Notes → PRD Draft", file: "structured-notes-to-prd-prompt-en.md", body: PRD_PROMPT_EN },
         { t: "cards", items: [
           { tag: "STEP 2", h: "PRD draft", b: "A compact product slice for the self-service refund MVP.", foot: "<a class=\"download-link\" href=\"downloads/demo-prd-draft.md\" download>Download .md</a>" }
         ] },
@@ -388,7 +388,7 @@ const chapters = {
     "check-output": {
       title: "Score Case 1",
       blocks: [
-        { t: "lead", html: "A lightweight Early Access scorecard - five checks, run after you turn notes into intermediate notes, a PRD draft, and user stories. This is not a mature evaluation framework." },
+        { t: "lead", html: "A lightweight Early Access scorecard - five checks, run after you turn notes into structured notes, a PRD draft, and user stories. This is not a mature evaluation framework." },
         { t: "scorecard", items: [
           { n: "1", h: "Time before vs now", b: "How long would this normally take, and how long did it take with the workflow?" },
           { n: "2", h: "Correction iterations", b: "How many correction rounds before the artifact was usable?" },
@@ -400,8 +400,8 @@ const chapters = {
         { t: "h", html: "Measured benchmark" },
         { t: "note", html: "The Use Case rows below belong to the broader measured workflow, not the Case 1 route in this Early Access version." },
         { t: "pipeline", items: [
-          "Meeting Notes → Intermediate Notes (step 1)",
-          "Intermediate Notes → PRD Draft (step 2)",
+          "Meeting Notes → Structured Notes (step 1)",
+          "Structured Notes → PRD Draft (step 2)",
           "PRD Draft → Source Review Gate → User Stories (step 3)"
         ] },
         { t: "flow", items: [
@@ -460,7 +460,7 @@ const chapters = {
           { href: "https://t.me/stepan_builds", label: "Telegram - @stepan_builds", note: "report an issue or broken link" },
           { href: "https://sazanavets.cc/", label: "Portfolio & services" }
         ] },
-        { t: "note", h: "Changelog:", html: "Jun 2026 - Early Access v0.1: Case 1 as sequential chapters (workspace setup, add notes, intermediate notes, PRD draft, user stories, score), five-check scorecard, verified downloads. Real cases, resources, and contacts are reference chapters." }
+        { t: "note", h: "Changelog:", html: "Jun 2026 - Early Access v0.1: Case 1 as sequential chapters (workspace setup, add notes, structured notes, PRD draft, user stories, score), five-check scorecard, verified downloads. Real cases, resources, and contacts are reference chapters." }
       ]
     }
   },
@@ -468,7 +468,7 @@ const chapters = {
     "start-here": {
       title: "Начни здесь - Кейс 1",
       blocks: [
-        { t: "lead", html: "Кейс 1 - первый законченный маршрут: один проход за 60-90 минут, где ты создаёшь AI-ready проект, добавляешь реальные заметки или транскрипт, делаешь промежуточные заметки, затем PRD draft и user stories." },
+        { t: "lead", html: "Кейс 1 - первый законченный маршрут без пересказа прошлой серии: за один проход в 60-90 минут ты создаёшь AI-ready проект, добавляешь реальные заметки или транскрипт, превращаешь их в структурированные заметки, затем в PRD draft и user stories." },
         { t: "note", h: "Кейс 1:", html: "Это полный путь Early Access от пустой папки до первого рабочего набора артефактов. После этого кейса можно остановиться, прогнать scorecard и уже получить главный результат. Позже можно добавить новые кейсы, не меняя этот." },
         { t: "note", h: "Перед стартом:", html: "Нужны три вещи. <strong>Доступ к сильной модели</strong> - платный план Claude или OpenAI, либо кредиты API; Gemini in browser и Perplexity in browser - опционально, для второго мнения и ресёрча. <strong>Агент, который читает папку проекта</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> или <a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> в терминале (<code>npm i -g @openai/codex</code> или <code>npm i -g @anthropic-ai/claude-code</code>). <strong>Пустая папка под проект</strong> - GitHub опционален, но позволяет переключаться между агентами без потери контекста. Нет терминала? Пройди маршрут в браузерном чате: создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии." },
         { t: "note", h: "Совет:", html: "Открой этот плейбук на половину экрана, а Codex или Claude Code - на вторую, и иди по шагам маршрута." },
@@ -476,8 +476,8 @@ const chapters = {
         { t: "steps", items: [
           { h: "Собери AI-окружение", b: "Создай AI-ready папку проекта и заполни минимальный контекст. <a href=\"#workspace\">Глава 2.</a>" },
           { h: "Добавь реальные заметки", b: "Вставь настоящий транскрипт или заметки встречи в notes/. Черновой ввод - это нормально. <a href=\"#real-notes\">Глава 3.</a>" },
-          { h: "Сделай intermediate notes", b: "Вытащи факты, решения, допущения, противоречия, открытые вопросы, риски и кандидатов в scope. Это защитный слой. <a href=\"#intermediate-notes\">Глава 4.</a>" },
-          { h: "Сделай PRD draft", b: "Используй промежуточные заметки для компактного PRD. Запусти source review gate перед переходом дальше. <a href=\"#prd-draft\">Глава 5.</a>" },
+          { h: "Сделай структурированные заметки", b: "Вытащи факты, решения, допущения, противоречия, открытые вопросы, риски и кандидатов в scope. Это защитный слой. <a href=\"#structured-notes\">Глава 4.</a>" },
+          { h: "Сделай PRD draft", b: "Используй структурированные заметки для компактного PRD. Запусти source review gate перед переходом дальше. <a href=\"#prd-draft\">Глава 5.</a>" },
           { h: "Сделай user stories", b: "Преврати отревьюенный PRD draft в 3-5 user stories с Given-When-Then и INVEST self-review. <a href=\"#user-stories\">Глава 6.</a>" },
           { h: "Оцени Кейс 1", b: "Прогони scorecard из пяти проверок на своём результате. Реши: оставить, поменять или отказаться. <a href=\"#check-output\">Глава 7.</a>" }
         ] },
@@ -489,7 +489,7 @@ const chapters = {
     "workspace": {
       title: "Собери AI-окружение",
       blocks: [
-        { t: "lead", html: "Переиспользуемая система специально скучная: одна папка на проект, пара Markdown-файлов, которые читает любой агент. Смысл в том, что эта папка переживёт любую модель, которой ты пользуешься сегодня." },
+        { t: "lead", html: "Переиспользуемая система специально скучная: одна папка на проект, пара Markdown-файлов, которые читает любой агент. Настраиваешь один раз - и следующий чат читает файлы проекта вместо очередного пересказа." },
         { t: "code", body: TREE_RU },
         { t: "h", html: "Что делает каждый файл" },
         { t: "ul", items: [
@@ -506,7 +506,7 @@ const chapters = {
         { t: "prompt", title: "Init-промпт (стартовый)", file: "init-workspace-prompt.md", body: INIT_PROMPT_RU },
         { t: "cards", items: [
           { tag: "CONTEXT", h: "Минимальный контекст", b: "context.md на одну страницу: цель, scope, ограничения, стейкхолдеры, состояние.", foot: "<a class=\"download-link\" href=\"downloads/context-template.md\" download>Скачать .md</a>" },
-          { tag: "FORMATS", h: "formats.md (все артефакты)", b: "Intermediate Notes, PRD, Use Case, User Story, PlantUML, Mermaid + правила ревью INVEST.", foot: "<a class=\"download-link\" href=\"downloads/formats.md\" download>Скачать .md</a>" }
+          { tag: "FORMATS", h: "formats.md (все артефакты)", b: "Структурированные заметки, PRD, Use Case, User Story, PlantUML, Mermaid + правила ревью INVEST.", foot: "<a class=\"download-link\" href=\"downloads/formats.md\" download>Скачать .md</a>" }
         ] },
         { t: "links", items: [
           { href: "https://t.me/psyreq/126", label: "Ящик с инструментами (пост 1/5)" },
@@ -519,7 +519,7 @@ const chapters = {
     "real-notes": {
       title: "Добавь реальные заметки",
       blocks: [
-        { t: "lead", html: "Сырой вход становится устойчивым контекстом проекта. Заметки встречи или готовый транскрипт поддержаны полностью - вставь их в notes/ и следующая глава покажет, как с ними работать." },
+        { t: "lead", html: "Сырые заметки - это исходник, а не переиспользуемый контекст проекта. Клади заметки встречи или готовый транскрипт в notes/; следующая глава превращает их в структурированные заметки для PRD." },
         { t: "pipeline", items: [
           "голосовая заметка / запись встречи / видео / PDF / сырая заметка",
           "транскрипция или извлечение",
@@ -532,7 +532,7 @@ const chapters = {
         { t: "p", html: "Фишка в том, чтобы относиться к тексту как к интерфейсу: когда твои стандарты лежат в Markdown-файлах, даже бот рядом с этой папкой бесплатно наследует твой голос и правила." },
         { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Было → структурированный результат", intro: "Используй refund demo как репетицию перед запуском маршрута на своих заметках. Это короткие куски, а не полные артефакты. Demo notes идут на русском с вкраплениями рабочего английского - такая смесь часто появляется в реальном product capture.", steps: [
           { label: "Raw input", h: "Начни с грязных заметок", body: "Support: ~200 refund tickets/week.\nProduct: MVP должен покрыть self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Пока не приглаживай текст. Вставь этот шум как source material.", file: "demo-meeting-notes.md" },
-          { label: "Step 1", h: "Сделай intermediate notes", body: "Факт: ~200 refund tickets/week.\nРешение: self-service refund request - кандидат в MVP.\nДопущение: eligibility window нужен, но не подтверждён.\nОткрытый вопрос: финальное refund window и approval threshold до разработки.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: проверь противоречия/open questions, обнови decisions.md, потом продолжай.", file: "demo-intermediate-notes.md" },
+          { label: "Step 1", h: "Сделай структурированные заметки", body: "Факт: ~200 refund tickets/week.\nРешение: self-service refund request - кандидат в MVP.\nДопущение: eligibility window нужен, но не подтверждён.\nОткрытый вопрос: финальное refund window и approval threshold до разработки.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: проверь противоречия/open questions, обнови decisions.md, потом продолжай.", file: "demo-structured-notes.md" },
           { label: "Step 2", h: "Сделай PRD draft", body: "MVP scope: customer refund request + status tracking.\nOut of scope: partial refunds until policy is confirmed.\nGlobal NFR: customer status text must be clear and auditable.\nOpen question: final refund window.", check: "Source review gate after PRD: найди неподтверждённые утверждения до stories.", file: "demo-prd-draft.md" },
           { label: "Step 3", h: "Сделай user stories", body: "Story: request a refund as a customer.\nAcceptance criteria: Given an eligible order, When I submit a request, Then I receive a reference.\nNFR reference: только если global PRD constraint напрямую влияет на эту story.", check: "Source review gate after PRD and stories: запусти один раз после PRD draft, затем ещё раз после stories.", file: "demo-user-stories.md" }
         ] },
@@ -541,22 +541,22 @@ const chapters = {
         ] }
       ]
     },
-    "intermediate-notes": {
-      title: "Сделай intermediate notes",
+    "structured-notes": {
+      title: "Сделай структурированные заметки",
       blocks: [
         { t: "lead", html: "Первый source-grounded проход по сырым заметкам или транскрипту. Вытащи факты, решения, допущения, противоречия, открытые вопросы, риски, кандидатов в scope и кандидатов в требования - перед тем как писать любой артефакт." },
-        { t: "note", h: "Почему сначала промежуточные заметки?", html: "Сырые заметки встречи - не продуктовый артефакт. Промежуточные заметки создают слой с опорой на источник: факты остаются фактами, допущения остаются допущениями, противоречия видны, а PRD draft не делает вид, что модель поняла встречу лучше, чем позволяет источник." },
-        { t: "prompt", title: "Заметки встречи → Intermediate Notes", file: "meeting-notes-to-intermediate-notes-prompt-ru.md", body: NOTES_PROMPT_RU },
+        { t: "note", h: "Почему сначала структурированные заметки?", html: "Сырые заметки встречи - не продуктовый артефакт. Структурированные заметки создают слой с опорой на источник: факты остаются фактами, допущения остаются допущениями, противоречия видны, а PRD draft не делает вид, что модель поняла встречу лучше, чем позволяет источник." },
+        { t: "prompt", title: "Заметки встречи → Структурированные заметки", file: "meeting-notes-to-structured-notes-prompt-ru.md", body: NOTES_PROMPT_RU },
         { t: "cards", items: [
-          { tag: "STEP 1", h: "Intermediate notes", b: "Факты, решения, допущения, противоречия, вопросы, риски и кандидаты в scope.", foot: "<a class=\"download-link\" href=\"downloads/demo-intermediate-notes.md\" download>Скачать .md</a>" }
+          { tag: "STEP 1", h: "Структурированные заметки", b: "Факты, решения, допущения, противоречия, вопросы, риски и кандидаты в scope.", foot: "<a class=\"download-link\" href=\"downloads/demo-structured-notes.md\" download>Скачать .md</a>" }
         ] }
       ]
     },
     "prd-draft": {
       title: "Сделай PRD draft",
       blocks: [
-        { t: "lead", html: "Используй отревьюенные промежуточные заметки для компактного PRD draft. Без деталей реализации, без закрытия открытых вопросов догадками - и запусти source review gate перед переходом к user stories." },
-        { t: "prompt", title: "Intermediate Notes → PRD draft", file: "intermediate-notes-to-prd-prompt-ru.md", body: PRD_PROMPT_RU },
+        { t: "lead", html: "Используй отревьюенные структурированные заметки для компактного PRD draft. Без деталей реализации, без закрытия открытых вопросов догадками - и запусти source review gate перед переходом к user stories." },
+        { t: "prompt", title: "Structured Notes → PRD draft", file: "structured-notes-to-prd-prompt-ru.md", body: PRD_PROMPT_RU },
         { t: "cards", items: [
           { tag: "STEP 2", h: "PRD draft", b: "Компактный продуктовый срез для MVP self-service refund.", foot: "<a class=\"download-link\" href=\"downloads/demo-prd-draft.md\" download>Скачать .md</a>" }
         ] },
@@ -580,7 +580,7 @@ const chapters = {
     "check-output": {
       title: "Оцени Кейс 1",
       blocks: [
-        { t: "lead", html: "Лёгкая скоркарта Early Access - пять проверок после того, как превратил заметки в intermediate notes, PRD draft и user stories. Это не зрелый фреймворк оценки." },
+        { t: "lead", html: "Лёгкая скоркарта Early Access - пять проверок после того, как превратил заметки в structured notes, PRD draft и user stories. Это не зрелый фреймворк оценки." },
         { t: "scorecard", items: [
           { n: "1", h: "Время до и сейчас", b: "Сколько обычно занимает задача и сколько заняла с воркфлоу?" },
           { n: "2", h: "Итерации правок", b: "Сколько раундов правок до того, как артефакт стал пригодным?" },
@@ -592,8 +592,8 @@ const chapters = {
         { t: "h", html: "Измеренный ориентир" },
         { t: "note", html: "Строки про Use Cases ниже относятся к более широкому измеренному воркфлоу, а не к маршруту Кейса 1 в этой версии Early Access." },
         { t: "pipeline", items: [
-          "Заметки встречи → Intermediate Notes (step 1)",
-          "Intermediate Notes → PRD Draft (step 2)",
+          "Заметки встречи → Structured Notes (step 1)",
+          "Structured Notes → PRD Draft (step 2)",
           "PRD Draft → Source Review Gate → User Stories (step 3)"
         ] },
         { t: "flow", items: [
@@ -652,7 +652,7 @@ const chapters = {
           { href: "https://t.me/stepan_builds", label: "Telegram - @stepan_builds", note: "сообщить о проблеме или битой ссылке" },
           { href: "https://sazanavets.cc/", label: "Портфолио и услуги" }
         ] },
-        { t: "note", h: "Changelog:", html: "Июнь 2026 - Early Access v0.1: Кейс 1 как последовательные главы (окружение, заметки, промежуточные заметки, PRD draft, user stories, оценка), скоркарта из пяти проверок, проверенные загрузки. Реальные кейсы, ресурсы и контакты - справочные главы." }
+        { t: "note", h: "Changelog:", html: "Июнь 2026 - Early Access v0.1: Кейс 1 как последовательные главы (окружение, заметки, структурированные заметки, PRD draft, user stories, оценка), скоркарта из пяти проверок, проверенные загрузки. Реальные кейсы, ресурсы и контакты - справочные главы." }
       ]
     }
   }
@@ -663,7 +663,8 @@ const CASE_ROUTE = ORDER.slice(0, ORDER.indexOf("agentic-ba"));
 const REFERENCE_CHAPTERS = ["real-cases", "resources"];
 const LEGACY_CHAPTER_IDS = {
   "feed-real-work": "real-notes",
-  "ba-workflows": "intermediate-notes",
+  "ba-workflows": "structured-notes",
+  "intermediate-notes": "structured-notes",
   "templates": "workspace"
 };
 const normalizeChapterId = (id) => LEGACY_CHAPTER_IDS[id] || id;

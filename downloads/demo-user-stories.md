@@ -1,6 +1,6 @@
 # Demo User Stories: Self-Service Refund
 
-Source: `demo-prd-draft.md` + `demo-intermediate-notes.md`.
+Source: `demo-prd-draft.md` + `demo-structured-notes.md`.
 
 ## User stories
 

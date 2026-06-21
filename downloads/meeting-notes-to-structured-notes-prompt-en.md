@@ -1,4 +1,4 @@
-# Meeting Notes to Intermediate Notes Prompt
+# Meeting Notes to Structured Notes Prompt
 
 Use this as the first Early Access workflow step. The goal is not to write the final artifact yet. The goal is to turn messy source material into a source-grounded working layer.
 
@@ -6,7 +6,7 @@ Use this as the first Early Access workflow step. The goal is not to write the f
 
 Read `context.md`, `decisions.md`, and `formats.md` before you start.
 
-I am pasting raw meeting notes or a transcript below. Convert them into intermediate notes.
+I am pasting raw meeting notes or a transcript below. Convert them into structured notes.
 
 Rules:
 - Use only the source material and the reusable project context.
@@ -38,7 +38,7 @@ Output format:
    - One-line decisions only. Do not update files silently.
 
 **Human checkpoint before Step 2 (PRD Draft):**
-After reviewing the output above, stop before running the next prompt. Read the Contradictions and Open questions sections. For each open item: decide whether to discuss it with stakeholders, record a provisional decision, or mark it explicitly as "remains open - do not resolve in PRD." Update `decisions.md` with anything you settled. Only then run the Intermediate Notes → PRD Draft prompt.
+After reviewing the output above, stop before running the next prompt. Read the Contradictions and Open questions sections. For each open item: decide whether to discuss it with stakeholders, record a provisional decision, or mark it explicitly as "remains open - do not resolve in PRD." Update `decisions.md` with anything you settled. Only then run the Structured Notes → PRD Draft prompt.
 
 ===== PASTE MEETING NOTES OR TRANSCRIPT BELOW =====
 <paste your notes or transcript here>

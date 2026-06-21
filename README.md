@@ -16,7 +16,7 @@ State (language, current chapter, completed chapters) persists in `localStorage`
 The chapter map has a clear sequential route for Case 1, then reference chapters:
 
 - Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map.
-- Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add notes, create intermediate notes, create a PRD draft, create user stories, score the result.
+- Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add notes, create structured notes, create a PRD draft, create user stories, score the result.
 - Chapter 8, **Agentic BA**, is work in progress.
 - Chapters 9-10 are reference chapters: Real cases, resources, and contacts are reference chapters, not route steps.
 
@@ -24,13 +24,13 @@ The chapter map has a clear sequential route for Case 1, then reference chapters
 
 Case 1 is the first complete route, finishable in a 60-90 minute sitting:
 
-> Create an AI-ready project → fill a minimal reusable context pack → add real meeting notes/transcript → produce intermediate notes → create a PRD draft → create user stories → run source review gates → revise and BA final pass → score it with five checks.
+> Create an AI-ready project → fill a minimal reusable context pack → add real meeting notes/transcript → produce structured notes → create a PRD draft → create user stories → run source review gates → revise and BA final pass → score it with five checks.
 
-Add Real Notes includes a compact guided lab for the self-service refund demo: raw notes → intermediate notes → PRD draft → user stories, with checkpoint text before the full downloads.
+Add Real Notes includes a compact guided lab for the self-service refund demo: raw notes → structured notes → PRD draft → user stories, with checkpoint text before the full downloads.
 
-### First artifact: why intermediate notes
+### First artifact: why structured notes
 
-Gemini, Claude, and the local agents converged on the same correction: raw meeting notes should not jump straight to a final-looking artifact. The Alpha route now creates an intermediate source-grounded layer first: facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements. That layer feeds a compact PRD draft, and the reviewed PRD draft feeds user stories with INVEST checks.
+Gemini, Claude, and the local agents converged on the same correction: raw meeting notes should not jump straight to a final-looking artifact. The Alpha route now creates a structured, source-grounded layer first: facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements. That layer feeds a compact PRD draft, and the reviewed PRD draft feeds user stories with INVEST checks.
 
 ## Current state
 
@@ -49,15 +49,15 @@ Verified working artifacts under `downloads/`, each grounded in a real source:
 | `init-workspace-prompt.md` | `personal-os-linkedin-series/03_init_prompt.md`, post 251 |
 | `context-template.md` | the init prompt + `ai-context.md` system |
 | `formats.md` | the init prompt's `formats.md` block + `business-analysis-artifacts` |
-| `meeting-notes-to-intermediate-notes-prompt-en.md` | the English first-step workflow prompt |
-| `meeting-notes-to-intermediate-notes-prompt-ru.md` | the Russian first-step workflow prompt |
-| `intermediate-notes-to-prd-prompt-en.md` | the English PRD-draft workflow prompt |
-| `intermediate-notes-to-prd-prompt-ru.md` | the Russian PRD-draft workflow prompt |
+| `meeting-notes-to-structured-notes-prompt-en.md` | the English first-step workflow prompt |
+| `meeting-notes-to-structured-notes-prompt-ru.md` | the Russian first-step workflow prompt |
+| `structured-notes-to-prd-prompt-en.md` | the English PRD-draft workflow prompt |
+| `structured-notes-to-prd-prompt-ru.md` | the Russian PRD-draft workflow prompt |
 | `prd-to-user-stories-prompt-en.md` | the English user-story workflow prompt |
 | `prd-to-user-stories-prompt-ru.md` | the Russian user-story workflow prompt |
 | `source-review-gate-prompt-en.md` | the English artifact-neutral review gate |
 | `source-review-gate-prompt-ru.md` | the Russian artifact-neutral review gate |
-| `demo-context.md`, `demo-meeting-notes.md`, `demo-intermediate-notes.md`, `demo-prd-draft.md`, `demo-user-stories.md` | the self-service refund input-output demo chain |
+| `demo-context.md`, `demo-meeting-notes.md`, `demo-structured-notes.md`, `demo-prd-draft.md`, `demo-user-stories.md` | the self-service refund input-output demo chain |
 | `early-access-scorecard.md` | the five checks from the product design |
 
 ## Source policy

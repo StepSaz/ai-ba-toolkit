@@ -1,6 +1,6 @@
 # Demo PRD Draft: Self-Service Refund
 
-Source: `demo-intermediate-notes.md`.
+Source: `demo-structured-notes.md`.
 
 ## Product overview
 

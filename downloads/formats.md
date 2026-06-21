@@ -9,7 +9,7 @@ Rules that apply to every artifact:
 
 ---
 
-## Intermediate Notes
+## Structured Notes
 
 Use this as the first structured layer after raw meeting notes, voice memos, transcripts, or workshop notes.
 
@@ -31,7 +31,7 @@ Rules:
 - Keep facts separate from interpretations.
 - Do not write the final product artifact yet.
 
-Source for Intermediate Notes: raw notes, transcripts, voice memo transcripts, workshop notes, context.md, decisions.md.
+Source for Structured Notes: raw notes, transcripts, voice memo transcripts, workshop notes, context.md, decisions.md.
 
 ---
 
@@ -55,12 +55,12 @@ Sections, in this order:
 12. Traceability notes
 
 Rules:
-- Source the PRD from intermediate notes plus confirmed research.
+- Source the PRD from structured notes plus confirmed research.
 - Keep implementation details out.
 - Do not close open questions by guessing.
 - Keep the slice small enough for review in one pass.
 
-Source for PRD: intermediate notes, confirmed decisions, research findings.
+Source for PRD: structured notes, confirmed decisions, research findings.
 
 ---
 
@@ -124,7 +124,7 @@ Rules:
 - Each story independently deliverable where possible.
 - Verify against INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable.
 
-Source for User Stories: reviewed PRD draft plus intermediate notes for traceability.
+Source for User Stories: reviewed PRD draft plus structured notes for traceability.
 
 ---
 

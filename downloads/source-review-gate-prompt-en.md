@@ -1,7 +1,7 @@
 # Source Review Gate Prompt
 
 Use this gate at least twice in the Early Access route:
-1. **After the PRD draft** - before generating user stories. Validate the PRD against intermediate notes and source material. Fix findings. Then proceed.
+1. **After the PRD draft** - before generating user stories. Validate the PRD against structured notes and source material. Fix findings. Then proceed.
 2. **After user stories** - before the BA final pass. Validate stories against the reviewed PRD draft.
 
 A fresh chat or a second model works best for each gate run. The gate is artifact-neutral: it works the same regardless of which artifact you are reviewing.
@@ -30,7 +30,7 @@ Then produce:
 - `Ready for BA final pass: yes/no` with a short reason.
 
 ===== PASTE SOURCE MATERIAL BELOW =====
-<paste source notes, intermediate notes, or PRD draft here>
+<paste source notes, structured notes, or PRD draft here>
 
 ===== PASTE DRAFT ARTIFACT BELOW =====
 <paste draft artifact here>

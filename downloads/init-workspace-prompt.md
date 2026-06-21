@@ -14,7 +14,7 @@ project-name/
   formats.md
   notes/
   artifacts/
-    intermediate-notes/
+    structured-notes/
     prd/
     use-cases/
     user-stories/
@@ -33,7 +33,7 @@ Paste everything below the `---` separator into your agent in an empty project f
 
 ---
 
-You are about to initialize a new project folder for me. I work as a business analyst and I use AI agents (you) heavily for turning raw notes into intermediate notes, PRD drafts, user stories, use cases, and supporting diagrams. I want a portable folder structure that works across different AI tools so I don't lose context when I switch between them.
+You are about to initialize a new project folder for me. I work as a business analyst and I use AI agents (you) heavily for turning raw notes into structured notes, PRD drafts, user stories, use cases, and supporting diagrams. I want a portable folder structure that works across different AI tools so I don't lose context when I switch between them.
 
 Do all of the following in order. Stop and wait for me where a step explicitly says "wait for my answer" or "show me before creating" / "ask first". Otherwise keep going and report at the end.
 
@@ -70,7 +70,7 @@ In the current directory, create exactly this layout:
 ├── formats.md         (templates for BA artifacts)
 ├── notes/             (meeting notes, raw drafts, research)
 └── artifacts/         (finished deliverables)
-    ├── intermediate-notes/
+    ├── structured-notes/
     ├── prd/
     ├── use-cases/
     ├── user-stories/
@@ -88,7 +88,7 @@ Entry points each agent reads automatically. Keep them short - under 40 lines ea
 - Who I am: a business analyst working on `{project name}` in the `{domain}` space.
 - Where to find context: "Always read `context.md` and `formats.md` before producing any deliverable. Check `decisions.md` for past decisions before proposing new ones."
 - Communication rules: respond in the language I write in; be concise; no fluff; ask before assuming.
-- Output rules: when producing intermediate notes, PRD drafts, use cases, user stories, or diagrams, follow `formats.md` strictly. No implementation details in user stories. No test cases in user stories (separate step). Apply INVEST to every story.
+- Output rules: when producing structured notes, PRD drafts, use cases, user stories, or diagrams, follow `formats.md` strictly. No implementation details in user stories. No test cases in user stories (separate step). Apply INVEST to every story.
 - Update rules: after any significant working session, propose updates to `context.md` and `decisions.md`. Show me the diff first, don't update silently.
 
 ### context.md
@@ -143,7 +143,7 @@ Rules that apply to every artifact:
 
 ---
 
-## Intermediate Notes
+## Structured Notes
 
 Use this as the first structured layer after raw meeting notes, voice memos, transcripts, or workshop notes.
 
@@ -165,7 +165,7 @@ Rules:
 - Keep facts separate from interpretations.
 - Do not write the final product artifact yet.
 
-Source for Intermediate Notes: raw notes, transcripts, voice memo transcripts, workshop notes, context.md, decisions.md.
+Source for Structured Notes: raw notes, transcripts, voice memo transcripts, workshop notes, context.md, decisions.md.
 
 ---
 
@@ -189,12 +189,12 @@ Sections, in this order:
 12. Traceability notes
 
 Rules:
-- Source the PRD from intermediate notes plus confirmed research.
+- Source the PRD from structured notes plus confirmed research.
 - Keep implementation details out.
 - Do not close open questions by guessing.
 - Keep the slice small enough for review in one pass.
 
-Source for PRD: intermediate notes, confirmed decisions, research findings.
+Source for PRD: structured notes, confirmed decisions, research findings.
 
 ---
 
@@ -258,7 +258,7 @@ Rules:
 - Each story independently deliverable where possible.
 - Verify against INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable.
 
-Source for User Stories: reviewed PRD draft plus intermediate notes for traceability.
+Source for User Stories: reviewed PRD draft plus structured notes for traceability.
 
 ---
 
@@ -324,7 +324,7 @@ Do NOT generate custom skills yet. After we've worked together for two or three 
 
 Offer to create `.claude/agents/` with four sub-agent files, each calibrated to a different model based on task difficulty:
 
-- `architect.md` - model: `opus`. Role: drafts high-level structure for intermediate notes, PRD drafts, system designs; reasons about scope and trade-offs. Use when thinking matters more than typing speed.
+- `architect.md` - model: `opus`. Role: drafts high-level structure for structured notes, PRD drafts, system designs; reasons about scope and trade-offs. Use when thinking matters more than typing speed.
 - `engineer.md` - model: `sonnet`. Role: fills in detail from an outline, expands sections, generates draft user stories from a feature brief.
 - `qa.md` - model: `sonnet`. Role: reviews artifacts against `formats.md`, runs the INVEST check on every user story, flags implementation details that slipped into BA docs and test cases stuck inside stories.
 - `writer.md` - model: `haiku`. Role: formatting, restructuring, cleanup, polishing tone. Fast and cheap.
