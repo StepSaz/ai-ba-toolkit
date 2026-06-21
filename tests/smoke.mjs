@@ -166,6 +166,7 @@ const checks = [
   ["legacy chapter ids migrate to the nearest current chapters", ["feed-real-work", "ba-workflows", "templates"].every(id => js.includes(`"${id}"`)) && js.includes("normalizeChapterId") && js.includes("new Set(stored.map(normalizeChapterId))")],
   ["completion milestone offers share and feedback to the channel", js.includes("data-share") && js.includes("navigator.share") && js.includes("t.me/psyreq") && js.includes("Share the playbook")],
   ["Umami analytics is wired with funnel events", html.includes("umami.is/script.js") && html.includes("data-website-id") && ["window.umami", '"chapter"', '"download"', '"share"', '"route-complete"'].every(t => js.includes(t))],
+  ["Umami tracks the same-host portfolio loop-back", js.includes('url.origin === location.origin && url.pathname === "/"') && js.includes("url.origin !== location.origin || isPortfolio")],
 
   // --- Chapter model + availability labels ---
   ["every Alpha chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],

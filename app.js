@@ -946,12 +946,14 @@ document.querySelectorAll("[data-lang]").forEach(btn => {
   });
 });
 
-// Outbound clicks — loop-back to portfolio / channel / contacts (anywhere on the page).
+// Outbound clicks - loop-back to portfolio / channel / contacts (anywhere on the page).
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="http"]');
   if (!a) return;
   try {
-    if (new URL(a.href).host !== location.host) track("outbound", { url: a.href, chapter: current });
+    const url = new URL(a.href);
+    const isPortfolio = url.origin === location.origin && url.pathname === "/";
+    if (url.origin !== location.origin || isPortfolio) track("outbound", { url: a.href, chapter: current });
   } catch (_) {}
 });
 
