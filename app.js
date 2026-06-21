@@ -27,13 +27,13 @@ const UI = {
     coverBadge: "Early Access · v0.1",
     coverUpdated: "Updated Jun 2026",
     coverTitle: "AI BA/PO Playbook",
-    coverLead: "BA/PO artifacts in one working session - plus project context that stays: update the PRD, add new stories, and stop starting from scratch.",
+    coverLead: "Stop starting every chat from scratch. One finishable flow takes raw meeting notes to a PRD and user stories - and leaves you reusable project context, not another pile of throwaway chats.",
     coverStart: "Start Playbook",
     coverResume: "Resume Playbook",
     resetProgress: "Start over",
     resetConfirm: "Start over and clear your Case 1 progress?",
     close: "Close chapters",
-    coverNote: "Start with the hard part: create an AI-ready project, put context in files, and get the first working artifact set. Keep growing it instead of rebuilding each new chat.",
+    coverNote: "Set up an AI-ready project, put the context in files, and run one real route end to end: meeting notes, intermediate notes, PRD draft, user stories - each passed through a review gate so the AI stays grounded in your sources. No project yet? It onboards the AI from scratch. Already set up? Drop your notes in and run the same route, without rebuilding it each chat.",
     coverMadeBy: "Made by",
     coverAuthor: "Stepan Sazanavets",
     coverCreated: "June 2026",
@@ -61,13 +61,13 @@ const UI = {
     coverBadge: "Early Access · v0.1",
     coverUpdated: "Обновлено в июне 2026",
     coverTitle: "AI BA/PO Playbook",
-    coverLead: "BA/PO-артефакты за одну сессию - и контекст проекта, который остаётся: обновляешь PRD, добавляешь новые stories, а не начинаешь каждый раз заново.",
+    coverLead: "Хватит начинать каждый чат с нуля. Один проходимый флоу превращает сырые заметки встречи в PRD и user stories - и оставляет контекст проекта, который остаётся, так что не начинаешь каждый раз заново.",
     coverStart: "Начать Playbook",
     coverResume: "Продолжить Playbook",
     resetProgress: "Начать заново",
     resetConfirm: "Начать заново и сбросить прогресс Кейса 1?",
     close: "Закрыть главы",
-    coverNote: "Заводим AI-ready проект, кладём контекст в файлы и получаем первый рабочий набор артефактов. Дальше это можно развивать, а не пересобирать в каждом новом чате.",
+    coverNote: "Заводим AI-ready проект, кладём контекст в файлы и получаем первый рабочий набор артефактов - с review-гейтом, чтобы AI не сочинял лишнего. Нет проекта - флоу онбордит AI с нуля. Уже есть - подкладываешь заметки и идёшь по маршруту, не пересобирая всё заново.",
     coverMadeBy: "",
     coverAuthor: "Степан Сазанавец",
     coverCreated: "июнь 2026",
@@ -290,6 +290,7 @@ const chapters = {
           { h: "Score Case 1", b: "Run the five-check scorecard on your output. Decide whether to keep, change, or drop the workflow. <a href=\"#check-output\">Chapter 7.</a>" }
         ] },
         { t: "note", h: "Quality gate:", html: "The point is not that AI writes the truth in one shot. The workflow creates a draft, then a separate AI review gate checks ambiguity, assumptions, unsupported claims, hallucinations, contradictions, and scope creep. The BA makes the final call from a focused list instead of rereading blind." },
+        { t: "note", h: "Where you enter:", html: "No AI-ready project yet? The route onboards the AI and builds the context pack from scratch in <a href=\"#workspace\">Chapter 2</a>. Already have an AI-ready project? Skip the setup, drop in fresh notes, and run the same route to stories. Already have a PRD in some form? Paste it as the source, run it through the same review gate, and generate stories - the route just starts later. A brought-in PRD has no upstream link to the original notes, so the gate checks consistency and INVEST more than fidelity to a first source." },
         { t: "note", html: "Chapters 9 and 10 are not route steps; use them as field cases, references, and contacts." }
       ]
     },
@@ -481,6 +482,7 @@ const chapters = {
           { h: "Оцени Кейс 1", b: "Прогони scorecard из пяти проверок на своём результате. Реши: оставить, поменять или отказаться. <a href=\"#check-output\">Глава 7.</a>" }
         ] },
         { t: "note", h: "Quality gate:", html: "Смысл не в том, что AI с первого раза пишет истину. Воркфлоу создаёт черновик, затем отдельный AI review gate проверяет неоднозначности, допущения, неподтверждённые утверждения, галлюцинации, противоречия и scope creep. BA принимает финальное решение по сфокусированному списку, а не вычитывает вслепую." },
+        { t: "note", h: "Откуда заходишь:", html: "AI в проект ещё не заведён? Маршрут онбордит AI и собирает context pack с нуля в <a href=\"#workspace\">Главе 2</a>. AI-ready проект уже есть? Пропускаешь настройку, подкладываешь свежие заметки и идёшь по тому же маршруту до stories. Уже есть PRD в каком-то виде? Кладёшь его как исходник, прогоняешь через тот же review gate и собираешь stories - маршрут просто стартует позже. У принесённого PRD нет апстрим-связи с первичными заметками, поэтому гейт тут проверяет скорее консистентность и INVEST, чем верность исходному источнику." },
         { t: "note", html: "Главы 9 и 10 - не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
       ]
     },
