@@ -33,6 +33,8 @@ The cover promise is not just "meeting notes to PRD to stories". The product sho
 
 Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. Agentic BA is still work in progress. Real cases, resources, and contacts are reference chapters, not route steps.
 
+Voice, video, and PDF are supported as an optional Codex transcription or text-extraction step before Case 1. The route itself starts from meeting notes, an existing transcript, or extracted text. The Case 1 scorecard builds a personal baseline through an AI interview; the sourced `~17.5h -> ~5.75h` result is visually and verbally separated as evidence from the broader workflow, not a target for Case 1.
+
 The measured time-saving claim stays inside Score Case 1, where it is sourced and framed as one tuned workflow: `~17.5h -> ~5.75h (~67%)`, sourced to `https://t.me/psyreq/197`. Do not turn it into a general guarantee on the cover.
 
 ## Analytics

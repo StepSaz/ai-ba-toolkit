@@ -45,7 +45,8 @@ const downloads = [
   "demo-prd-draft.md",
   "demo-user-stories.md",
   "formats.md",
-  "early-access-scorecard.md"
+  "early-access-scorecard.md",
+  "early-access-scorecard-ru.md"
 ];
 const downloadContent = Object.fromEntries(downloads.map(file => [
   file,
@@ -128,6 +129,7 @@ const checks = [
   ["context template keeps decisions separate", downloadContent["context-template.md"].includes("decisions.md") && !downloadContent["context-template.md"].includes("## Decisions")],
   ["scorecard includes all five Alpha checks in order", inOrder(downloadContent["early-access-scorecard.md"], ["Time before vs now", "Correction iterations", "Review findings", "Context survival", "Team usability"])],
   ["scorecard ends with a decision and adds no sixth check", downloadContent["early-access-scorecard.md"].includes("## Decision") && !downloadContent["early-access-scorecard.md"].includes("### 6.")],
+  ["Case 1 benchmark interview download is bilingual", existsSync(new URL("../downloads/early-access-scorecard-ru.md", import.meta.url)) && downloadContent["early-access-scorecard.md"].includes("Interview me one question at a time") && downloadContent["early-access-scorecard-ru.md"].includes("Задавай мне по одному вопросу")],
 
   // --- App shell: cover + learning reader ---
   ["Playbook brand is present", html.includes("AI BA/PO PLAYBOOK")],
@@ -227,8 +229,10 @@ const checks = [
   ["Add real notes contains the guided lab with inline before-after demo", js.indexOf('"real-notes":', js.indexOf("const chapters")) < js.indexOf('title: "Guided lab"') && js.indexOf('title: "Guided lab"') < js.indexOf('"structured-notes":', js.indexOf("const chapters")) && ["Before → structured outputs", "BA checkpoint", "Source review gate after PRD and stories"].every(text => js.includes(text))],
   ["guided lab explains the mixed-language demo notes", js.includes("The demo notes are in Russian with embedded English terms") && js.includes("Demo notes идут на русском с вкраплениями рабочего английского")],
   ["guided lab uses sandbox panels", ["lab-panels", "lab-panel", "Source / input", "Prompt / action", "Output / check"].every(text => js.includes(text) || css.includes(text))],
+  ["voice video and PDF are an optional preprocessing step before Case 1", ["Optional input preparation:", "Codex can transcribe voice/video and extract text from PDFs", "Case 1 starts here:", "Опциональная подготовка входа:", "Codex умеет транскрибировать voice/video и извлекать текст из PDF", "Кейс 1 начинается здесь:"].every(text => js.includes(text)) && !js.includes("draft material") && !js.includes("черновым материалом")],
   ["user story chapter restores the final BA pass in both languages", js.includes("Apply the review findings, then make the BA final pass") && js.includes("Примени находки ревью, затем сделай финальный проход BA")],
-  ["benchmark separates the broader Use Case workflow from Case 1", js.includes("The Use Case rows below belong to the broader measured workflow, not the Case 1 route") && js.includes("Строки про Use Cases ниже относятся к более широкому измеренному воркфлоу, а не к маршруту Кейса 1")],
+  ["Case 1 benchmark prompt builds a personal baseline without invented values", ["Interview me one question at a time", "If no comparable past task exists", "save this run as the first baseline", "Задавай мне по одному вопросу", "Если сопоставимого прошлого кейса нет", "сохрани это прохождение как первый baseline"].every(text => js.includes(text))],
+  ["broader benchmark is visibly separate from the Case 1 baseline", js.includes("Related measured result - not a Case 1 target") && js.includes("Your Case 1 benchmark is the interview above") && js.includes("Связанный измеренный результат - не цель для Кейса 1") && js.includes("Benchmark Кейса 1 - это интервью выше")],
   ["cover chapter picker replaces the old enter-app overlay path", !js.includes("openNav") && js.includes("openCoverPicker")],
   ["language, current chapter, and completion persist", js.includes("playbook-lang") && js.includes("playbook-current") && js.includes("playbook-completed")],
   ["mobile cover reveals the character with the approved crop and shade", css.includes(".cover-art { object-position: 86% center; }") && css.includes("rgba(4, 9, 20, 0.99) 0%") && css.includes("rgba(4, 9, 20, 0.28) 100%")],

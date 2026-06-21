@@ -329,14 +329,15 @@ const chapters = {
       blocks: [
         { t: "lead", html: "Raw notes are source material, not reusable project context yet. Put meeting notes or an existing transcript into notes/; the next chapter turns them into structured notes you can safely use for the PRD." },
         { t: "pipeline", items: [
-          "voice note / meeting recording / video / PDF / raw note",
-          "transcription or extraction",
-          "structured summary",
+          "Optional input preparation: voice note / meeting recording / video / PDF",
+          "Codex transcription or text extraction",
+          "Case 1 starts here: meeting notes / existing transcript / raw text notes",
+          "structured notes",
           "decisions, tasks, and knowledge",
           "project context update (context.md, decisions.md)",
           "BA artifact or next action"
         ] },
-        { t: "note", h: "Early access honesty:", html: "Meeting notes or an existing transcript are fully supported today - that is the route in Case 1. Voice notes, recorded meetings, video, and PDF are real workflows in this system, but they stay <em>draft material</em> here until the instructions are independently testable." },
+        { t: "note", h: "Optional input preparation:", html: "Codex can transcribe voice/video and extract text from PDFs. Treat that as a separate step before the route: Case 1 starts when meeting notes, a transcript, or extracted text is ready in notes/." },
         { t: "p", html: "The unlock is treating text as the interface: once your standards live in Markdown files, even a bot built next to that folder inherits your voice and rules for free." },
         { t: "lab", title: "Guided lab", eyebrow: "Before → structured outputs", intro: "Use the refund demo as a rehearsal before running the route on your own notes. These are short excerpts, not full outputs. The demo notes are in Russian with embedded English terms - the same mix that shows up in real product capture.", steps: [
           { label: "Raw input", h: "Start with ugly notes", body: "Support: ~200 refund tickets/week.\nProduct: MVP should cover self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Do not clean this up yet. Paste the mess as source material.", file: "demo-meeting-notes.md" },
@@ -396,9 +397,9 @@ const chapters = {
           { n: "4", h: "Context survival", b: "Could a new chat or a different agent continue from the project files without re-explaining?" },
           { n: "5", h: "Team usability", b: "Can the result be shared with the team without a full rewrite?" }
         ] },
-        { t: "prompt", title: "Scorecard", file: "early-access-scorecard.md", body: "1. Time before vs now\n2. Correction iterations\n3. Review findings\n4. Context survival in a new chat or different agent\n5. Usable by the team without a full rewrite\n\nDecision: keep / change before reuse / stop using it." },
-        { t: "h", html: "Measured benchmark" },
-        { t: "note", html: "The Use Case rows below belong to the broader measured workflow, not the Case 1 route in this Early Access version." },
+        { t: "prompt", title: "Build your Case 1 baseline", file: "early-access-scorecard.md", body: "You are helping me benchmark Case 1. Interview me one question at a time.\n\nFirst, ask me to recall the most recent task where I turned raw notes or a transcript into a PRD and user stories without the Case 1 route. Ask what the input was, what artifacts I produced, and how long it took from source notes to a result ready for the team.\n\nThen ask separately about correction rounds, tools used, whether I had to re-explain context, and whether the result needed a full rewrite. Collect the same data for this Case 1 run.\n\nDo not invent missing values. If no comparable past task exists, state that comparison is not possible yet and save this run as the first baseline.\n\nOutput a table: metric / previous task / Case 1 / change / confidence. End with missing data and a decision: keep / change / stop." },
+        { t: "h", html: "Related measured result - not a Case 1 target" },
+        { t: "note", html: "Your Case 1 benchmark is the interview above. The numbers below come from Stepan's broader workflow, including discovery and Use Cases outside Case 1. Use them as context, not as a target for your run." },
         { t: "pipeline", items: [
           "Meeting Notes → Structured Notes (step 1)",
           "Structured Notes → PRD Draft (step 2)",
@@ -521,14 +522,15 @@ const chapters = {
       blocks: [
         { t: "lead", html: "Сырые заметки - это исходник, а не переиспользуемый контекст проекта. Клади заметки встречи или готовый транскрипт в notes/; следующая глава превращает их в структурированные заметки для PRD." },
         { t: "pipeline", items: [
-          "голосовая заметка / запись встречи / видео / PDF / сырая заметка",
-          "транскрипция или извлечение",
-          "структурированное summary",
+          "Опциональная подготовка входа: voice note / запись встречи / video / PDF",
+          "транскрипция или извлечение текста через Codex",
+          "Кейс 1 начинается здесь: заметки встречи / готовый транскрипт / сырые текстовые заметки",
+          "структурированные заметки",
           "решения, задачи и знания",
           "обновление контекста проекта (context.md, decisions.md)",
           "BA-артефакт или следующее действие"
         ] },
-        { t: "note", h: "Честно про ранний доступ:", html: "Заметки встречи или готовый транскрипт поддержаны полностью - это и есть маршрут в Кейсе 1. Голосовые заметки, записи встреч, видео и PDF - это реальные воркфлоу в этой системе, но здесь они остаются <em>черновым материалом</em>, пока инструкции нельзя проверить независимо." },
+        { t: "note", h: "Опциональная подготовка входа:", html: "Codex умеет транскрибировать voice/video и извлекать текст из PDF. Считай это отдельным шагом перед маршрутом: Кейс 1 начинается, когда заметки встречи, транскрипт или извлечённый текст уже лежат в notes/." },
         { t: "p", html: "Фишка в том, чтобы относиться к тексту как к интерфейсу: когда твои стандарты лежат в Markdown-файлах, даже бот рядом с этой папкой бесплатно наследует твой голос и правила." },
         { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Было → структурированный результат", intro: "Используй refund demo как репетицию перед запуском маршрута на своих заметках. Это короткие куски, а не полные артефакты. Demo notes идут на русском с вкраплениями рабочего английского - такая смесь часто появляется в реальном product capture.", steps: [
           { label: "Raw input", h: "Начни с грязных заметок", body: "Support: ~200 refund tickets/week.\nProduct: MVP должен покрыть self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Пока не приглаживай текст. Вставь этот шум как source material.", file: "demo-meeting-notes.md" },
@@ -588,9 +590,9 @@ const chapters = {
           { n: "4", h: "Выживание контекста", b: "Сможет ли новый чат или другой агент продолжить с файлов проекта без повторных объяснений?" },
           { n: "5", h: "Пригодность для команды", b: "Можно ли отдать результат команде без полной переделки?" }
         ] },
-        { t: "prompt", title: "Скоркарта", file: "early-access-scorecard.md", body: "1. Время до и сейчас\n2. Итерации правок\n3. Находки на ревью\n4. Выживание контекста в новом чате или другом агенте\n5. Пригодность для команды без полной переделки\n\nРешение: оставить / поменять перед повтором / отказаться." },
-        { t: "h", html: "Измеренный ориентир" },
-        { t: "note", html: "Строки про Use Cases ниже относятся к более широкому измеренному воркфлоу, а не к маршруту Кейса 1 в этой версии Early Access." },
+        { t: "prompt", title: "Собери свой baseline Кейса 1", file: "early-access-scorecard-ru.md", body: "Ты помогаешь мне собрать benchmark Кейса 1. Задавай мне по одному вопросу.\n\nСначала попроси вспомнить последнюю задачу, где я превращал сырые заметки или транскрипт в PRD и user stories без маршрута Кейса 1. Спроси, что было на входе, какие артефакты я сделал и сколько времени занял путь от исходных заметок до результата, готового для команды.\n\nЗатем отдельно спроси про количество раундов правок, использованные инструменты, приходилось ли заново объяснять контекст и потребовалась ли полная переделка результата. Собери те же данные для текущего прохождения Кейса 1.\n\nНе выдумывай отсутствующие значения. Если сопоставимого прошлого кейса нет, скажи, что сравнение пока невозможно, и сохрани это прохождение как первый baseline.\n\nВыведи таблицу: метрика / прошлый кейс / Кейс 1 / изменение / уверенность. В конце перечисли недостающие данные и дай решение: оставить / изменить / отказаться." },
+        { t: "h", html: "Связанный измеренный результат - не цель для Кейса 1" },
+        { t: "note", html: "Benchmark Кейса 1 - это интервью выше. Цифры ниже получены в более широком воркфлоу Степана, включая discovery и Use Cases за пределами Кейса 1. Это контекст, а не целевой показатель для твоего прохождения." },
         { t: "pipeline", items: [
           "Заметки встречи → Structured Notes (step 1)",
           "Structured Notes → PRD Draft (step 2)",

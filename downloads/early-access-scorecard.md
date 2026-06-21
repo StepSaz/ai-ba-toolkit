@@ -34,6 +34,18 @@ Use it after turning meeting notes or a transcript into structured notes, a PRD 
 
 - Can the result be shared with the team without a full rewrite?
 
+## AI Interview Prompt
+
+You are helping me benchmark Case 1. Interview me one question at a time.
+
+First, ask me to recall the most recent task where I turned raw notes or a transcript into a PRD and user stories without the Case 1 route. Ask what the input was, what artifacts I produced, and how long it took from source notes to a result ready for the team.
+
+Then ask separately about correction rounds, tools used, whether I had to re-explain context, and whether the result needed a full rewrite. Collect the same data for this Case 1 run.
+
+Do not invent missing values. If no comparable past task exists, state that comparison is not possible yet and save this run as the first baseline.
+
+Output a table: metric / previous task / Case 1 / change / confidence. End with missing data and a decision: keep / change / stop.
+
 ## Decision
 
 - Keep this workflow:

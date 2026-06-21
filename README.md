@@ -28,6 +28,8 @@ Case 1 is the first complete route, finishable in a 60-90 minute sitting:
 
 Add Real Notes includes a compact guided lab for the self-service refund demo: raw notes → structured notes → PRD draft → user stories, with checkpoint text before the full downloads.
 
+Voice, video, and PDF can be transcribed or extracted by Codex as an optional preparation step. Case 1 itself starts from meeting notes, a transcript, or extracted text. The final scorecard includes an AI interview that compares the run with one concrete past task or saves it as the first personal baseline when no comparison exists.
+
 ### First artifact: why structured notes
 
 Gemini, Claude, and the local agents converged on the same correction: raw meeting notes should not jump straight to a final-looking artifact. The Alpha route now creates a structured, source-grounded layer first: facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements. That layer feeds a compact PRD draft, and the reviewed PRD draft feeds user stories with INVEST checks.
@@ -58,7 +60,8 @@ Verified working artifacts under `downloads/`, each grounded in a real source:
 | `source-review-gate-prompt-en.md` | the English artifact-neutral review gate |
 | `source-review-gate-prompt-ru.md` | the Russian artifact-neutral review gate |
 | `demo-context.md`, `demo-meeting-notes.md`, `demo-structured-notes.md`, `demo-prd-draft.md`, `demo-user-stories.md` | the self-service refund input-output demo chain |
-| `early-access-scorecard.md` | the five checks from the product design |
+| `early-access-scorecard.md` | the English five-check scorecard and personal benchmark interview |
+| `early-access-scorecard-ru.md` | the Russian five-check scorecard and personal benchmark interview |
 
 ## Source policy
 
