@@ -940,7 +940,19 @@ function closeMenu() {
 /* ---------- Wiring ---------- */
 
 document.querySelectorAll("[data-lang]").forEach(btn => {
-  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+  btn.addEventListener("click", () => {
+    if (btn.dataset.lang !== lang) track("language-toggle", { to: btn.dataset.lang, from: lang });
+    setLanguage(btn.dataset.lang);
+  });
+});
+
+// Outbound clicks — loop-back to portfolio / channel / contacts (anywhere on the page).
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="http"]');
+  if (!a) return;
+  try {
+    if (new URL(a.href).host !== location.host) track("outbound", { url: a.href, chapter: current });
+  } catch (_) {}
 });
 
 $("#start-playbook").addEventListener("click", enterApp);
