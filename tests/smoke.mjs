@@ -188,9 +188,10 @@ const checks = [
   ["reference pages expose navigation without completion actions", js.includes("current === REFERENCE_CHAPTERS[REFERENCE_CHAPTERS.length - 1]") && js.includes("if (CASE_ROUTE.includes(current))") && js.includes("nextResource")],
   ["legacy chapter ids migrate to the nearest current chapters", ["feed-real-work", "ba-workflows", "templates", "intermediate-notes"].every(id => js.includes(`"${id}"`)) && js.includes("normalizeChapterId") && js.includes("new Set(stored.map(normalizeChapterId))")],
   ["completion milestone offers share and feedback to the channel", js.includes("data-share") && js.includes("navigator.share") && js.includes("t.me/psyreq") && js.includes("Share the playbook")],
-  ["Umami analytics is wired with funnel events", html.includes("umami.is/script.js") && html.includes("data-website-id") && ["window.umami", '"chapter"', '"download"', '"share"', '"route-complete"'].every(t => js.includes(t))],
-  ["Umami tracks the same-host portfolio loop-back", js.includes('url.origin === location.origin && url.pathname === "/"') && js.includes("url.origin !== location.origin || isPortfolio")],
-  ["Umami classifies only real file links as downloads", js.includes('if (dl && dl.hasAttribute("download")) track("download"')],
+  ["PostHog analytics is wired with the dedicated EU project and funnel events", html.includes("phc_mqjBjAqYdr7vEF7mkKm78V8hfdsPj9yvgfSeb6kco6vo") && html.includes("https://eu.i.posthog.com") && ["window.posthog", '"chapter"', '"download"', '"share"', '"route-complete"'].every(t => js.includes(t))],
+  ["PostHog stays cookieless and manual-only", ["cookieless_mode: \"always\"", "autocapture: false", "capture_pageview: false", "capture_pageleave: false", "disable_session_recording: true"].every(t => html.includes(t)) && !/umami/i.test(`${html}\n${js}`)],
+  ["PostHog tracks the same-host portfolio loop-back", js.includes('url.origin === location.origin && url.pathname === "/"') && js.includes("url.origin !== location.origin || isPortfolio")],
+  ["PostHog classifies only real file links as downloads", js.includes('if (dl && dl.hasAttribute("download")) track("download"')],
 
   // --- Chapter model + availability labels ---
   ["every Alpha chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],
@@ -249,7 +250,7 @@ const checks = [
   ["current docs follow the current Alpha route", `${readme}\n${agentDocs}`.includes("structured notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories")],
   ["current docs preserve sequential Case 1/reference chapter framing", `${readme}\n${agentDocs}`.includes("Case 1") && `${readme}\n${agentDocs}`.includes("sequential chapters") && `${readme}\n${agentDocs}`.includes("Real cases, resources, and contacts are reference chapters")],
   ["current docs place the lab and benchmark in their current chapters", readme.includes("Add Real Notes includes a compact guided lab") && agentDocs.includes("The measured time-saving claim stays inside Score Case 1")],
-  ["current state documents analytics and accepted URL limits", currentState.includes("Last updated: 2026-06-21") && currentState.includes("## Analytics") && ["language-toggle", "outbound", "download", "route-complete"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` currently return the Playbook") && currentState.includes("canonical tag points to `/toolkit/`")],
+  ["current state documents analytics and accepted URL limits", currentState.includes("Last updated: 2026-06-22") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` currently return the Playbook") && currentState.includes("canonical tag points to `/toolkit/`")],
   ["planning docs do not reintroduce PersonalOS as a public case label", !docsContent.includes("PersonalOS")],
   ["old toolkit plan is marked archived", oldToolkitPlan.includes("ARCHIVED") && oldToolkitPlan.includes("superseded by") && oldToolkitPlan.includes("AI BA Playbook Alpha")],
   ["BRD is removed from Alpha materials", !/\bBRD\b|brd-template|meeting-notes-to-brd|demo-brd/.test(`${html}\n${js}\n${readme}\n${docsContent}\n${Object.values(downloadContent).join("\n")}`)],

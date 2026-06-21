@@ -19,8 +19,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Umami analytics. Replace data-website-id with your site ID; change src if self-hosted. -->
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="5d3ce0a0-38a2-44be-848b-90ec95996c8d" data-domains="sazanavets.cc"></script>
+  <!-- PostHog analytics: production-only, cookieless, and manual events only. -->
+  <script>
+    if (location.hostname === "sazanavets.cc") {
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify set_config opt_in_capturing opt_out_capturing".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      posthog.init("phc_mqjBjAqYdr7vEF7mkKm78V8hfdsPj9yvgfSeb6kco6vo", {
+        api_host: "https://eu.i.posthog.com",
+        ui_host: "https://eu.posthog.com",
+        defaults: "2026-05-30",
+        person_profiles: "identified_only",
+        cookieless_mode: "always",
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        disable_session_recording: true
+      });
+    }
+  </script>
 </head>
 <body>
   <!-- COVER: approved dark Warsaw pixel-art hero, kept as the entry page -->

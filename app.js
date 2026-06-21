@@ -748,8 +748,8 @@ localStorage.setItem(KEY_COMPLETED, JSON.stringify(completed));
 const $ = (sel) => document.querySelector(sel);
 const t = () => UI[lang];
 
-// Umami analytics - no-op until the script loads; never throws.
-const track = (name, data) => { try { if (window.umami) window.umami.track(name, data); } catch (_) {} };
+// PostHog analytics - no-op outside production; never throws.
+const track = (name, data) => { try { if (window.posthog) window.posthog.capture(name, data); } catch (_) {} };
 
 /* ---------- Rendering ---------- */
 
