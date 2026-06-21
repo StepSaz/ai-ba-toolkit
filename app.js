@@ -895,17 +895,18 @@ const openCoverPicker = () => {
   $("#cover-picker-close").focus();
 };
 
-const closeCoverPicker = () => {
+const closeCoverPicker = (restoreFocus = true) => {
   $("#cover-picker-scrim").hidden = true;
   $("#cover-chapter-picker").hidden = true;
   $("#cover-chapters").setAttribute("aria-expanded", "false");
+  if (restoreFocus) $("#cover-chapters").focus();
 };
 
 const enterChapterFromCover = (id) => {
   if (!ORDER.includes(id)) return;
   current = id;
   localStorage.setItem(KEY_CURRENT, current);
-  closeCoverPicker();
+  closeCoverPicker(false);
   enterApp();
   track("chapter", { chapter: id, lang });
 };
@@ -959,8 +960,8 @@ document.addEventListener("click", (e) => {
 
 $("#start-playbook").addEventListener("click", enterApp);
 $("#cover-chapters").addEventListener("click", openCoverPicker);
-$("#cover-picker-close").addEventListener("click", closeCoverPicker);
-$("#cover-picker-scrim").addEventListener("click", closeCoverPicker);
+$("#cover-picker-close").addEventListener("click", () => closeCoverPicker());
+$("#cover-picker-scrim").addEventListener("click", () => closeCoverPicker());
 $("#reset-progress").addEventListener("click", resetProgress);
 $("#to-cover").addEventListener("click", showCover);
 $("#menu-toggle").addEventListener("click", () => {
@@ -1007,7 +1008,7 @@ $("#prev-step").addEventListener("click", () => {
 // One-click copy for prompt cards.
 $("#reader-body").addEventListener("click", async (e) => {
   const dl = e.target.closest("a.download-link");
-  if (dl) track("download", { file: dl.getAttribute("href"), chapter: current });
+  if (dl && dl.hasAttribute("download")) track("download", { file: dl.getAttribute("href"), chapter: current });
   const nav = e.target.closest("[data-goto]");
   if (nav) { goTo(nav.dataset.goto); return; }
   const shareBtn = e.target.closest("[data-share]");

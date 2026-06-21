@@ -1,11 +1,12 @@
 # AI BA/PO Playbook - current state
 
-Last updated: 2026-06-19.
+Last updated: 2026-06-21.
 
 ## Public surface
 
 - Public name: **AI BA/PO Playbook**.
 - Canonical launch URL: `https://sazanavets.cc/toolkit/` with the trailing slash.
+- Both `/toolkit` and `/toolkit/` currently return the Playbook. This is accepted because the canonical tag points to `/toolkit/`; no repository redirect is planned.
 - Direct custom domain `toolkit.sazanavets.cc` is configured in Netlify, but is not considered production-ready until DNS resolves publicly. Current launch URL remains `https://sazanavets.cc/toolkit/`.
 - The approved Warsaw pixel-art cover image remains unchanged: `assets/hero-warsaw-office.png`.
 - Social preview uses the lightweight `1200x630` JPEG: `assets/og-ai-ba-playbook.jpg`.
@@ -33,6 +34,13 @@ The cover promise is not just "meeting notes to PRD to stories". The product sho
 Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create intermediate notes, create a PRD draft, create user stories, score the result. Agentic BA is still work in progress. Real cases, resources, and contacts are reference chapters, not route steps.
 
 The measured time-saving claim stays inside Score Case 1, where it is sourced and framed as one tuned workflow: `~17.5h -> ~5.75h (~67%)`, sourced to `https://t.me/psyreq/197`. Do not turn it into a general guarantee on the cover.
+
+## Analytics
+
+- Umami runs on the `sazanavets.cc` production domain.
+- Funnel coverage includes `open-app`, `chapter`, `download`, `share`, `route-complete`, `language-toggle`, and `outbound` events.
+- Only links with the HTML `download` attribute emit `download`; external case and contact links emit `outbound` instead.
+- The repository verifies event wiring, not ingestion. Event ingestion and reporting must be checked in the Umami dashboard.
 
 ## Chapter availability
 

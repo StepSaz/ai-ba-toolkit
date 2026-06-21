@@ -4,6 +4,7 @@ const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const js = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+const currentState = readFileSync(new URL("../docs/current-state.md", import.meta.url), "utf8");
 const agentDocs = [
   "../AGENTS.md",
   "../CLAUDE.md",
@@ -63,6 +64,7 @@ const inOrder = (haystack, needles) => {
 };
 const jsConst = (name) => js.match(new RegExp(`const ${name} = \`([\\s\\S]*?)\`;`))?.[1] ?? "";
 const statusBlock = js.match(/const STATUS = \{([\s\S]*?)\n\};/)?.[1] ?? "";
+const embeddedFormats = downloadContent["init-workspace-prompt.md"].match(/### formats\.md[\s\S]*?````markdown\n([\s\S]*?)\n````/)?.[1] ?? "";
 
 const checks = [
   ["approved hero illustration exists", existsSync(new URL("../assets/hero-warsaw-office.png", import.meta.url))],
@@ -73,6 +75,8 @@ const checks = [
   ["init prompt keeps the full 7-step skeleton and artifact folders", inOrder(downloadContent["init-workspace-prompt.md"], ["## Step 1", "## Step 2", "## Step 3", "## Step 4", "## Step 5", "## Step 6", "## Step 7"]) && ["artifacts/", "intermediate-notes/", "prd/", "use-cases/", "user-stories/", "diagrams/"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
   ["init prompt stays cross-tool portable", ["Codex", "Claude Code"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
   ["init prompt uses the compact PRD draft contract", ["Product overview", "Target users", "Open questions before build", "Traceability notes"].every(text => downloadContent["init-workspace-prompt.md"].includes(text)) && !["User Personas", "User Journey Map", "Features (detailed", "Technical Considerations", "Implementation Phases"].some(text => downloadContent["init-workspace-prompt.md"].includes(text))],
+  ["init prompt embeds the canonical formats file verbatim", embeddedFormats === downloadContent["formats.md"].trimEnd()],
+  ["Codex onboarding detects current skills and plugins", ["Codex supports skills and plugins", "Check the available skills and plugins first", "If `superpowers` is available", "Offer installation only with my approval"].every(text => downloadContent["init-workspace-prompt.md"].includes(text)) && !["Codex does not have a Claude Code plugin manager", "doesn't run on Codex directly"].some(text => downloadContent["init-workspace-prompt.md"].includes(text))],
   ["formats collection keeps verified artifact sections", ["## Intermediate Notes", "## PRD", "## User Story", "PlantUML", "Mermaid"].every(text => downloadContent["formats.md"].includes(text))],
   ["formats collection keeps the BA artifact rules", ["No implementation details", "No test cases", "Given-When-Then", "INVEST"].every(text => downloadContent["formats.md"].includes(text))],
   ["workflow prompt downloads follow the Alpha route", [
@@ -119,6 +123,7 @@ const checks = [
   ["cover has one chapter-browser entry in the top toolbar", html.includes('id="cover-chapter-picker"') && html.includes('id="cover-chapter-nav"') && html.includes('id="cover-chapters"') && !html.includes('id="browse-map"') && js.includes('$("#cover-chapters").addEventListener("click", openCoverPicker)') && !js.includes("coverBrowse")],
   ["cover chapter picker enters the reader only after a chapter choice", js.includes('$("#cover-chapter-nav").addEventListener("click"') && js.includes("enterChapterFromCover(btn.dataset.goto)") && js.includes("closeCoverPicker()")],
   ["cover chapter picker opens from the left like the reader sidebar", css.includes("inset: 0 auto 0 0") && css.includes("width: min(86vw, var(--sidebar-w))") && css.includes("border-right: 1px solid var(--line)")],
+  ["cover chapter picker restores focus only when staying on the cover", js.includes("const closeCoverPicker = (restoreFocus = true) =>") && js.includes('if (restoreFocus) $("#cover-chapters").focus()') && js.includes("closeCoverPicker(false)")],
   ["cover offers a localized confirmed progress reset", html.includes('id="reset-progress"') && ["Start over", "Начать заново", "Start over and clear your Case 1 progress?", "Начать заново и сбросить прогресс Кейса 1?"].every(text => js.includes(text)) && js.includes("window.confirm(t().resetConfirm)")],
   ["progress reset clears route state, restores Start Here, and preserves language", js.includes("localStorage.removeItem(KEY_CURRENT)") && js.includes("localStorage.removeItem(KEY_COMPLETED)") && js.includes("current = CASE_ROUTE[0]") && !js.includes("localStorage.removeItem(KEY_LANG)")],
   ["app shell, sidebar nav, and focused reader exist", html.includes('id="app-shell"') && html.includes('id="chapter-nav"') && html.includes('id="reader"')],
@@ -126,6 +131,7 @@ const checks = [
   ["reader has a render target and a next-step action", html.includes('id="reader-body"') && html.includes('id="next-step"')],
   ["language controls exist", html.includes('data-lang="en"') && html.includes('data-lang="ru"')],
   ["mobile menu control exists", html.includes('id="menu-toggle"')],
+  ["mobile sidebar stays above the mobile toolbar", /@media \(max-width: 860px\)[\s\S]*?\.sidebar \{[\s\S]*?z-index: 31;/.test(css)],
   ["canonical production path documented", html.includes("https://sazanavets.cc/toolkit")],
   ["reader exposes an early-access feedback hook", html.includes("sidebar-feedback") && js.includes("feedback:")],
   ["issue reports point to the dedicated Telegram contact", html.includes('sidebar-feedback" href="https://t.me/stepan_builds"') && js.includes("@stepan_builds") && js.includes("сообщить о проблеме") && (js.match(/https:\/\/t\.me\/stepan_builds/g) || []).length >= 4],
@@ -167,6 +173,7 @@ const checks = [
   ["completion milestone offers share and feedback to the channel", js.includes("data-share") && js.includes("navigator.share") && js.includes("t.me/psyreq") && js.includes("Share the playbook")],
   ["Umami analytics is wired with funnel events", html.includes("umami.is/script.js") && html.includes("data-website-id") && ["window.umami", '"chapter"', '"download"', '"share"', '"route-complete"'].every(t => js.includes(t))],
   ["Umami tracks the same-host portfolio loop-back", js.includes('url.origin === location.origin && url.pathname === "/"') && js.includes("url.origin !== location.origin || isPortfolio")],
+  ["Umami classifies only real file links as downloads", js.includes('if (dl && dl.hasAttribute("download")) track("download"')],
 
   // --- Chapter model + availability labels ---
   ["every Alpha chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],
@@ -219,6 +226,7 @@ const checks = [
   ["current docs follow the current Alpha route", `${readme}\n${agentDocs}`.includes("intermediate notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories")],
   ["current docs preserve sequential Case 1/reference chapter framing", `${readme}\n${agentDocs}`.includes("Case 1") && `${readme}\n${agentDocs}`.includes("sequential chapters") && `${readme}\n${agentDocs}`.includes("Real cases, resources, and contacts are reference chapters")],
   ["current docs place the lab and benchmark in their current chapters", readme.includes("Add Real Notes includes a compact guided lab") && agentDocs.includes("The measured time-saving claim stays inside Score Case 1")],
+  ["current state documents analytics and accepted URL limits", currentState.includes("Last updated: 2026-06-21") && currentState.includes("## Analytics") && ["language-toggle", "outbound", "download", "route-complete"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` currently return the Playbook") && currentState.includes("canonical tag points to `/toolkit/`")],
   ["planning docs do not reintroduce PersonalOS as a public case label", !docsContent.includes("PersonalOS")],
   ["old toolkit plan is marked archived", oldToolkitPlan.includes("ARCHIVED") && oldToolkitPlan.includes("superseded by") && oldToolkitPlan.includes("AI BA Playbook Alpha")],
   ["BRD is removed from Alpha materials", !/\bBRD\b|brd-template|meeting-notes-to-brd|demo-brd/.test(`${html}\n${js}\n${readme}\n${docsContent}\n${Object.values(downloadContent).join("\n")}`)],

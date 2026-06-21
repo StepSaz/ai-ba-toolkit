@@ -309,7 +309,7 @@ h1, h2, h3 { margin-top: 0; }
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 26;
+    z-index: 31;
     width: min(86vw, var(--sidebar-w));
     height: 100vh; height: 100svh;
     transform: translateX(-105%);

@@ -138,11 +138,14 @@ Rules that apply to every artifact:
 - No implementation details in BA artifacts. Implementation is for engineers.
 - No test cases inside user stories. Test cases are a separate step.
 - Use Given-When-Then for acceptance criteria where it fits.
-- NFRs belong at the PRD draft level. User stories may reference a relevant global NFR constraint only when it directly affects acceptance criteria; do not invent one per story.
+- NFRs belong at the PRD draft level (Non-functional requirements section) or in a shared Definition of Done. User stories may reference a relevant global NFR constraint when it directly affects acceptance criteria; do not invent one per story.
+- Keep traceability to source notes, context, decisions, or the prior approved artifact.
 
 ---
 
 ## Intermediate Notes
+
+Use this as the first structured layer after raw meeting notes, voice memos, transcripts, or workshop notes.
 
 Sections, in this order:
 
@@ -156,13 +159,19 @@ Sections, in this order:
 8. Candidate requirements
 9. Suggested decisions.md updates
 
-Source for Intermediate Notes: meeting notes, transcripts, voice memos, workshop notes, context.md, decisions.md.
+Rules:
+- Do not resolve contradictions silently.
+- Mark assumptions explicitly.
+- Keep facts separate from interpretations.
+- Do not write the final product artifact yet.
+
+Source for Intermediate Notes: raw notes, transcripts, voice memo transcripts, workshop notes, context.md, decisions.md.
 
 ---
 
 ## PRD (Product Requirements Document)
 
-For this workflow, produce a compact PRD draft for one useful product increment.
+For the Early Access route, produce a compact PRD draft for one useful product increment.
 
 Sections, in this order:
 
@@ -173,19 +182,19 @@ Sections, in this order:
 5. MVP scope
 6. Out of scope
 7. Feature requirements
-8. Non-functional requirements
+8. Non-functional requirements (global constraints: performance, security, compliance, reliability; stories reference them when relevant)
 9. Dependencies
 10. Success metrics
 11. Open questions before build
 12. Traceability notes
 
 Rules:
-- Source the PRD from intermediate notes plus confirmed decisions and research.
+- Source the PRD from intermediate notes plus confirmed research.
 - Keep implementation details out.
 - Do not close open questions by guessing.
 - Keep the slice small enough for review in one pass.
 
-Source for PRD: intermediate notes + confirmed decisions + research findings.
+Source for PRD: intermediate notes, confirmed decisions, research findings.
 
 ---
 
@@ -208,6 +217,7 @@ Rules:
 - Steps must be atomic.
 - No implementation details.
 - Focus on actor-system interaction.
+- Use only after the PRD draft is stable enough to need flow detail.
 
 ---
 
@@ -245,8 +255,10 @@ NFR reference (optional - only when a global PRD constraint directly affects thi
 Rules:
 - NO implementation details.
 - NO test cases.
-- Each story independently deliverable.
+- Each story independently deliverable where possible.
 - Verify against INVEST: Independent, Negotiable, Valuable, Estimable, Small, Testable.
+
+Source for User Stories: reviewed PRD draft plus intermediate notes for traceability.
 
 ---
 
@@ -337,13 +349,13 @@ Remind me, in the final summary, of the default I should use for opening shots a
 
 **If you are Codex:**
 
-### 5a. Inventory ~/.codex/
+### 5a. Inventory Codex customization
 
-Codex does not have a Claude Code plugin manager. Look under `~/.codex/` and report what's configured (config files, prompts, skills directories if any). The entry point for project-level instructions is `AGENTS.md` in the project root, which you've already created in Step 3.
+Codex supports skills and plugins. Look under `~/.codex/`, check repository and user `.agents/skills/` folders, and inspect the available skills and plugins before proposing setup changes. Report what's configured. The entry point for project-level instructions is `AGENTS.md` in the project root, which you've already created in Step 3.
 
 ### 5b. superpowers equivalent
 
-`superpowers` is a Claude Code plugin and doesn't run on Codex directly. Instead, make sure `AGENTS.md` already captures the discipline that plugin enforces - the rules from Step 4 are the minimum: mandatory planning step before action, no implementation details in BA artifacts, INVEST check on every story. If we find a Codex-native equivalent later, we'll add it then.
+Check the available skills and plugins first. If `superpowers` is available as a Codex skill or plugin, use it. If it is absent, make sure `AGENTS.md` already captures the same discipline - the rules from Step 4 are the minimum: mandatory planning before action, no implementation details in BA artifacts, INVEST check on every story. Offer installation only with my approval.
 
 ### 5c. Custom prompts / skills
 
