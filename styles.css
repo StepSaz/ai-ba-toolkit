@@ -100,7 +100,7 @@ h1, h2, h3 { margin-top: 0; }
 .cover-credit [data-i18n="coverMadeBy"]:empty { display: none; }
 .cover-credit a { color: var(--ice); text-decoration: none; }
 .cover-credit a:hover { color: var(--lime); }
-.cover-toolbar { position: absolute; z-index: 2; top: clamp(20px, 4vw, 36px); right: clamp(20px, 4vw, 36px); display: flex; gap: 10px; align-items: stretch; }
+.cover-toolbar { position: absolute; z-index: 2; top: clamp(20px, 4vw, 36px); left: clamp(20px, 4vw, 36px); display: flex; gap: 10px; align-items: stretch; }
 .cover-chapters { display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid var(--line); background: rgba(7,11,18,.6); color: var(--ink); font: 700 11px var(--mono); text-transform: uppercase; cursor: pointer; }
 .cover-chapters:hover { border-color: var(--lime); color: var(--lime); }
 .cover-picker-scrim { position: fixed; inset: 0; z-index: 40; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(2,6,12,.72); cursor: pointer; }
