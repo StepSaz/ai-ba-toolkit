@@ -3,6 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (location.pathname === "/toolkit") {
+      location.replace(`/toolkit/${location.search}${location.hash}`);
+    }
+  </script>
   <title>AI BA/PO Playbook - Stepan Sazanavets</title>
   <meta name="description" content="Early access (v0.1) bilingual playbook for BA/POs: create an AI-ready project context, then turn meeting notes into structured notes, a PRD draft, and user stories.">
   <meta property="og:title" content="AI BA/PO Playbook - Stepan Sazanavets">

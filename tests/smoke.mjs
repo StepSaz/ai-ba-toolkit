@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const js = readFileSync(new URL("../app.js", import.meta.url), "utf8");
@@ -81,6 +82,19 @@ const legacyIntermediateNotesFiles = [
   "intermediate-notes-to-prd-prompt-ru.md",
   "demo-intermediate-notes.md"
 ];
+const firstHeadScript = html.match(/<head>[\s\S]*?<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
+const normalizedToolkitUrl = (pathname, search = "", hash = "") => {
+  let target = null;
+  runInNewContext(firstHeadScript, {
+    location: {
+      pathname,
+      search,
+      hash,
+      replace: value => { target = value; }
+    }
+  });
+  return target;
+};
 
 const checks = [
   ["approved hero illustration exists", existsSync(new URL("../assets/hero-warsaw-office.png", import.meta.url))],
@@ -150,6 +164,7 @@ const checks = [
   ["mobile menu control exists", html.includes('id="menu-toggle"')],
   ["mobile sidebar stays above the mobile toolbar", /@media \(max-width: 860px\)[\s\S]*?\.sidebar \{[\s\S]*?z-index: 31;/.test(css)],
   ["canonical production path documented", html.includes("https://sazanavets.cc/toolkit")],
+  ["the slashless toolkit URL normalizes to the canonical path", normalizedToolkitUrl("/toolkit", "?source=qa", "#start-here") === "/toolkit/?source=qa#start-here" && normalizedToolkitUrl("/toolkit/") === null && html.indexOf(firstHeadScript) < html.indexOf('<link rel="stylesheet" href="styles.css">')],
   ["reader exposes an early-access feedback hook", html.includes("sidebar-feedback") && js.includes("feedback:")],
   ["issue reports point to the dedicated Telegram contact", html.includes('sidebar-feedback" href="https://t.me/stepan_builds"') && js.includes("@stepan_builds") && js.includes("сообщить о проблеме") && (js.match(/https:\/\/t\.me\/stepan_builds/g) || []).length >= 4],
   ["Start Here lists prerequisites and install paths", js.includes("Before you start") && js.includes("Перед стартом") && js.includes("@anthropic-ai/claude-code") && js.includes("@openai/codex")],
@@ -250,7 +265,7 @@ const checks = [
   ["current docs follow the current Alpha route", `${readme}\n${agentDocs}`.includes("structured notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories")],
   ["current docs preserve sequential Case 1/reference chapter framing", `${readme}\n${agentDocs}`.includes("Case 1") && `${readme}\n${agentDocs}`.includes("sequential chapters") && `${readme}\n${agentDocs}`.includes("Real cases, resources, and contacts are reference chapters")],
   ["current docs place the lab and benchmark in their current chapters", readme.includes("Add Real Notes includes a compact guided lab") && agentDocs.includes("The measured time-saving claim stays inside Score Case 1")],
-  ["current state documents analytics and accepted URL limits", currentState.includes("Last updated: 2026-06-22") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` currently return the Playbook") && currentState.includes("canonical tag points to `/toolkit/`")],
+  ["current state documents analytics and supported URL forms", currentState.includes("Last updated: 2026-06-22") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` are supported") && currentState.includes("normalizes `/toolkit` to `/toolkit/` before the Playbook renders") && currentState.includes("canonical tag also points to `/toolkit/`")],
   ["planning docs do not reintroduce PersonalOS as a public case label", !docsContent.includes("PersonalOS")],
   ["old toolkit plan is marked archived", oldToolkitPlan.includes("ARCHIVED") && oldToolkitPlan.includes("superseded by") && oldToolkitPlan.includes("AI BA Playbook Alpha")],
   ["BRD is removed from Alpha materials", !/\bBRD\b|brd-template|meeting-notes-to-brd|demo-brd/.test(`${html}\n${js}\n${readme}\n${docsContent}\n${Object.values(downloadContent).join("\n")}`)],

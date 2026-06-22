@@ -6,7 +6,7 @@ Last updated: 2026-06-22.
 
 - Public name: **AI BA/PO Playbook**.
 - Canonical launch URL: `https://sazanavets.cc/toolkit/` with the trailing slash.
-- Both `/toolkit` and `/toolkit/` currently return the Playbook. This is accepted because the canonical tag points to `/toolkit/`; no repository redirect is planned.
+- Both `/toolkit` and `/toolkit/` are supported. A head script normalizes `/toolkit` to `/toolkit/` before the Playbook renders; the canonical tag also points to `/toolkit/`.
 - Direct custom domain `toolkit.sazanavets.cc` is configured in Netlify, but is not considered production-ready until DNS resolves publicly. Current launch URL remains `https://sazanavets.cc/toolkit/`.
 - The approved Warsaw pixel-art cover image remains unchanged: `assets/hero-warsaw-office.png`.
 - Social preview uses the lightweight `1200x630` JPEG: `assets/og-ai-ba-playbook.jpg`.
