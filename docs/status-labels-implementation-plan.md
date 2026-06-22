@@ -137,7 +137,7 @@ Expected:
 
 Review the diff against `docs/status-labels-design.md`, focusing on EN/RU parity, unchanged scorecard URLs, accidental edits to project-template fields, and the absence of competing public status labels.
 
-- [ ] **Step 8: Commit and push the verified change**
+- [x] **Step 8: Commit and push the verified change**
 
 ```bash
 git add index.html styles.css app.js README.md docs/current-state.md downloads tests/smoke.mjs docs/status-labels-implementation-plan.md
@@ -145,6 +145,6 @@ git commit -m "Unify Playbook status labels"
 git push origin main
 ```
 
-- [ ] **Step 9: Verify production**
+- [x] **Step 9: Verify production**
 
 Open `https://sazanavets.cc/toolkit/` and confirm the cover shows the Alpha badge in EN and the Альфа badge in RU, Agentic BA shows only `to be delivered`, and the navigation no longer shows `In progress` or `В работе`.
