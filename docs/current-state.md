@@ -31,7 +31,7 @@ The cover promise is not just "meeting notes to PRD to stories". The product sho
 - produce the first working artifact set;
 - keep updating PRD and user stories without restarting from a blank chat.
 
-Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. Agentic BA is still work in progress. Real cases, resources, and contacts are reference chapters, not route steps.
+Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. Agentic BA is not delivered yet. Real cases, resources, and contacts are reference chapters, not route steps.
 
 Voice, video, and PDF are supported as an optional Codex transcription or text-extraction step before Case 1. The route itself starts from meeting notes, an existing transcript, or extracted text. The Case 1 scorecard builds a personal baseline through an AI interview; the sourced `~17.5h -> ~5.75h` result is visually and verbally separated as evidence from the broader workflow, not a target for Case 1.
 
@@ -48,11 +48,11 @@ The measured time-saving claim stays inside Score Case 1, where it is sourced an
 
 ## Chapter availability
 
-All chapters are usable in Early Access except **Agentic BA**.
+All chapters are usable in Alpha except **Agentic BA**.
 
 - Working chapters render without status badges.
 - Agentic BA is the only chapter marked `to be delivered`.
-- The old public labels `Works now`, `Draft`, `Coming next`, `Работает`, `Черновик`, and `В планах` should not reappear in the shipped UI.
+- The old public labels `WIP`, `In progress`, `В работе`, `Works now`, `Draft`, `Coming next`, `Работает`, `Черновик`, and `В планах` should not reappear in the shipped UI.
 
 ## Source policy
 

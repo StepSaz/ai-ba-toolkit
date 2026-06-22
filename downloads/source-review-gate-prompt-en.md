@@ -1,6 +1,6 @@
 # Source Review Gate Prompt
 
-Use this gate at least twice in the Early Access route:
+Use this gate at least twice in the Alpha route:
 1. **After the PRD draft** - before generating user stories. Validate the PRD against structured notes and source material. Fix findings. Then proceed.
 2. **After user stories** - before the BA final pass. Validate stories against the reviewed PRD draft.
 

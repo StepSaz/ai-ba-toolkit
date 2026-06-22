@@ -1,6 +1,6 @@
 # Meeting Notes to Structured Notes Prompt
 
-Use this as the first Early Access workflow step. The goal is not to write the final artifact yet. The goal is to turn messy source material into a source-grounded working layer.
+Use this as the first Alpha workflow step. The goal is not to write the final artifact yet. The goal is to turn messy source material into a source-grounded working layer.
 
 ---
 

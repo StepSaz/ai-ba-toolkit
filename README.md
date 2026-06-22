@@ -1,6 +1,6 @@
 # AI BA/PO Playbook
 
-Early access (v0.1) of a bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
+Alpha (v0.1) of a bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
 
 It shows Stepan Sazanavets' real working system for creating an AI-ready project context, producing the first BA/PO artifacts, and continuing the work without restarting from scratch - not a finished methodology.
 
@@ -17,7 +17,7 @@ The chapter map has a clear sequential route for Case 1, then reference chapters
 
 - Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map.
 - Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add notes, create structured notes, create a PRD draft, create user stories, score the result.
-- Chapter 8, **Agentic BA**, is work in progress.
+- Chapter 8, **Agentic BA**, is not delivered yet.
 - Chapters 9-10 are reference chapters: Real cases, resources, and contacts are reference chapters, not route steps.
 
 ## The Start Here route
@@ -40,7 +40,7 @@ See [`docs/current-state.md`](docs/current-state.md) for the launch-state summar
 
 ## Chapter availability
 
-All chapters are usable in Early Access except **Agentic BA**, which is marked `to be delivered` because it is still a direction, not a complete system.
+All chapters are usable in Alpha except **Agentic BA**, which is marked `to be delivered` because it is still a direction, not a complete system.
 
 ## Downloads
 

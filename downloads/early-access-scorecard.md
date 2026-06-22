@@ -1,6 +1,6 @@
-# AI BA/PO Playbook: Early Access Scorecard
+# AI BA/PO Playbook: Alpha Scorecard
 
-This is a lightweight check for the Early Access workflow, not a mature evaluation framework.
+This is a lightweight check for the Alpha workflow, not a mature evaluation framework.
 
 Use it after turning meeting notes or a transcript into structured notes, a PRD draft, and user stories.
 
