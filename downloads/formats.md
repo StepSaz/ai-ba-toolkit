@@ -37,7 +37,7 @@ Source for Structured Notes: raw notes, transcripts, voice memo transcripts, wor
 
 ## PRD (Product Requirements Document)
 
-For the Alpha route, produce a compact PRD draft for one useful product increment.
+For the Early Access route, produce a compact PRD draft for one useful product increment.
 
 Sections, in this order:
 

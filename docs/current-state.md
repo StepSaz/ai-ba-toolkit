@@ -5,6 +5,7 @@ Last updated: 2026-07-02.
 ## Public surface
 
 - Public name: **AI BA/PO Playbook**.
+- Public maturity: **Early Access v0.2**.
 - Canonical launch URL: `https://sazanavets.cc/toolkit/` with the trailing slash.
 - Both `/toolkit` and `/toolkit/` are supported. A head script normalizes `/toolkit` to `/toolkit/` before the Playbook renders; the canonical tag also points to `/toolkit/`.
 - Direct custom domain `toolkit.sazanavets.cc` is configured in Netlify, but is not considered production-ready until DNS resolves publicly. Current launch URL remains `https://sazanavets.cc/toolkit/`.
@@ -30,8 +31,11 @@ The cover promise is not just "meeting notes to PRD to stories". The product sho
 - put reusable project context into files;
 - produce the first working artifact set;
 - keep updating PRD and user stories without restarting from a blank chat.
+- use either portable prompts or the minimal Skills Pack for the same Case 1 route.
 
-Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. Agentic BA is not delivered yet. Real cases, resources, and contacts are reference chapters, not route steps.
+Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, prompts vs Skills Pack, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. Agentic BA is not delivered yet. Real cases, resources, and contacts are reference chapters, not route steps.
+
+The v0.2 Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. Prompts remain the portable path for any capable chat. Skills are the agent-native path for Codex or Claude Code style folder workflows. The Skills Pack is not the Agentic BA chapter, which stays marked `to be delivered`.
 
 Voice, video, and PDF are supported as an optional Codex transcription or text-extraction step before Case 1. The route itself starts from meeting notes, an existing transcript, or extracted text. The Case 1 scorecard builds a personal baseline through an AI interview; the sourced `~17.5h -> ~5.75h` result is visually and verbally separated as evidence from the broader workflow, not a target for Case 1.
 
@@ -48,7 +52,7 @@ The measured time-saving claim stays inside Score Case 1, where it is sourced an
 
 ## Chapter availability
 
-All chapters are usable in Alpha except **Agentic BA**.
+All chapters are usable in Early Access except **Agentic BA**.
 
 - Working chapters render without status badges.
 - Agentic BA is the only chapter marked `to be delivered`.
@@ -71,6 +75,6 @@ node tests/smoke.mjs
 git diff --check
 ```
 
-The smoke suite checks downloads, app-shell structure, availability labels, sourced bilingual content, copy support, persistence keys, required source links, public naming, and old generic-content removal.
+The smoke suite checks downloads, Skills Pack files, app-shell structure, availability labels, sourced bilingual content, copy support, persistence keys, required source links, public naming, Netlify review-file blocking, and old generic-content removal.
 
 GitHub Actions also runs the smoke suite on `main` and pull requests.

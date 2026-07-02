@@ -1,8 +1,8 @@
 # AI BA/PO Playbook
 
-Alpha (v0.1) of a bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
+Early Access (v0.2) of a bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
 
-It shows Stepan Sazanavets' real working system for creating an AI-ready project context, producing the first BA/PO artifacts, and continuing the work without restarting from scratch - not a finished methodology.
+It shows Stepan Sazanavets' real working system for creating an AI-ready project context, producing the first BA/PO artifacts, and continuing the work without restarting from scratch. v0.2 adds a minimal Skills Pack for the same Case 1 route - not a finished agentic BA system.
 
 ## Product shape
 
@@ -32,7 +32,16 @@ Voice, video, and PDF can be transcribed or extracted by Codex as an optional pr
 
 ### First artifact: why structured notes
 
-Gemini, Claude, and the local agents converged on the same correction: raw meeting notes should not jump straight to a final-looking artifact. The Alpha route now creates a structured, source-grounded layer first: facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements. That layer feeds a compact PRD draft, and the reviewed PRD draft feeds user stories with INVEST checks.
+Gemini, Claude, and the local agents converged on the same correction: raw meeting notes should not jump straight to a final-looking artifact. The Early Access route now creates a structured, source-grounded layer first: facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements. That layer feeds a compact PRD draft, and the reviewed PRD draft feeds user stories with INVEST checks.
+
+## Skills Pack
+
+Every step ships two ways:
+
+- Prompts: copy into any capable chat - portable, no setup.
+- Skills: drop into Codex or Claude Code so the agent runs the step from your project files without pasting.
+
+The minimal Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. The Skills Pack packages the Case 1 steps as reusable agent skills - it is not the Agentic BA chapter, which stays to be delivered.
 
 ## Current state
 
@@ -40,7 +49,7 @@ See [`docs/current-state.md`](docs/current-state.md) for the launch-state summar
 
 ## Chapter availability
 
-All chapters are usable in Alpha except **Agentic BA**, which is marked `to be delivered` because it is still a direction, not a complete system.
+All chapters are usable in Early Access except **Agentic BA**, which is marked `to be delivered` because it is still a direction, not a complete system.
 
 ## Downloads
 

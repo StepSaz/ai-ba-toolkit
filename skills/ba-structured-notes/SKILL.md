@@ -1,6 +1,6 @@
 ---
 name: ba-structured-notes
-description: Use when the user has raw meeting notes, a transcript, or extracted text and needs the first Case 1 BA artifact: source-grounded structured notes before PRD work. This skill reads project context and source notes, preserves uncertainty, and does not create a PRD or user stories.
+description: Use when the user has raw meeting notes, a transcript, or extracted text and needs source-grounded structured notes as the first Case 1 BA artifact before PRD work. This skill reads project context and source notes, preserves uncertainty, and does not create a PRD or user stories.
 ---
 
 # BA Structured Notes
@@ -14,7 +14,7 @@ Read these files when available:
 - `context.md`
 - `decisions.md`
 - `formats.md`
-- raw notes, transcripts, or extracted text under `notes/`
+- raw notes, transcripts, or extracted text under `notes/` or another user-specified path
 
 If source notes are not present or not identified, ask where they are before producing the artifact.
 

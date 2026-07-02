@@ -6,6 +6,7 @@ const js = readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const currentState = readFileSync(new URL("../docs/current-state.md", import.meta.url), "utf8");
+const netlifyToml = readFileSync(new URL("../netlify.toml", import.meta.url), "utf8");
 const agentDocs = [
   "../AGENTS.md",
   "../CLAUDE.md",
@@ -56,6 +57,12 @@ const skillFiles = [
   "skills/ba-user-stories/SKILL.md",
   "skills/ba-source-review-gate/SKILL.md"
 ];
+const skillYamlFiles = [
+  "skills/ba-structured-notes/agents/openai.yaml",
+  "skills/ba-prd-draft/agents/openai.yaml",
+  "skills/ba-user-stories/agents/openai.yaml",
+  "skills/ba-source-review-gate/agents/openai.yaml"
+];
 const downloadContent = Object.fromEntries(downloads.map(file => [
   file,
   readFileSync(new URL(`../downloads/${file}`, import.meta.url), "utf8")
@@ -64,6 +71,13 @@ const skillContent = Object.fromEntries(skillFiles.map(file => [
   file,
   readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
 ]));
+const skillYamlContent = Object.fromEntries(skillYamlFiles.map(file => [
+  file,
+  readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
+]));
+const skillMarkdownEntries = Object.entries(skillContent).filter(([file]) => file.endsWith("SKILL.md"));
+const skillFrontmatters = skillMarkdownEntries.map(([, text]) => text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "");
+const skillHrefs = [...js.matchAll(/href=\\"(skills\/[^"]+)\\"/g)].map(match => match[1]);
 
 // True only if every needle appears, in the given order, inside haystack.
 const inOrder = (haystack, needles) => {
@@ -109,12 +123,15 @@ const normalizedToolkitUrl = (pathname, search = "", hash = "") => {
 
 const checks = [
   ["approved hero illustration exists", existsSync(new URL("../assets/hero-warsaw-office.png", import.meta.url))],
-  ["all Alpha downloads exist", downloads.every(file => existsSync(new URL(`../downloads/${file}`, import.meta.url)))],
-  ["Alpha downloads are not truncated", Object.values(downloadContent).every(text => text.length > 200)],
+  ["all Early Access downloads exist", downloads.every(file => existsSync(new URL(`../downloads/${file}`, import.meta.url)))],
+  ["Early Access downloads are not truncated", Object.values(downloadContent).every(text => text.length > 200)],
   ["minimal skills pack files exist", skillFiles.every(file => existsSync(new URL(`../${file}`, import.meta.url)))],
   ["minimal skills pack files are not truncated", Object.values(skillContent).every(text => text.length > 200)],
+  ["skills pack interface metadata files exist", skillYamlFiles.every(file => existsSync(new URL(`../${file}`, import.meta.url)))],
+  ["skills pack interface metadata files are not truncated", Object.values(skillYamlContent).every(text => text.length > 50)],
   ["every download is real Markdown with an H1", Object.values(downloadContent).every(text => /^#\s+\S/m.test(text.trimStart()))],
-  ["every skill file has required frontmatter", Object.entries(skillContent).filter(([file]) => file.endsWith("SKILL.md")).every(([, text]) => /^---\nname: [a-z0-9-]+\ndescription: .+\n---\n\n# /s.test(text))],
+  ["every skill file has required frontmatter", skillMarkdownEntries.every(([, text]) => /^---\nname: [a-z0-9-]+\ndescription: .+\n---\n\n# /s.test(text))],
+  ["skill frontmatter avoids unquoted YAML colon scalars", skillFrontmatters.every(frontmatter => !/^description: [^"'\n]*: /m.test(frontmatter))],
   ["skills pack has no template placeholders or paste markers", !/TODO|\[TODO|PASTE .* BELOW|ВСТАВЬ .* НИЖЕ/.test(Object.values(skillContent).join("\n"))],
   ["skills pack preserves Case 1 review boundaries", skillContent["skills/ba-prd-draft/SKILL.md"].includes("does not create user stories") && skillContent["skills/ba-user-stories/SKILL.md"].includes("If the PRD draft has not passed source review") && skillContent["skills/ba-source-review-gate/SKILL.md"].includes("PRD draft review") && skillContent["skills/ba-source-review-gate/SKILL.md"].includes("User stories review")],
   ["init prompt keeps project anchors", ["AGENTS.md", "CLAUDE.md", "formats.md", "INVEST"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
@@ -125,7 +142,7 @@ const checks = [
   ["Codex onboarding detects current skills and plugins", ["Codex supports skills and plugins", "Check the available skills and plugins first", "If `superpowers` is available", "Offer installation only with my approval"].every(text => downloadContent["init-workspace-prompt.md"].includes(text)) && !["Codex does not have a Claude Code plugin manager", "doesn't run on Codex directly"].some(text => downloadContent["init-workspace-prompt.md"].includes(text))],
   ["formats collection keeps verified artifact sections", ["## Structured Notes", "## PRD", "## User Story", "PlantUML", "Mermaid"].every(text => downloadContent["formats.md"].includes(text))],
   ["formats collection keeps the BA artifact rules", ["No implementation details", "No test cases", "Given-When-Then", "INVEST"].every(text => downloadContent["formats.md"].includes(text))],
-  ["workflow prompt downloads follow the Alpha route", [
+  ["workflow prompt downloads follow the Early Access route", [
     ["meeting-notes-to-structured-notes-prompt-en.md", "raw meeting notes", "structured notes"],
     ["structured-notes-to-prd-prompt-en.md", "structured notes", "PRD draft"],
     ["prd-to-user-stories-prompt-en.md", "PRD draft", "user stories"],
@@ -147,7 +164,7 @@ const checks = [
   ["inline PRD prompts require source review before stories", jsConst("PRD_PROMPT_EN").includes("run the source review gate prompt before moving to user stories") && jsConst("PRD_PROMPT_RU").includes("запусти source review gate перед переходом к user stories")],
   ["workflow prompt includes an explicit AI review gate", ["AI review gate", "unsupported claims", "hallucinations", "ambiguous", "AI-ревью", "галлюцинации"].every(text => js.includes(text) || Object.values(downloadContent).some(content => content.includes(text)))],
   ["source review gate prompt downloads are bilingual and artifact-neutral", downloadContent["source-review-gate-prompt-en.md"].includes("draft artifact") && downloadContent["source-review-gate-prompt-en.md"].includes("unsupported claims") && downloadContent["source-review-gate-prompt-ru.md"].includes("черновой артефакт") && downloadContent["source-review-gate-prompt-ru.md"].includes("неподтверждённые утверждения")],
-  ["demo case downloads show raw input and the three Alpha outputs", downloadContent["demo-context.md"].includes("Self-service refund") && downloadContent["demo-meeting-notes.md"].includes("200 тикетов") && downloadContent["demo-structured-notes.md"].includes("Contradictions") && downloadContent["demo-prd-draft.md"].includes("PRD Draft") && downloadContent["demo-user-stories.md"].includes("INVEST")],
+  ["demo case downloads show raw input and the three Early Access outputs", downloadContent["demo-context.md"].includes("Self-service refund") && downloadContent["demo-meeting-notes.md"].includes("200 тикетов") && downloadContent["demo-structured-notes.md"].includes("Contradictions") && downloadContent["demo-prd-draft.md"].includes("PRD Draft") && downloadContent["demo-user-stories.md"].includes("INVEST")],
   ["demo chain does not invent a finance threshold", !/500\s*EUR|EUR\s*50/.test(`${js}\n${Object.values(downloadContent).join("\n")}`)],
   ["demo chain does not lock a refund window", !/\b14[- ]day\b|\b14\s+days\b|14\s+дн/i.test(`${js}\n${Object.values(downloadContent).join("\n")}`)],
   ["demo preserves provider settlement as provider settlement", downloadContent["demo-structured-notes.md"].includes("Payment provider settlement can take 3-5 business days") && downloadContent["demo-prd-draft.md"].includes("provider settlement can still take 3-5 business days") && !/3-5 days for support|3-5 day response time|first response time/i.test(`${downloadContent["demo-structured-notes.md"]}\n${downloadContent["demo-prd-draft.md"]}`)],
@@ -157,7 +174,7 @@ const checks = [
   ["demo stories do not add unsupported finance behavior", !/approve or reject|unnecessary finance approval notes/i.test(downloadContent["demo-user-stories.md"])],
   ["context template stays minimal and indexed", downloadContent["context-template.md"].length < 1200 && ["## Goal", "## Scope", "## Key Constraints", "## Stakeholders", "## Current State"].every(text => downloadContent["context-template.md"].includes(text))],
   ["context template keeps decisions separate", downloadContent["context-template.md"].includes("decisions.md") && !downloadContent["context-template.md"].includes("## Decisions")],
-  ["scorecard includes all five Alpha checks in order", inOrder(downloadContent["early-access-scorecard.md"], ["Time before vs now", "Correction iterations", "Review findings", "Context survival", "Team usability"])],
+  ["scorecard includes all five Early Access checks in order", inOrder(downloadContent["early-access-scorecard.md"], ["Time before vs now", "Correction iterations", "Review findings", "Context survival", "Team usability"])],
   ["scorecard ends with a decision and adds no sixth check", downloadContent["early-access-scorecard.md"].includes("## Decision") && !downloadContent["early-access-scorecard.md"].includes("### 6.")],
   ["Case 1 benchmark interview download is bilingual", existsSync(new URL("../downloads/early-access-scorecard-ru.md", import.meta.url)) && downloadContent["early-access-scorecard.md"].includes("Interview me one question at a time") && downloadContent["early-access-scorecard-ru.md"].includes("Задавай мне по одному вопросу")],
 
@@ -181,7 +198,7 @@ const checks = [
   ["mobile sidebar stays above the mobile toolbar", /@media \(max-width: 860px\)[\s\S]*?\.sidebar \{[\s\S]*?z-index: 31;/.test(css)],
   ["canonical production path documented", html.includes("https://sazanavets.cc/toolkit")],
   ["the slashless toolkit URL normalizes to the canonical path", normalizedToolkitUrl("/toolkit", "?source=qa", "#start-here") === "/toolkit/?source=qa#start-here" && normalizedToolkitUrl("/toolkit/") === null && html.indexOf(firstHeadScript) < html.indexOf('<link rel="stylesheet" href="styles.css">')],
-  ["reader exposes an Alpha feedback hook", html.includes("sidebar-feedback") && js.includes("feedback:")],
+  ["reader exposes an Early Access feedback hook", html.includes("sidebar-feedback") && js.includes("Early Access - report an issue") && js.includes("Ранний доступ - сообщить о проблеме")],
   ["issue reports point to the dedicated Telegram contact", html.includes('sidebar-feedback" href="https://t.me/stepan_builds"') && js.includes("@stepan_builds") && js.includes("сообщить о проблеме") && (js.match(/https:\/\/t\.me\/stepan_builds/g) || []).length >= 4],
   ["Start Here lists prerequisites and install paths", js.includes("Before you start") && js.includes("Перед стартом") && js.includes("@anthropic-ai/claude-code") && js.includes("@openai/codex")],
   ["Start Here suggests the split-screen working setup", js.includes("half your screen") && js.includes("половину экрана")],
@@ -226,30 +243,35 @@ const checks = [
 
   // --- Email capture: static Netlify fake-door form in the sidebar ---
   ["email capture is a static Netlify form with spam protection", html.includes('name="playbook-updates"') && html.includes('data-netlify="true"') && html.includes('netlify-honeypot="bot-field"') && html.includes('name="form-name" value="playbook-updates"')],
-  ["email capture copy is bilingual and honest about the next chapter", ["New chapters by email", "Agentic BA is next.", "Новые главы на почту", "Следующая - Agentic BA."].every(text => js.includes(text))],
+  ["email capture copy is bilingual and honest about updates", ["New chapters by email", "Skills Pack updates and new chapters", "Новые главы на почту", "обновления Skills Pack и новые главы"].every(text => js.includes(text))],
   ["email capture has a real field label and bilingual privacy note", html.includes('for="email-capture-input" data-i18n="emailLabel"') && ["Email for chapter updates", "Почта для обновлений", "Unsubscribe or delete request: @stepan_builds", "Отписка или удаление: @stepan_builds"].every(text => js.includes(text))],
   ["email capture submits in place and localizes placeholder and status", js.includes('$("#email-capture").addEventListener("submit"') && js.includes("new URLSearchParams(new FormData(form))") && js.includes("syncEmailCapture") && ["emailPlaceholder", "emailDone", "emailError"].every(key => js.includes(key))],
   ["milestone subscribe reuses the single Netlify email form", js.includes("[data-subscribe]") && (html.match(/name=\"playbook-updates\"/g) || []).length === 1],
   ["email signup is tracked with source after successful submit", inOrder(js, ['status.dataset.key = "emailDone"', 'track("email-signup", { source: emailSource, lang })', 'emailSource = "sidebar"']) && !inOrder(js, ['status.dataset.key = "emailError"', 'track("email-signup"'])],
 
   // --- Chapter model + availability labels ---
-  ["every Alpha chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],
+  ["every Early Access chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],
   ["only Agentic BA is marked to be delivered", statusBlock.includes('"agentic-ba": "to-be-delivered"') && chapterIds.filter(id => id !== "agentic-ba").every(id => statusBlock.includes(`"${id}": "available"`))],
   ["working chapters do not render status badges", js.includes('status !== "available"') && js.includes('"to-be-delivered": "to be delivered"')],
   ["chapters are reachable non-linearly from the nav", js.includes("chapter-nav") && js.includes("data-goto")],
 
   // --- Truthful, sourced bilingual content ---
-  ["product maturity is Alpha in both languages", ["Alpha · v0.1", "Альфа · v0.1"].every(text => currentProductCopy.includes(text))],
-  ["old product maturity labels are absent", !/Early Access|Early access|Ранний доступ/.test(currentProductCopy)],
+  ["product maturity is Early Access v0.2 in both languages", ["Early Access · v0.2", "Ранний доступ · v0.2"].every(text => currentProductCopy.includes(text))],
+  ["old Alpha v0.1 maturity labels are absent from active surfaces", !/Alpha \(v0\.1\)|Alpha · v0\.1|Альфа · v0\.1|Альфа v0\.1/.test(`${html}\n${readme}\n${currentState}\n${agentDocs}`)],
+  ["public downloads do not use old Alpha maturity wording", !/Alpha (Scorecard|workflow|route)|скоркарта Альфы|воркфлоу Альфы|маршруте Альфы/.test(Object.values(downloadContent).join("\n"))],
+  ["skills pack is visible without claiming Agentic BA is delivered", ["Skills Pack", "ba-structured-notes", "ba-prd-draft", "ba-user-stories", "ba-source-review-gate", "Prompts: copy into any capable chat", "Skills: drop into Codex or Claude Code", "not the Agentic BA chapter", "Skills Pack", "не глава Agentic BA"].every(text => js.includes(text) || readme.includes(text) || currentState.includes(text))],
+  ["skills pack install path is explicit in both languages", ["Each link is that skill's SKILL.md", "skills/ba-structured-notes/SKILL.md", "~/.claude/skills/", "Каждая ссылка скачивает SKILL.md", "сохрани файл как SKILL.md"].every(text => js.includes(text)) && ["If you download from the Playbook site", "agents/openai.yaml"].every(text => skillContent["skills/README.md"].includes(text))],
+  ["skills pack app links point to existing files", skillHrefs.length >= 8 && skillHrefs.every(file => existsSync(new URL(`../${file}`, import.meta.url)))],
+  ["skills pack downloads use distinct filenames", ["download=\\\"ba-structured-notes-SKILL.md\\\"", "download=\\\"ba-prd-draft-SKILL.md\\\"", "download=\\\"ba-user-stories-SKILL.md\\\"", "download=\\\"ba-source-review-gate-SKILL.md\\\""].every(text => js.includes(text))],
   ["structured notes replace intermediate notes across the current product", ["Structured Notes", "Структурированные заметки"].every(text => currentProductCopy.includes(text)) && !/\bintermediate(?!-notes\b)|промежуточ/i.test(currentProductCopy) && structuredNotesFiles.every(file => existsSync(new URL(`../downloads/${file}`, import.meta.url))) && legacyIntermediateNotesFiles.every(file => !existsSync(new URL(`../downloads/${file}`, import.meta.url)))],
   ["cover uses the approved no-recap positioning in both languages", ["Stop starting every AI chat with a recap", "Time to set up a workflow!", "Хватит начинать каждый чат с ИИ с пересказа", "Пора настроить воркфлоу!"].every(text => js.includes(text))],
   ["cover presents the same workflow in both languages", ["raw notes, structured notes, PRD draft, user stories", "сырые заметки, структурированные заметки, PRD draft, user stories", "Already have one? Add to the context and go write stories.", "Уже есть - дополняешь контекст и идёшь делать стори."].every(text => js.includes(text))],
   ["chapters 1-4 carry the no-recap promise into the route", ["reads the project files instead of asking for another recap", "читает файлы проекта вместо очередного пересказа", "Raw notes are source material, not reusable project context yet", "Сырые заметки - это исходник, а не переиспользуемый контекст проекта"].every(text => js.includes(text))],
   ["Russian cover note starts directly with the project setup", js.includes('coverNote: "Заводим AI-ready проект') && !js.includes("Начинаем с самого сложного")],
   ["cover limits review gates to PRD draft and user stories in both languages", js.includes("with review gates after the PRD draft and user stories") && js.includes("с review-гейтами после PRD draft и user stories") && !js.includes("each passed through a review gate")],
-  ["HTML metadata describes the current Alpha route", html.includes("structured notes, a PRD draft, and user stories") && !html.includes("review-ready BA artifact")],
+  ["HTML metadata describes the current v0.2 route", html.includes("Early Access (v0.2)") && html.includes("structured notes, a PRD draft, user stories, and reusable agent skills") && !html.includes("review-ready BA artifact")],
   ["measured BA workflow is quoted with both numbers", js.includes("17.5") && js.includes("5.75")],
-  ["the Alpha BA workflow chain is shown", ["Structured Notes", "PRD Draft", "User Stories"].every(stage => js.includes(stage))],
+  ["the Early Access BA workflow chain is shown", ["Structured Notes", "PRD Draft", "User Stories"].every(stage => js.includes(stage))],
   ["raw-input pipeline is present without the PersonalOS label", js.includes("transcription") && js.includes("voice")],
 
   // --- Editorial consistency: voice, terminology, inline explanation ---
@@ -288,10 +310,11 @@ const checks = [
 
   // --- Old generic content must be gone ---
   ["generic invented content is removed", ["Frame before prompting", "OBS-01", "Five workflows that survive", "Business analysis for systems"].every(text => !js.includes(text))],
-  ["current docs follow the current Alpha route", `${readme}\n${agentDocs}`.includes("structured notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories")],
+  ["current docs follow the current v0.2 route", `${readme}\n${agentDocs}`.includes("structured notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories") && `${readme}\n${agentDocs}`.includes("Skills Pack")],
   ["current docs preserve sequential Case 1/reference chapter framing", `${readme}\n${agentDocs}`.includes("Case 1") && `${readme}\n${agentDocs}`.includes("sequential chapters") && `${readme}\n${agentDocs}`.includes("Real cases, resources, and contacts are reference chapters")],
   ["current docs place the lab and benchmark in their current chapters", readme.includes("The self-service refund guided lab is split across the route") && agentDocs.includes("The measured time-saving claim stays inside Score Case 1")],
   ["current state documents analytics and supported URL forms", currentState.includes("Last updated: 2026-07-02") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "email-signup", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` are supported") && currentState.includes("normalizes `/toolkit` to `/toolkit/` before the Playbook renders") && currentState.includes("canonical tag also points to `/toolkit/`")],
+  ["internal review files are not publicly served by Netlify", !existsSync(new URL("../Reviews/PROJECT_REVIEWS_2026-07/02-ai-ba-playbook-v02-scope.md", import.meta.url)) || (netlifyToml.includes('from = "/Reviews/*"') && netlifyToml.includes("status = 404") && netlifyToml.includes("force = true"))],
   ["planning docs do not reintroduce PersonalOS as a public case label", !docsContent.includes("PersonalOS")],
   ["old toolkit plan is marked archived", oldToolkitPlan.includes("ARCHIVED") && oldToolkitPlan.includes("superseded by") && oldToolkitPlan.includes("AI BA Playbook Alpha")],
   ["BRD is removed from Alpha materials", !/\bBRD\b|brd-template|meeting-notes-to-brd|demo-brd/.test(`${html}\n${js}\n${readme}\n${docsContent}\n${Object.values(downloadContent).join("\n")}`)],

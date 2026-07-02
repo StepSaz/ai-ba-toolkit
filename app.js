@@ -24,8 +24,8 @@ const STATUS = {
 
 const UI = {
   en: {
-    coverBadge: "Alpha · v0.1",
-    coverUpdated: "Updated Jun 2026",
+    coverBadge: "Early Access · v0.2",
+    coverUpdated: "Updated Jul 2026",
     coverTitle: "AI BA/PO Playbook",
     coverLead: "Stop starting every AI chat with a recap of \"what happened in the last episode\". Time to set up a workflow!",
     coverStart: "Start Playbook",
@@ -38,9 +38,9 @@ const UI = {
     coverAuthor: "Stepan Sazanavets",
     coverCreated: "June 2026",
     coverChannel: "@psyreq",
-    feedback: "Alpha - report an issue: @stepan_builds",
+    feedback: "Early Access - report an issue: @stepan_builds",
     emailTitle: "New chapters by email",
-    emailNote: "Leave your email - I will send a note when new chapters ship. Agentic BA is next.",
+    emailNote: "Leave your email - I will send Skills Pack updates and new chapters.",
     emailLabel: "Email for chapter updates",
     emailPrivacy: "Used only for playbook updates. Unsubscribe or delete request: @stepan_builds.",
     emailPlaceholder: "you@example.com",
@@ -65,8 +65,8 @@ const UI = {
     routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. Agentic BA is still to be delivered; the reference chapters are available separately.", subscribe: "Get new chapters by email", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   },
   ru: {
-    coverBadge: "Альфа · v0.1",
-    coverUpdated: "Обновлено в июне 2026",
+    coverBadge: "Ранний доступ · v0.2",
+    coverUpdated: "Обновлено в июле 2026",
     coverTitle: "AI BA/PO Playbook",
     coverLead: "Хватит начинать каждый чат с ИИ с пересказа \"что было в прошлой серии\". Пора настроить воркфлоу!",
     coverStart: "Начать Playbook",
@@ -79,9 +79,9 @@ const UI = {
     coverAuthor: "Степан Сазанавец",
     coverCreated: "июнь 2026",
     coverChannel: "канал @psyreq",
-    feedback: "Альфа - сообщить о проблеме: @stepan_builds",
+    feedback: "Ранний доступ - сообщить о проблеме: @stepan_builds",
     emailTitle: "Новые главы на почту",
-    emailNote: "Оставь почту - напишу, когда выйдут новые главы. Следующая - Agentic BA.",
+    emailNote: "Оставь почту - пришлю обновления Skills Pack и новые главы.",
     emailLabel: "Почта для обновлений",
     emailPrivacy: "Только для обновлений плейбука. Отписка или удаление: @stepan_builds.",
     emailPlaceholder: "you@example.com",
@@ -291,7 +291,7 @@ const chapters = {
       title: "Start here - Case 1",
       blocks: [
         { t: "lead", html: "Case 1 is the first complete route out of the recap loop: in one 60-90 minute sitting, you set up an AI-ready project, add real meeting notes or a transcript, turn them into structured notes, then produce a PRD draft and user stories." },
-        { t: "note", h: "Case 1:", html: "This is the full Alpha path from empty folder to first usable artifact set. You can stop after this case, run the scorecard, and already have the core result. More cases can be added later without changing this one." },
+        { t: "note", h: "Case 1:", html: "This is the full Early Access path from empty folder to first usable artifact set. You can stop after this case, run the scorecard, and already have the core result. More cases can be added later without changing this one." },
         { t: "note", h: "Before you start:", html: "Three things. <strong>A capable model</strong> - a paid Claude or OpenAI plan, or API credits; Gemini in browser and Perplexity in browser are optional for second opinions and research. <strong>An agent that reads a project folder</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> or <a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> in a terminal (<code>npm i -g @openai/codex</code> or <code>npm i -g @anthropic-ai/claude-code</code>). <strong>An empty project folder</strong> - GitHub is optional but lets you switch between the two agents without losing context. No terminal? Run the route in a browser chat: create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session." },
         { t: "note", h: "Tip:", html: "Open this playbook on half your screen and Codex or Claude Code on the other half, then work the route step by step." },
         { t: "h", html: "The Case 1 route" },
@@ -304,6 +304,7 @@ const chapters = {
           { h: "Score Case 1", b: "Run the five-check scorecard on your output. Decide whether to keep, change, or drop the workflow. <a href=\"#check-output\">Chapter 7.</a>" }
         ] },
         { t: "note", h: "Quality gate:", html: "The point is not that AI writes the truth in one shot. The workflow creates a draft, then a separate AI review gate checks ambiguity, assumptions, unsupported claims, hallucinations, contradictions, and scope creep. The BA makes the final call from a focused list instead of rereading blind." },
+        { t: "note", h: "Prompts vs Skills Pack:", html: "Every step ships two ways. Prompts: copy into any capable chat - portable, no setup. Skills: drop into Codex or Claude Code so the agent runs the step from your project files without pasting. The Skills Pack packages the Case 1 steps as reusable agent skills - it is not the Agentic BA chapter, which stays to be delivered." },
         { t: "note", h: "Where you enter:", html: "No AI-ready project yet? The route onboards the AI and builds the context pack from scratch in <a href=\"#workspace\">Chapter 2</a>. Already have an AI-ready project? Skip the setup, drop in fresh notes, and run the same route to stories. Already have a PRD in some form? Paste it as the source, run it through the same review gate, and generate stories - the route just starts later. A brought-in PRD has no upstream link to the original notes, so the gate checks consistency and INVEST more than fidelity to a first source." },
         { t: "note", html: "Chapters 9 and 10 are not route steps; use them as field cases, references, and contacts." }
       ]
@@ -326,6 +327,14 @@ const chapters = {
         { t: "h", html: "The init prompt and the toolbox" },
         { t: "p", html: "The init prompt is one paste that scaffolds this whole folder: it asks three questions, then writes AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, and the artifacts folders so you don't build them by hand. The toolbox is the short set of tools behind the route - Codex and Claude Code for the work, Gemini in browser for a second opinion, Perplexity in browser for quick research. The posts below are the source notes, not required reading." },
         { t: "prompt", title: "Init prompt (starter)", file: "init-workspace-prompt.md", body: INIT_PROMPT_EN },
+        { t: "h", html: "Skills Pack" },
+        { t: "p", html: "The Skills Pack is the agent-native version of the same route. Each link is that skill's SKILL.md. Create a folder per skill, for example <code>skills/ba-structured-notes/SKILL.md</code>, and save the file as <code>SKILL.md</code>. Use project-local <code>skills/</code> for a portable project pack, or <code>~/.claude/skills/</code> for Claude Code user-level install." },
+        { t: "cards", items: [
+          { tag: "SKILL", h: "ba-structured-notes", b: "Turn raw notes into source-grounded structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Download SKILL.md</a>" },
+          { tag: "SKILL", h: "ba-prd-draft", b: "Create a compact PRD draft from reviewed structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-prd-draft/SKILL.md\" download=\"ba-prd-draft-SKILL.md\">Download SKILL.md</a>" },
+          { tag: "SKILL", h: "ba-user-stories", b: "Create 3-5 MVP user stories from a reviewed PRD draft.", foot: "<a class=\"download-link\" href=\"skills/ba-user-stories/SKILL.md\" download=\"ba-user-stories-SKILL.md\">Download SKILL.md</a>" },
+          { tag: "SKILL", h: "ba-source-review-gate", b: "Review PRD drafts and user stories against their sources.", foot: "<a class=\"download-link\" href=\"skills/ba-source-review-gate/SKILL.md\" download=\"ba-source-review-gate-SKILL.md\">Download SKILL.md</a>" }
+        ] },
         { t: "cards", items: [
           { tag: "CONTEXT", h: "Minimal context pack", b: "One-page context.md: goal, scope, constraints, stakeholders, state.", foot: "<a class=\"download-link\" href=\"downloads/context-template.md\" download>Download .md</a>" },
           { tag: "FORMATS", h: "formats.md (all artifacts)", b: "Structured Notes, PRD, Use Case, User Story, PlantUML, Mermaid + INVEST review rules.", foot: "<a class=\"download-link\" href=\"downloads/formats.md\" download>Download .md</a>" }
@@ -409,7 +418,7 @@ const chapters = {
     "check-output": {
       title: "Score Case 1",
       blocks: [
-        { t: "lead", html: "A lightweight Alpha scorecard - five checks, run after you turn notes into structured notes, a PRD draft, and user stories. This is not a mature evaluation framework." },
+        { t: "lead", html: "A lightweight Early Access scorecard - five checks, run after you turn notes into structured notes, a PRD draft, and user stories. This is not a mature evaluation framework." },
         { t: "scorecard", items: [
           { n: "1", h: "Time before vs now", b: "How long would this normally take, and how long did it take with the workflow?" },
           { n: "2", h: "Correction iterations", b: "How many correction rounds before the artifact was usable?" },
@@ -429,7 +438,7 @@ const chapters = {
           { name: "Research for features", time: "~3h → 45m" },
           { name: "PRD → Use Cases", time: "~2.5h → 1h" },
           { name: "PRD + Use Cases → User Stories", time: "~4h → 1h" }
-        ], total: "Measured result on the full tuned workflow from the source post, including discovery/context work beyond this Alpha slice: ~17.5 hours → ~5.75 hours (~67% saved)" },
+        ], total: "Measured result on the full tuned workflow from the source post, including discovery/context work beyond this v0.2 slice: ~17.5 hours → ~5.75 hours (~67% saved)" },
         { t: "p", html: "Source: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">post 197 - from kick-off to user stories in a day</a>. Measured on one tuned workflow, not a guarantee. Your numbers will differ depending on domain, context quality, and review depth." },
         { t: "note", h: "Warnings:", html: "The time moves to review, not away. Cognitive load goes <em>up</em> - you are constantly checking the AI, framing prompts, and deciding. And context quality decides output quality: garbage in, garbage out. See <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">post 156 on writing good prompts</a>." }
       ]
@@ -437,7 +446,7 @@ const chapters = {
     "agentic-ba": {
       title: "Agentic BA",
       blocks: [
-        { t: "note", h: "to be delivered.", html: "This chapter is the direction, not a promise. Alpha does not teach this as a complete system and makes no claim of mature evaluation capability." },
+        { t: "note", h: "to be delivered.", html: "This chapter is the direction, not a promise. Early Access v0.2 does not teach this as a complete system and makes no claim of mature evaluation capability." },
         { t: "lead", html: "Where the broader Playbook is heading: specifications as executable context, reusable skills, knowledge connectors and MCP, role-based model routing, and Shapiro autonomy levels mapped to BA work." },
         { t: "h", html: "Field note: model-to-model consultation" },
         { t: "p", html: "One concrete pattern is usable today. A primary agent can open or invoke a second AI for an independent opinion. A free, already-available tool like Gemini in browser makes a sharp product critic for promise, activation, scope, and drop-off." },
@@ -481,7 +490,7 @@ const chapters = {
           { href: "https://t.me/stepan_builds", label: "Telegram - @stepan_builds", note: "report an issue or broken link" },
           { href: "https://sazanavets.cc/", label: "Portfolio & services" }
         ] },
-        { t: "note", h: "Changelog:", html: "Jun 2026 - Alpha v0.1: Case 1 as sequential chapters (workspace setup, add notes, structured notes, PRD draft, user stories, score), five-check scorecard, verified downloads. Real cases, resources, and contacts are reference chapters." }
+        { t: "note", h: "Changelog:", html: "Jul 2026 - Early Access v0.2: added the Case 1 Skills Pack and split the guided lab across the route. Jun 2026 - Alpha v0.1: Case 1 as sequential chapters, five-check scorecard, verified downloads." }
       ]
     }
   },
@@ -490,7 +499,7 @@ const chapters = {
       title: "Начни здесь - Кейс 1",
       blocks: [
         { t: "lead", html: "Кейс 1 - первый законченный маршрут без пересказа прошлой серии: за один проход в 60-90 минут ты создаёшь AI-ready проект, добавляешь реальные заметки или транскрипт, превращаешь их в структурированные заметки, затем в PRD draft и user stories." },
-        { t: "note", h: "Кейс 1:", html: "Это полный путь Альфы от пустой папки до первого рабочего набора артефактов. После этого кейса можно остановиться, прогнать scorecard и уже получить главный результат. Позже можно добавить новые кейсы, не меняя этот." },
+        { t: "note", h: "Кейс 1:", html: "Это полный путь раннего доступа от пустой папки до первого рабочего набора артефактов. После этого кейса можно остановиться, прогнать scorecard и уже получить главный результат. Позже можно добавить новые кейсы, не меняя этот." },
         { t: "note", h: "Перед стартом:", html: "Нужны три вещи. <strong>Доступ к сильной модели</strong> - платный план Claude или OpenAI, либо кредиты API; Gemini in browser и Perplexity in browser - опционально, для второго мнения и ресёрча. <strong>Агент, который читает папку проекта</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> или <a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> в терминале (<code>npm i -g @openai/codex</code> или <code>npm i -g @anthropic-ai/claude-code</code>). <strong>Пустая папка под проект</strong> - GitHub опционален, но позволяет переключаться между агентами без потери контекста. Нет терминала? Пройди маршрут в браузерном чате: создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии." },
         { t: "note", h: "Совет:", html: "Открой этот плейбук на половину экрана, а Codex или Claude Code - на вторую, и иди по шагам маршрута." },
         { t: "h", html: "Маршрут Кейса 1" },
@@ -503,6 +512,7 @@ const chapters = {
           { h: "Оцени Кейс 1", b: "Прогони scorecard из пяти проверок на своём результате. Реши: оставить, поменять или отказаться. <a href=\"#check-output\">Глава 7.</a>" }
         ] },
         { t: "note", h: "Quality gate:", html: "Смысл не в том, что AI с первого раза пишет истину. Воркфлоу создаёт черновик, затем отдельный AI review gate проверяет неоднозначности, допущения, неподтверждённые утверждения, галлюцинации, противоречия и scope creep. BA принимает финальное решение по сфокусированному списку, а не вычитывает вслепую." },
+        { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг теперь есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в Codex или Claude Code, и агент запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills - это не глава Agentic BA, она остаётся to be delivered." },
         { t: "note", h: "Откуда заходишь:", html: "AI в проект ещё не заведён? Маршрут онбордит AI и собирает context pack с нуля в <a href=\"#workspace\">Главе 2</a>. AI-ready проект уже есть? Пропускаешь настройку, подкладываешь свежие заметки и идёшь по тому же маршруту до stories. Уже есть PRD в каком-то виде? Кладёшь его как исходник, прогоняешь через тот же review gate и собираешь stories - маршрут просто стартует позже. У принесённого PRD нет апстрим-связи с первичными заметками, поэтому гейт тут проверяет скорее консистентность и INVEST, чем верность исходному источнику." },
         { t: "note", html: "Главы 9 и 10 - не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
       ]
@@ -525,6 +535,14 @@ const chapters = {
         { t: "h", html: "Init-промпт и ящик с инструментами" },
         { t: "p", html: "Init-промпт - это одна вставка, которая собирает всю папку: он задаёт три вопроса, потом пишет AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md и папки artifacts, чтобы ты не делал это руками. Ящик с инструментами - короткий набор за маршрутом: Codex и Claude Code для работы, Gemini in browser для второго мнения, Perplexity in browser для быстрого ресёрча. Посты ниже - это источники, а не обязательное чтение." },
         { t: "prompt", title: "Init-промпт (стартовый)", file: "init-workspace-prompt.md", body: INIT_PROMPT_RU },
+        { t: "h", html: "Skills Pack" },
+        { t: "p", html: "Skills Pack - agent-native версия того же маршрута. Каждая ссылка скачивает SKILL.md конкретного скилла. Создай отдельную папку на каждый скилл, например <code>skills/ba-structured-notes/SKILL.md</code>, и сохрани файл как SKILL.md. Для переносимого project pack используй локальную папку <code>skills/</code>, для user-level установки Claude Code - <code>~/.claude/skills/</code>." },
+        { t: "cards", items: [
+          { tag: "SKILL", h: "ba-structured-notes", b: "Превращает сырые заметки в source-grounded structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Скачать SKILL.md</a>" },
+          { tag: "SKILL", h: "ba-prd-draft", b: "Создаёт компактный PRD draft из отревьюенных structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-prd-draft/SKILL.md\" download=\"ba-prd-draft-SKILL.md\">Скачать SKILL.md</a>" },
+          { tag: "SKILL", h: "ba-user-stories", b: "Создаёт 3-5 MVP user stories из отревьюенного PRD draft.", foot: "<a class=\"download-link\" href=\"skills/ba-user-stories/SKILL.md\" download=\"ba-user-stories-SKILL.md\">Скачать SKILL.md</a>" },
+          { tag: "SKILL", h: "ba-source-review-gate", b: "Ревьюит PRD drafts и user stories против источников.", foot: "<a class=\"download-link\" href=\"skills/ba-source-review-gate/SKILL.md\" download=\"ba-source-review-gate-SKILL.md\">Скачать SKILL.md</a>" }
+        ] },
         { t: "cards", items: [
           { tag: "CONTEXT", h: "Минимальный контекст", b: "context.md на одну страницу: цель, scope, ограничения, стейкхолдеры, состояние.", foot: "<a class=\"download-link\" href=\"downloads/context-template.md\" download>Скачать .md</a>" },
           { tag: "FORMATS", h: "formats.md (все артефакты)", b: "Структурированные заметки, PRD, Use Case, User Story, PlantUML, Mermaid + правила ревью INVEST.", foot: "<a class=\"download-link\" href=\"downloads/formats.md\" download>Скачать .md</a>" }
@@ -608,7 +626,7 @@ const chapters = {
     "check-output": {
       title: "Оцени Кейс 1",
       blocks: [
-        { t: "lead", html: "Лёгкая скоркарта Альфы - пять проверок после того, как превратил заметки в structured notes, PRD draft и user stories. Это не зрелый фреймворк оценки." },
+        { t: "lead", html: "Лёгкая скоркарта раннего доступа - пять проверок после того, как превратил заметки в structured notes, PRD draft и user stories. Это не зрелый фреймворк оценки." },
         { t: "scorecard", items: [
           { n: "1", h: "Время до и сейчас", b: "Сколько обычно занимает задача и сколько заняла с воркфлоу?" },
           { n: "2", h: "Итерации правок", b: "Сколько раундов правок до того, как артефакт стал пригодным?" },
@@ -628,7 +646,7 @@ const chapters = {
           { name: "Research для фич", time: "~3ч → 45м" },
           { name: "PRD → Use Cases", time: "~2.5ч → 1ч" },
           { name: "PRD + Use Cases → User Stories", time: "~4ч → 1ч" }
-        ], total: "Измеренный результат на полном настроенном воркфлоу из исходного поста, включая discovery/context work за пределами среза Альфы: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
+        ], total: "Измеренный результат на полном настроенном воркфлоу из исходного поста, включая discovery/context work за пределами среза v0.2: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
         { t: "p", html: "Источник: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">пост 197 - от kick-off до user stories за день</a>. Измеренный результат на одном настроенном воркфлоу, не гарантия. Ваши цифры будут отличаться в зависимости от домена, качества контекста и глубины ревью." },
         { t: "note", h: "Предупреждения:", html: "Время уходит в ревью, а не исчезает. Когнитивная нагрузка <em>растёт</em> - ты постоянно проверяешь за AI, формулируешь промпты и принимаешь решения. И качество контекста решает качество результата: garbage in, garbage out. См. <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">пост 156 про хорошие промпты</a>." }
       ]
@@ -636,7 +654,7 @@ const chapters = {
     "agentic-ba": {
       title: "Agentic BA",
       blocks: [
-        { t: "note", h: "to be delivered.", html: "Эта глава - направление, а не обещание. Альфа не учит этому как готовой системе и не заявляет зрелую способность к оценке." },
+        { t: "note", h: "to be delivered.", html: "Эта глава - направление, а не обещание. Ранний доступ v0.2 не учит этому как готовой системе и не заявляет зрелую способность к оценке." },
         { t: "lead", html: "Куда движется большой Playbook: спецификации как исполняемый контекст, переиспользуемые скиллы, коннекторы знаний и MCP, ролевая маршрутизация моделей и уровни автономности Шапиро, наложенные на работу BA." },
         { t: "h", html: "Полевая заметка: консультация модели с моделью" },
         { t: "p", html: "Один конкретный паттерн уже применим. Главный агент может открыть или вызвать вторую AI для независимого мнения. Бесплатный, уже доступный инструмент вроде Gemini in browser становится острым продуктовым критиком по обещанию, активации, scope и точкам отвала." },
@@ -680,7 +698,7 @@ const chapters = {
           { href: "https://t.me/stepan_builds", label: "Telegram - @stepan_builds", note: "сообщить о проблеме или битой ссылке" },
           { href: "https://sazanavets.cc/", label: "Портфолио и услуги" }
         ] },
-        { t: "note", h: "Changelog:", html: "Июнь 2026 - Альфа v0.1: Кейс 1 как последовательные главы (окружение, заметки, структурированные заметки, PRD draft, user stories, оценка), скоркарта из пяти проверок, проверенные загрузки. Реальные кейсы, ресурсы и контакты - справочные главы." }
+        { t: "note", h: "Changelog:", html: "Июль 2026 - Ранний доступ v0.2: добавлен Skills Pack для Кейса 1, guided lab разнесена по маршруту. Июнь 2026 - Альфа v0.1: Кейс 1 как последовательные главы, скоркарта из пяти проверок, проверенные загрузки." }
       ]
     }
   }
