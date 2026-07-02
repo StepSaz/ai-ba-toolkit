@@ -1,0 +1,4 @@
+interface:
+  display_name: "BA User Stories"
+  short_description: "Create source-grounded MVP user stories."
+  default_prompt: "Use ba-user-stories to write MVP user stories for this project."

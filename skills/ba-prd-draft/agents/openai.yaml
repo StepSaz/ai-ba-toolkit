@@ -1,0 +1,4 @@
+interface:
+  display_name: "BA PRD Draft"
+  short_description: "Create a compact PRD draft from reviewed structured notes."
+  default_prompt: "Use ba-prd-draft to create a compact PRD draft from this project."

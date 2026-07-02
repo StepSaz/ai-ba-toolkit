@@ -1,0 +1,4 @@
+interface:
+  display_name: "BA Structured Notes"
+  short_description: "Turn raw notes into source-grounded structured notes."
+  default_prompt: "Use ba-structured-notes to convert the notes in this project into structured notes."

@@ -49,9 +49,20 @@ const downloads = [
   "early-access-scorecard.md",
   "early-access-scorecard-ru.md"
 ];
+const skillFiles = [
+  "skills/README.md",
+  "skills/ba-structured-notes/SKILL.md",
+  "skills/ba-prd-draft/SKILL.md",
+  "skills/ba-user-stories/SKILL.md",
+  "skills/ba-source-review-gate/SKILL.md"
+];
 const downloadContent = Object.fromEntries(downloads.map(file => [
   file,
   readFileSync(new URL(`../downloads/${file}`, import.meta.url), "utf8")
+]));
+const skillContent = Object.fromEntries(skillFiles.map(file => [
+  file,
+  readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
 ]));
 
 // True only if every needle appears, in the given order, inside haystack.
@@ -100,7 +111,12 @@ const checks = [
   ["approved hero illustration exists", existsSync(new URL("../assets/hero-warsaw-office.png", import.meta.url))],
   ["all Alpha downloads exist", downloads.every(file => existsSync(new URL(`../downloads/${file}`, import.meta.url)))],
   ["Alpha downloads are not truncated", Object.values(downloadContent).every(text => text.length > 200)],
+  ["minimal skills pack files exist", skillFiles.every(file => existsSync(new URL(`../${file}`, import.meta.url)))],
+  ["minimal skills pack files are not truncated", Object.values(skillContent).every(text => text.length > 200)],
   ["every download is real Markdown with an H1", Object.values(downloadContent).every(text => /^#\s+\S/m.test(text.trimStart()))],
+  ["every skill file has required frontmatter", Object.entries(skillContent).filter(([file]) => file.endsWith("SKILL.md")).every(([, text]) => /^---\nname: [a-z0-9-]+\ndescription: .+\n---\n\n# /s.test(text))],
+  ["skills pack has no template placeholders or paste markers", !/TODO|\[TODO|PASTE .* BELOW|ВСТАВЬ .* НИЖЕ/.test(Object.values(skillContent).join("\n"))],
+  ["skills pack preserves Case 1 review boundaries", skillContent["skills/ba-prd-draft/SKILL.md"].includes("does not create user stories") && skillContent["skills/ba-user-stories/SKILL.md"].includes("If the PRD draft has not passed source review") && skillContent["skills/ba-source-review-gate/SKILL.md"].includes("PRD draft review") && skillContent["skills/ba-source-review-gate/SKILL.md"].includes("User stories review")],
   ["init prompt keeps project anchors", ["AGENTS.md", "CLAUDE.md", "formats.md", "INVEST"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
   ["init prompt keeps the full 7-step skeleton and artifact folders", inOrder(downloadContent["init-workspace-prompt.md"], ["## Step 1", "## Step 2", "## Step 3", "## Step 4", "## Step 5", "## Step 6", "## Step 7"]) && ["artifacts/", "structured-notes/", "prd/", "use-cases/", "user-stories/", "diagrams/"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
   ["init prompt stays cross-tool portable", ["Codex", "Claude Code"].every(text => downloadContent["init-workspace-prompt.md"].includes(text))],
@@ -237,7 +253,7 @@ const checks = [
   // --- Editorial consistency: voice, terminology, inline explanation ---
   ["PersonalOS is not exposed in the public shipped surface", !/PersonalOS/i.test(`${js}\n${html}`)],
   ["iGaming and NDA examples are not exposed in the public shipped surface", !/iGaming|NDA/.test(`${js}\n${html}`)],
-  ["no em or en dash in shipped text", !/[\u2014\u2013]/.test(`${js}\n${html}\n${readme}\n${Object.values(downloadContent).join("\n")}`)],
+  ["no em or en dash in shipped text", !/[\u2014\u2013]/.test(`${js}\n${html}\n${readme}\n${Object.values(downloadContent).join("\n")}\n${Object.values(skillContent).join("\n")}`)],
   ["agent docs keep current Git and deploy source of truth", agentDocs.includes("https://github.com/StepSaz/ai-ba-toolkit") && agentDocs.includes("Production branch: `main`") && agentDocs.includes("Netlify CI/CD") && agentDocs.includes("docs/current-state.md") && !/[\u2014\u2013]/.test(agentDocs)],
   ["public copy uses canonical tool names and avoids old aliases", !["Codex CLI", "Claude.ai", "ChatGPT", "Claude / ChatGPT"].some(text => `${js}\n${html}\n${downloadContent["init-workspace-prompt.md"]}`.includes(text)) && ["Codex", "Claude Code", "Gemini in browser", "Perplexity in browser"].every(text => js.includes(text) || downloadContent["init-workspace-prompt.md"].includes(text))],
   ["init prompt and toolbox are explained inline before the source links", js.includes("The init prompt and the toolbox") && js.includes("Init-промпт и ящик с инструментами") && js.indexOf("one paste that scaffolds") !== -1 && js.indexOf("one paste that scaffolds") < js.indexOf("t.me/psyreq/251")],

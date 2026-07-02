@@ -1,0 +1,4 @@
+interface:
+  display_name: "BA Source Review Gate"
+  short_description: "Review BA artifacts against their sources."
+  default_prompt: "Use ba-source-review-gate to review this BA artifact against its sources."
