@@ -177,6 +177,19 @@ h1, h2, h3 { margin-top: 0; }
 .chapter-title { font: 600 14px/1.25 var(--body); }
 .chapter-link.is-current .chapter-title { color: var(--lime); }
 
+.sidebar-updates { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.updates-label { margin: 0; color: var(--ink); font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.updates-note { margin: 8px 0 10px; color: var(--muted); font: 400 12px/1.5 var(--body); }
+.updates-field-label { display: block; margin-bottom: 6px; color: var(--ice); font: 700 11px var(--mono); }
+.updates-row { display: flex; gap: 8px; }
+.updates-input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 12px var(--mono); }
+.updates-input:focus { outline: none; border-color: var(--lime); }
+.updates-input::placeholder { color: var(--muted); }
+.updates-submit { padding: 8px 12px; font-size: 11px; white-space: nowrap; }
+.updates-privacy { margin: 7px 0 0; color: var(--muted); font: 400 11px/1.45 var(--body); }
+.updates-status { margin: 8px 0 0; color: var(--lime); font: 700 11px/1.5 var(--mono); }
+.updates-status[data-key="emailError"] { color: var(--amber); }
+
 .sidebar-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .sidebar-link { color: var(--muted); font: 700 11px var(--mono); text-decoration: none; }
 .sidebar-link:hover { color: var(--ice); }

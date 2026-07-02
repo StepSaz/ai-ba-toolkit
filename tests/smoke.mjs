@@ -208,6 +208,12 @@ const checks = [
   ["PostHog tracks the same-host portfolio loop-back", js.includes('url.origin === location.origin && url.pathname === "/"') && js.includes("url.origin !== location.origin || isPortfolio")],
   ["PostHog classifies only real file links as downloads", js.includes('if (dl && dl.hasAttribute("download")) track("download"')],
 
+  // --- Email capture: static Netlify fake-door form in the sidebar ---
+  ["email capture is a static Netlify form with spam protection", html.includes('name="playbook-updates"') && html.includes('data-netlify="true"') && html.includes('netlify-honeypot="bot-field"') && html.includes('name="form-name" value="playbook-updates"')],
+  ["email capture copy is bilingual and honest about the next chapter", ["New chapters by email", "Agentic BA is next.", "Новые главы на почту", "Следующая - Agentic BA."].every(text => js.includes(text))],
+  ["email capture has a real field label and bilingual privacy note", html.includes('for="email-capture-input" data-i18n="emailLabel"') && ["Email for chapter updates", "Почта для обновлений", "Unsubscribe or delete request: @stepan_builds", "Отписка или удаление: @stepan_builds"].every(text => js.includes(text))],
+  ["email capture submits in place and localizes placeholder and status", js.includes('$("#email-capture").addEventListener("submit"') && js.includes("new URLSearchParams(new FormData(form))") && js.includes("syncEmailCapture") && ["emailPlaceholder", "emailDone", "emailError"].every(key => js.includes(key))],
+
   // --- Chapter model + availability labels ---
   ["every Alpha chapter id is defined", chapterIds.every(id => js.includes(`"${id}"`))],
   ["only Agentic BA is marked to be delivered", statusBlock.includes('"agentic-ba": "to-be-delivered"') && chapterIds.filter(id => id !== "agentic-ba").every(id => statusBlock.includes(`"${id}": "available"`))],

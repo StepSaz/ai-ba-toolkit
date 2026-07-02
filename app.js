@@ -39,6 +39,14 @@ const UI = {
     coverCreated: "June 2026",
     coverChannel: "@psyreq",
     feedback: "Alpha - report an issue: @stepan_builds",
+    emailTitle: "New chapters by email",
+    emailNote: "Leave your email - I will send a note when new chapters ship. Agentic BA is next.",
+    emailLabel: "Email for chapter updates",
+    emailPrivacy: "Used only for playbook updates. Unsubscribe or delete request: @stepan_builds.",
+    emailPlaceholder: "you@example.com",
+    emailSubmit: "Notify me",
+    emailDone: "Done - your email is on the list.",
+    emailError: "Could not send. Try again or ping @stepan_builds.",
     menu: "Chapters",
     navCase: "Case 1",
     navReferences: "Reference materials",
@@ -72,6 +80,14 @@ const UI = {
     coverCreated: "июнь 2026",
     coverChannel: "канал @psyreq",
     feedback: "Альфа - сообщить о проблеме: @stepan_builds",
+    emailTitle: "Новые главы на почту",
+    emailNote: "Оставь почту - напишу, когда выйдут новые главы. Следующая - Agentic BA.",
+    emailLabel: "Почта для обновлений",
+    emailPrivacy: "Только для обновлений плейбука. Отписка или удаление: @stepan_builds.",
+    emailPlaceholder: "you@example.com",
+    emailSubmit: "Подписаться",
+    emailDone: "Готово - почта в списке.",
+    emailError: "Не отправилось. Попробуй ещё раз или напиши @stepan_builds.",
     menu: "Главы",
     navCase: "Кейс 1",
     navReferences: "Справочные материалы",
@@ -866,6 +882,14 @@ const resetProgress = () => {
   refreshStartLabel();
 };
 
+// Email capture texts that data-i18n cannot cover: placeholder + last status message.
+const syncEmailCapture = () => {
+  const ui = t();
+  $("#email-capture-input").placeholder = ui.emailPlaceholder;
+  const status = $("#email-capture-status");
+  if (status.dataset.key) status.textContent = ui[status.dataset.key];
+};
+
 const setLanguage = (next) => {
   lang = UI[next] ? next : "en";
   localStorage.setItem(KEY_LANG, lang);
@@ -884,6 +908,7 @@ const setLanguage = (next) => {
     btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
   });
   refreshStartLabel();
+  syncEmailCapture();
   if (!$("#app-shell").hidden) renderChapter();
   else if (!$("#cover-chapter-picker").hidden) renderNav();
 };
@@ -971,6 +996,28 @@ $("#menu-toggle").addEventListener("click", () => {
   if ($("#sidebar").classList.contains("is-open")) closeMenu(); else openMenu();
 });
 $("#scrim").addEventListener("click", closeMenu);
+
+// Email capture: static Netlify form submitted via fetch so the reader stays in place.
+$("#email-capture").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const status = $("#email-capture-status");
+  $("#email-capture-lang").value = lang;
+  try {
+    const res = await fetch(location.pathname, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    status.dataset.key = "emailDone";
+    form.reset();
+  } catch (_) {
+    status.dataset.key = "emailError";
+  }
+  status.hidden = false;
+  syncEmailCapture();
+});
 
 $("#chapter-nav").addEventListener("click", (e) => {
   if (e.target.closest("[data-home]")) {

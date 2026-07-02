@@ -111,6 +111,21 @@
 
       <nav class="chapter-nav" id="chapter-nav" aria-label="Chapters"></nav>
 
+      <form class="sidebar-updates" id="email-capture" name="playbook-updates" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="playbook-updates">
+        <input type="hidden" name="lang" id="email-capture-lang" value="en">
+        <p hidden aria-hidden="true"><label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="updates-label" data-i18n="emailTitle">New chapters by email</p>
+        <p class="updates-note" data-i18n="emailNote">Leave your email - I will send a note when new chapters ship. Agentic BA is next.</p>
+        <label class="updates-field-label" for="email-capture-input" data-i18n="emailLabel">Email for chapter updates</label>
+        <div class="updates-row">
+          <input class="updates-input" id="email-capture-input" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          <button class="button button-primary updates-submit" type="submit" data-i18n="emailSubmit">Notify me</button>
+        </div>
+        <p class="updates-privacy" data-i18n="emailPrivacy">Used only for playbook updates. Unsubscribe or delete request: @stepan_builds.</p>
+        <p class="updates-status" id="email-capture-status" role="status" hidden></p>
+      </form>
+
       <div class="sidebar-foot">
         <div class="language-switch" role="group" aria-label="Language">
           <button type="button" data-lang="en" aria-pressed="true">EN</button>
