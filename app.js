@@ -62,7 +62,7 @@ const UI = {
     prev: "Previous",
     progress: (done, total) => `${done} of ${total} chapters done`,
     lab: { source: "Source / input", prompt: "Prompt / action", output: "Output / check", openCopy: (f) => `Open or copy <code>${f}</code>.` },
-    routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. Agentic BA is still to be delivered; the reference chapters are available separately.", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
+    routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. Agentic BA is still to be delivered; the reference chapters are available separately.", subscribe: "Get new chapters by email", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   },
   ru: {
     coverBadge: "Альфа · v0.1",
@@ -103,7 +103,7 @@ const UI = {
     prev: "Назад",
     progress: (done, total) => `${done} из ${total} глав пройдено`,
     lab: { source: "Источник / вход", prompt: "Промпт / действие", output: "Выход / проверка", openCopy: (f) => `Открой или скопируй <code>${f}</code>.` },
-    routeDone: { title: "Кейс 1 пройден", body: "Ты прошёл полный маршрут Кейса 1. Прогони scorecard из пяти проверок на своём результате и реши: оставить, поменять или отказаться. Agentic BA ещё не выпущена; справочные главы доступны отдельно.", share: "Поделиться плейбуком", shared: "Ссылка скопирована", invite: "Собрал что-то по нему? Поделись в <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Нашёл проблему? Пиши в <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
+    routeDone: { title: "Кейс 1 пройден", body: "Ты прошёл полный маршрут Кейса 1. Прогони scorecard из пяти проверок на своём результате и реши: оставить, поменять или отказаться. Agentic BA ещё не выпущена; справочные главы доступны отдельно.", subscribe: "Получать новые главы на почту", share: "Поделиться плейбуком", shared: "Ссылка скопирована", invite: "Собрал что-то по нему? Поделись в <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Нашёл проблему? Пиши в <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   }
 };
 
@@ -594,6 +594,9 @@ const chapters = {
       blocks: [
         { t: "lead", html: "Преврати отревьюенный PRD draft в 3-5 user stories с Given-When-Then acceptance criteria. Ссылайся на глобальное NFR только если оно напрямую влияет на acceptance criteria этой story. Запусти source review gate после stories." },
         { t: "prompt", title: "PRD draft → User Stories", file: "prd-to-user-stories-prompt-ru.md", body: STORIES_PROMPT_RU },
+        { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Выход шага 3", intro: "Пиши stories только после source review gate для PRD draft. Этот кусок показывает ожидаемую форму story, а не короткий путь из сырых заметок.", steps: [
+          { label: "Step 3", h: "Сделай user stories", body: "Story: request a refund as a customer.\nAcceptance criteria: Given an eligible order, When I submit a request, Then I receive a reference.\nNFR reference: только если global PRD constraint напрямую влияет на эту story.", check: "Source review gate after stories: запусти его ещё раз перед финальным BA-проходом.", file: "demo-user-stories.md" }
+        ] },
         { t: "cards", items: [
           { tag: "STEP 3", h: "User stories", b: "Четыре MVP stories с acceptance criteria, опциональными NFR-ссылками где напрямую релевантны, зависимостями и INVEST self-review.", foot: "<a class=\"download-link\" href=\"downloads/demo-user-stories.md\" download>Скачать .md</a>" }
         ] },
@@ -761,6 +764,7 @@ let lang = localStorage.getItem(KEY_LANG) || (navigator.language.startsWith("ru"
 let current = normalizeChapterId(localStorage.getItem(KEY_CURRENT));
 if (!ORDER.includes(current)) current = ORDER[0];
 let completed = [];
+let emailSource = "sidebar";
 try {
   const stored = JSON.parse(localStorage.getItem(KEY_COMPLETED) || "[]");
   if (Array.isArray(stored)) completed = [...new Set(stored.map(normalizeChapterId))].filter(id => CASE_ROUTE.includes(id));
@@ -825,7 +829,7 @@ const renderChapter = () => {
   const routeDone = CASE_ROUTE.every(id => completed.includes(id));
   const completedScore = routeDone && current === CASE_ROUTE[CASE_ROUTE.length - 1];
   const milestone = completedScore
-    ? `<aside class="milestone"><strong>${ui.routeDone.title}</strong><p>${ui.routeDone.body}</p><div class="milestone-actions"><button class="button button-ghost" type="button" data-share>${ui.routeDone.share}</button></div><p class="milestone-invite">${ui.routeDone.invite}</p></aside>`
+    ? `<aside class="milestone"><strong>${ui.routeDone.title}</strong><p>${ui.routeDone.body}</p><div class="milestone-actions"><button class="button button-primary" type="button" data-subscribe>${ui.routeDone.subscribe}</button><button class="button button-ghost" type="button" data-share>${ui.routeDone.share}</button></div><p class="milestone-invite">${ui.routeDone.invite}</p></aside>`
     : "";
   $("#reader-body").innerHTML =
     milestone +
@@ -1020,6 +1024,8 @@ $("#email-capture").addEventListener("submit", async (e) => {
     });
     if (!res.ok) throw new Error(String(res.status));
     status.dataset.key = "emailDone";
+    track("email-signup", { source: emailSource, lang });
+    emailSource = "sidebar";
     form.reset();
   } catch (_) {
     status.dataset.key = "emailError";
@@ -1071,6 +1077,19 @@ $("#reader-body").addEventListener("click", async (e) => {
   const nav = e.target.closest("[data-goto]");
   if (nav) { goTo(nav.dataset.goto); return; }
   const shareBtn = e.target.closest("[data-share]");
+  const subscribeBtn = e.target.closest("[data-subscribe]");
+  if (subscribeBtn) {
+    emailSource = "milestone";
+    const form = $("#email-capture");
+    const input = $("#email-capture-input");
+    const isMobile = window.matchMedia("(max-width: 860px)").matches;
+    if (isMobile) openMenu();
+    setTimeout(() => {
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      input.focus({ preventScroll: true });
+    }, isMobile ? 260 : 0);
+    return;
+  }
   if (shareBtn) {
     track("share", { chapter: current });
     const url = "https://sazanavets.cc/toolkit/";

@@ -1,6 +1,6 @@
 # AI BA/PO Playbook - current state
 
-Last updated: 2026-06-22.
+Last updated: 2026-07-02.
 
 ## Public surface
 
@@ -42,7 +42,7 @@ The measured time-saving claim stays inside Score Case 1, where it is sourced an
 - PostHog runs in the dedicated **AI BA Toolkit** EU project (project ID `207000`) on the `sazanavets.cc` production domain only.
 - Tracking uses cookieless server hash mode with `cookieless_mode: "always"`, so PostHog does not store cookies or analytics data in local/session storage and no consent banner is required.
 - Autocapture, automatic pageview/pageleave events, and session replay are disabled. Only the manual funnel events below are sent.
-- Funnel coverage includes `open-app`, `chapter`, `download`, `share`, `route-complete`, `language-toggle`, `outbound`, and `copy-prompt` events.
+- Funnel coverage includes `open-app`, `chapter`, `download`, `share`, `route-complete`, `email-signup`, `language-toggle`, `outbound`, and `copy-prompt` events.
 - Only links with the HTML `download` attribute emit `download`; external case and contact links emit `outbound` instead.
 - The repository verifies event wiring, not ingestion. Event ingestion and reporting must be checked in the PostHog project.
 
