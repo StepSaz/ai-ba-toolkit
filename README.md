@@ -26,7 +26,7 @@ Case 1 is the first complete route, finishable in a 60-90 minute sitting:
 
 > Create an AI-ready project → fill a minimal reusable context pack → add real meeting notes/transcript → produce structured notes → create a PRD draft → create user stories → run source review gates → revise and BA final pass → score it with five checks.
 
-Add Real Notes includes a compact guided lab for the self-service refund demo: raw notes → structured notes → PRD draft → user stories, with checkpoint text before the full downloads.
+Add Real Notes now stays focused on the input step: put real notes, a transcript, or extracted text into `notes/`. The self-service refund guided lab is split across the route: raw notes in Add Real Notes, then structured notes, PRD draft, and user stories in their own chapters.
 
 Voice, video, and PDF can be transcribed or extracted by Codex as an optional preparation step. Case 1 itself starts from meeting notes, a transcript, or extracted text. The final scorecard includes an AI interview that compares the run with one concrete past task or saves it as the first personal baseline when no comparison exists.
 

@@ -353,11 +353,8 @@ const chapters = {
         ] },
         { t: "note", h: "Optional input preparation:", html: "Codex can transcribe voice/video and extract text from PDFs. Treat that as a separate step before the route: Case 1 starts when meeting notes, a transcript, or extracted text is ready in notes/." },
         { t: "p", html: "The unlock is treating text as the interface: once your standards live in Markdown files, even a bot built next to that folder inherits your voice and rules for free." },
-        { t: "lab", title: "Guided lab", eyebrow: "Before → structured outputs", intro: "Use the refund demo as a rehearsal before running the route on your own notes. These are short excerpts, not full outputs. The demo notes are in Russian with embedded English terms - the same mix that shows up in real product capture.", steps: [
-          { label: "Raw input", h: "Start with ugly notes", body: "Support: ~200 refund tickets/week.\nProduct: MVP should cover self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Do not clean this up yet. Paste the mess as source material.", file: "demo-meeting-notes.md" },
-          { label: "Step 1", h: "Create structured notes", body: "Facts: ~200 refund tickets/week.\nDecision: self-service refund request is MVP candidate.\nAssumption: eligibility window is required but unconfirmed.\nOpen question: final refund window and approval threshold before build.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: review contradictions/open questions, update decisions.md, then continue.", file: "demo-structured-notes.md" },
-          { label: "Step 2", h: "Create a PRD draft", body: "MVP scope: customer refund request + status tracking.\nOut of scope: partial refunds until policy is confirmed.\nGlobal NFR: customer status text must be clear and auditable.\nOpen question: final refund window.", check: "Source review gate after PRD: find unsupported claims before writing stories.", file: "demo-prd-draft.md" },
-          { label: "Step 3", h: "Create user stories", body: "Story: request a refund as a customer.\nAcceptance criteria: Given an eligible order, When I submit a request, Then I receive a reference.\nNFR reference: only if a global PRD constraint directly affects this story.", check: "Source review gate after PRD and stories: run it once after the PRD draft, then again after the stories.", file: "demo-user-stories.md" }
+        { t: "lab", title: "Guided lab", eyebrow: "Raw input only", intro: "Use the refund demo if you do not have your own notes yet. This chapter only prepares source material; the next chapters show the structured notes, PRD draft, and stories in detail. The demo notes are in Russian with embedded English terms - the same mix that shows up in real product capture.", steps: [
+          { label: "Raw input", h: "Start with ugly notes", body: "Support: ~200 refund tickets/week.\nProduct: MVP should cover self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Do not clean this up yet. Put the notes into notes/ as source material, then move to the structured notes chapter.", file: "demo-meeting-notes.md" }
         ] },
         { t: "cards", items: [
           { tag: "DEMO", h: "Context pack", b: "Minimal project context for the fictional self-service refund case.", foot: "<a class=\"download-link\" href=\"downloads/demo-context.md\" download>Download .md</a>" }
@@ -370,6 +367,9 @@ const chapters = {
         { t: "lead", html: "The first source-grounded pass over raw meeting notes or a transcript. Extract facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, and candidate requirements before writing any artifact." },
         { t: "note", h: "Why structured notes first?", html: "Raw meeting notes are not a product artifact. Structured notes create a source-grounded layer: facts stay facts, assumptions stay assumptions, contradictions stay visible, and the PRD draft does not pretend the model understood the meeting better than the source allows." },
         { t: "prompt", title: "Meeting notes → Structured Notes", file: "meeting-notes-to-structured-notes-prompt-en.md", body: NOTES_PROMPT_EN },
+        { t: "lab", title: "Guided lab", eyebrow: "Step 1 output", intro: "Now run the first workflow step on the raw refund notes. This excerpt shows the shape of the structured notes before you continue to PRD.", steps: [
+          { label: "Step 1", h: "Create structured notes", body: "Facts: ~200 refund tickets/week.\nDecision: self-service refund request is MVP candidate.\nAssumption: eligibility window is required but unconfirmed.\nOpen question: final refund window and approval threshold before build.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: review contradictions/open questions, update decisions.md, then continue.", file: "demo-structured-notes.md" }
+        ] },
         { t: "cards", items: [
           { tag: "STEP 1", h: "Structured notes", b: "Facts, decisions, assumptions, contradictions, questions, risks, and scope candidates.", foot: "<a class=\"download-link\" href=\"downloads/demo-structured-notes.md\" download>Download .md</a>" }
         ] }
@@ -380,6 +380,9 @@ const chapters = {
       blocks: [
         { t: "lead", html: "Use the reviewed structured notes to write a compact MVP PRD draft. Keep implementation detail out, keep open questions open, and run the source review gate before moving to user stories." },
         { t: "prompt", title: "Structured Notes → PRD Draft", file: "structured-notes-to-prd-prompt-en.md", body: PRD_PROMPT_EN },
+        { t: "lab", title: "Guided lab", eyebrow: "Step 2 output", intro: "After the structured notes are reviewed, use them as source material for the compact PRD draft. This excerpt keeps unresolved policy questions visible.", steps: [
+          { label: "Step 2", h: "Create a PRD draft", body: "MVP scope: customer refund request + status tracking.\nOut of scope: partial refunds until policy is confirmed.\nGlobal NFR: customer status text must be clear and auditable.\nOpen question: final refund window.", check: "Source review gate after PRD: find unsupported claims before writing stories.", file: "demo-prd-draft.md" }
+        ] },
         { t: "cards", items: [
           { tag: "STEP 2", h: "PRD draft", b: "A compact product slice for the self-service refund MVP.", foot: "<a class=\"download-link\" href=\"downloads/demo-prd-draft.md\" download>Download .md</a>" }
         ] },
@@ -392,6 +395,9 @@ const chapters = {
       blocks: [
         { t: "lead", html: "Turn the reviewed PRD draft into 3-5 user stories with Given-When-Then acceptance criteria. Reference a global PRD NFR only when it directly affects that story's acceptance criteria. Run the source review gate after the stories." },
         { t: "prompt", title: "PRD Draft → User Stories", file: "prd-to-user-stories-prompt-en.md", body: STORIES_PROMPT_EN },
+        { t: "lab", title: "Guided lab", eyebrow: "Step 3 output", intro: "Only write stories after the PRD draft has passed the source review gate. This excerpt shows the expected story shape, not a shortcut from raw notes.", steps: [
+          { label: "Step 3", h: "Create user stories", body: "Story: request a refund as a customer.\nAcceptance criteria: Given an eligible order, When I submit a request, Then I receive a reference.\nNFR reference: only if a global PRD constraint directly affects this story.", check: "Source review gate after stories: run it again before the BA final pass.", file: "demo-user-stories.md" }
+        ] },
         { t: "cards", items: [
           { tag: "STEP 3", h: "User stories", b: "Four MVP stories with acceptance criteria, optional NFR references where relevant, dependencies, and INVEST self-review.", foot: "<a class=\"download-link\" href=\"downloads/demo-user-stories.md\" download>Download .md</a>" }
         ] },
@@ -546,11 +552,8 @@ const chapters = {
         ] },
         { t: "note", h: "Опциональная подготовка входа:", html: "Codex умеет транскрибировать voice/video и извлекать текст из PDF. Считай это отдельным шагом перед маршрутом: Кейс 1 начинается, когда заметки встречи, транскрипт или извлечённый текст уже лежат в notes/." },
         { t: "p", html: "Фишка в том, чтобы относиться к тексту как к интерфейсу: когда твои стандарты лежат в Markdown-файлах, даже бот рядом с этой папкой бесплатно наследует твой голос и правила." },
-        { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Было → структурированный результат", intro: "Используй refund demo как репетицию перед запуском маршрута на своих заметках. Это короткие куски, а не полные артефакты. Demo notes идут на русском с вкраплениями рабочего английского - такая смесь часто появляется в реальном product capture.", steps: [
-          { label: "Raw input", h: "Начни с грязных заметок", body: "Support: ~200 refund tickets/week.\nProduct: MVP должен покрыть self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Пока не приглаживай текст. Вставь этот шум как source material.", file: "demo-meeting-notes.md" },
-          { label: "Step 1", h: "Сделай структурированные заметки", body: "Факт: ~200 refund tickets/week.\nРешение: self-service refund request - кандидат в MVP.\nДопущение: eligibility window нужен, но не подтверждён.\nОткрытый вопрос: финальное refund window и approval threshold до разработки.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: проверь противоречия/open questions, обнови decisions.md, потом продолжай.", file: "demo-structured-notes.md" },
-          { label: "Step 2", h: "Сделай PRD draft", body: "MVP scope: customer refund request + status tracking.\nOut of scope: partial refunds until policy is confirmed.\nGlobal NFR: customer status text must be clear and auditable.\nOpen question: final refund window.", check: "Source review gate after PRD: найди неподтверждённые утверждения до stories.", file: "demo-prd-draft.md" },
-          { label: "Step 3", h: "Сделай user stories", body: "Story: request a refund as a customer.\nAcceptance criteria: Given an eligible order, When I submit a request, Then I receive a reference.\nNFR reference: только если global PRD constraint напрямую влияет на эту story.", check: "Source review gate after PRD and stories: запусти один раз после PRD draft, затем ещё раз после stories.", file: "demo-user-stories.md" }
+        { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Только сырой вход", intro: "Используй refund demo, если своих заметок пока нет. Эта глава только готовит исходник; structured notes, PRD draft и stories подробно идут в следующих главах. Demo notes идут на русском с вкраплениями рабочего английского - такая смесь часто появляется в реальном product capture.", steps: [
+          { label: "Raw input", h: "Начни с грязных заметок", body: "Support: ~200 refund tickets/week.\nProduct: MVP должен покрыть self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Пока не приглаживай текст. Положи заметки в notes/ как source material, затем переходи к главе про structured notes.", file: "demo-meeting-notes.md" }
         ] },
         { t: "cards", items: [
           { tag: "DEMO", h: "Контекст кейса", b: "Минимальный context pack для вымышленного self-service refund кейса.", foot: "<a class=\"download-link\" href=\"downloads/demo-context.md\" download>Скачать .md</a>" }
@@ -563,6 +566,9 @@ const chapters = {
         { t: "lead", html: "Первый source-grounded проход по сырым заметкам или транскрипту. Вытащи факты, решения, допущения, противоречия, открытые вопросы, риски, кандидатов в scope и кандидатов в требования - перед тем как писать любой артефакт." },
         { t: "note", h: "Почему сначала структурированные заметки?", html: "Сырые заметки встречи - не продуктовый артефакт. Структурированные заметки создают слой с опорой на источник: факты остаются фактами, допущения остаются допущениями, противоречия видны, а PRD draft не делает вид, что модель поняла встречу лучше, чем позволяет источник." },
         { t: "prompt", title: "Заметки встречи → Структурированные заметки", file: "meeting-notes-to-structured-notes-prompt-ru.md", body: NOTES_PROMPT_RU },
+        { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Выход шага 1", intro: "Теперь запусти первый шаг воркфлоу на сырых refund notes. Этот кусок показывает форму structured notes до перехода к PRD.", steps: [
+          { label: "Step 1", h: "Сделай структурированные заметки", body: "Факт: ~200 refund tickets/week.\nРешение: self-service refund request - кандидат в MVP.\nДопущение: eligibility window нужен, но не подтверждён.\nОткрытый вопрос: финальное refund window и approval threshold до разработки.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: проверь противоречия/open questions, обнови decisions.md, потом продолжай.", file: "demo-structured-notes.md" }
+        ] },
         { t: "cards", items: [
           { tag: "STEP 1", h: "Структурированные заметки", b: "Факты, решения, допущения, противоречия, вопросы, риски и кандидаты в scope.", foot: "<a class=\"download-link\" href=\"downloads/demo-structured-notes.md\" download>Скачать .md</a>" }
         ] }
@@ -573,6 +579,9 @@ const chapters = {
       blocks: [
         { t: "lead", html: "Используй отревьюенные структурированные заметки для компактного PRD draft. Без деталей реализации, без закрытия открытых вопросов догадками - и запусти source review gate перед переходом к user stories." },
         { t: "prompt", title: "Structured Notes → PRD draft", file: "structured-notes-to-prd-prompt-ru.md", body: PRD_PROMPT_RU },
+        { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Выход шага 2", intro: "После ревью structured notes используй их как источник для компактного PRD draft. Этот кусок оставляет нерешённые policy-вопросы видимыми.", steps: [
+          { label: "Step 2", h: "Сделай PRD draft", body: "MVP scope: customer refund request + status tracking.\nOut of scope: partial refunds until policy is confirmed.\nGlobal NFR: customer status text must be clear and auditable.\nOpen question: final refund window.", check: "Source review gate after PRD: найди неподтверждённые утверждения до stories.", file: "demo-prd-draft.md" }
+        ] },
         { t: "cards", items: [
           { tag: "STEP 2", h: "PRD draft", b: "Компактный продуктовый срез для MVP self-service refund.", foot: "<a class=\"download-link\" href=\"downloads/demo-prd-draft.md\" download>Скачать .md</a>" }
         ] },
