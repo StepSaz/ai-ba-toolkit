@@ -26,6 +26,7 @@ const chapterIds = [
   "prd-draft",
   "user-stories",
   "check-output",
+  "skills",
   "agentic-ba",
   "real-cases",
   "resources"
@@ -91,6 +92,22 @@ const inOrder = (haystack, needles) => {
 };
 const jsConst = (name) => js.match(new RegExp(`const ${name} = \`([\\s\\S]*?)\`;`))?.[1] ?? "";
 const statusBlock = js.match(/const STATUS = \{([\s\S]*?)\n\};/)?.[1] ?? "";
+const statusIds = [...statusBlock.matchAll(/^\s*"([^"]+)":/gm)].map(match => match[1]);
+const chaptersStart = js.indexOf("const chapters");
+const enSkillsStart = js.indexOf('    "skills": {', chaptersStart);
+const enAgenticStart = js.indexOf('    "agentic-ba": {', enSkillsStart);
+const ruChaptersStart = js.indexOf("  ru: {", enAgenticStart);
+const ruSkillsStart = js.indexOf('    "skills": {', ruChaptersStart);
+const ruAgenticStart = js.indexOf('    "agentic-ba": {', ruSkillsStart);
+const skillsChapterBlocks = [
+  js.slice(enSkillsStart, enAgenticStart),
+  js.slice(ruSkillsStart, ruAgenticStart)
+];
+const skillSourceUrls = [
+  "https://agentskills.io/skill-creation/best-practices",
+  "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills",
+  "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf"
+];
 const embeddedFormats = downloadContent["init-workspace-prompt.md"].match(/### formats\.md[\s\S]*?````markdown\n([\s\S]*?)\n````/)?.[1] ?? "";
 const currentProductCopy = [html, js, readme, currentState, ...Object.values(downloadContent)].join("\n");
 const structuredNotesFiles = [
@@ -221,15 +238,16 @@ const checks = [
   ].every(text => js.includes(text))],
   ["Start Here links to Case 1 route chapters", ["#workspace", "#real-notes", "#structured-notes", "#prd-draft", "#user-stories", "#check-output"].every(hash => js.includes(`href=\\"${hash}\\"`))],
   ["Case 1 chapters are not framed as optional deep dives", !js.includes("optional deep dives") && !js.includes("опциональные углубления")],
-  ["chapters 9 and 10 are framed outside the route", js.includes("Chapters 9 and 10 are not route steps") && js.includes("Главы 9 и 10 - не шаги маршрута")],
+  ["chapters 10 and 11 are framed outside the route", js.includes("Chapters 10 and 11 are not route steps") && js.includes("Главы 10 и 11 - не шаги маршрута")],
   ["Agentic BA uses only the delivery label", !js.includes("navInProgress") && !js.includes("chapter in progress") && !js.includes("глава в работе") && js.includes('"to-be-delivered": "to be delivered"')],
   ["chapters are deep-linkable via hash routing", js.includes("hashchange") && js.includes("location.hash")],
   ["Case 1 completion milestone has no redundant scorecard action", js.includes("routeDone") && js.includes("Case 1 complete") && !js.includes('data-goto="check-output">${ui.routeDone.cta}') && !js.includes('cta: "Open the scorecard"') && !js.includes('cta: "Открыть scorecard"')],
   ["Case 1 completion milestone stays on Score Case 1", js.includes("const completedScore = routeDone && current === CASE_ROUTE[CASE_ROUTE.length - 1]") && js.includes("const milestone = completedScore")],
   ["completed Score Case 1 hides its mark-done action", js.includes("const completedScore = routeDone && current === CASE_ROUTE[CASE_ROUTE.length - 1]") && js.includes("nextBtn.hidden = completedScore || current === REFERENCE_CHAPTERS[REFERENCE_CHAPTERS.length - 1]")],
-  ["Case 1 progress counts only the seven route chapters", js.includes('const CASE_ROUTE = ORDER.slice(0, ORDER.indexOf("agentic-ba"))') && js.includes("CASE_ROUTE.filter(id => completed.includes(id)).length") && js.includes("const total = CASE_ROUTE.length")],
-  ["sidebar separates the route, Agentic BA, and reference materials", js.includes('const REFERENCE_CHAPTERS = ["real-cases", "resources"]') && ["Case 1", "Reference materials", "Справочные материалы"].every(text => js.includes(text)) && js.includes('renderChapterLink("agentic-ba", { showIndex: false })') && !js.includes("navInProgress")],
-  ["Agentic BA and reference links render without numbered progress indices", js.includes('renderChapterLink("agentic-ba", { showIndex: false })') && js.includes("REFERENCE_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false }))")],
+  ["Case 1 progress counts only the seven route chapters", js.includes('const CASE_ROUTE = ORDER.slice(0, ORDER.indexOf("skills"))') && js.includes("CASE_ROUTE.filter(id => completed.includes(id)).length") && js.includes("const total = CASE_ROUTE.length")],
+  ["sidebar separates Case 1, the next level, and reference materials", js.includes('const NEXT_LEVEL_CHAPTERS = ["skills", "agentic-ba"]') && js.includes('const REFERENCE_CHAPTERS = ["real-cases", "resources"]') && ["Case 1", "Next level", "Следующий уровень", "Reference materials", "Справочные материалы"].every(text => js.includes(text)) && js.includes("NEXT_LEVEL_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false }))") && !js.includes("navInProgress")],
+  ["Skills, Agentic BA, and reference links render without numbered progress indices", js.includes("NEXT_LEVEL_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false }))") && js.includes("REFERENCE_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false }))")],
+  ["chapter order moves from Skills to Agentic BA without changing Case 1 progress", statusIds.slice(0, 7).join(",") === ["start-here", "workspace", "real-notes", "structured-notes", "prd-draft", "user-stories", "check-output"].join(",") && statusIds[7] === "skills" && statusIds[8] === "agentic-ba" && !statusIds.slice(0, 7).includes("skills") && !statusIds.slice(0, 7).includes("agentic-ba") && js.includes("goTo(ORDER[idx + 1])") && js.includes("goTo(ORDER[idx - 1])")],
   ["Case 1 route stops before Agentic BA", js.includes("current === CASE_ROUTE[CASE_ROUTE.length - 1]") && js.includes("renderChapter();")],
   ["Agentic BA cannot be marked completed", js.includes("if (!CASE_ROUTE.includes(id)) return;") && js.includes("nextReference")],
   ["only Case 1 IDs can persist as completed", js.includes("filter(id => CASE_ROUTE.includes(id))") && js.includes("if (!CASE_ROUTE.includes(id)) return;")],
@@ -263,6 +281,77 @@ const checks = [
   ["skills pack install path is explicit in both languages", ["Each link is that skill's SKILL.md", "skills/ba-structured-notes/SKILL.md", "~/.claude/skills/", "Каждая ссылка скачивает SKILL.md", "сохрани файл как SKILL.md"].every(text => js.includes(text)) && ["If you download from the Playbook site", "agents/openai.yaml"].every(text => skillContent["skills/README.md"].includes(text))],
   ["skills pack app links point to existing files", skillHrefs.length >= 8 && skillHrefs.every(file => existsSync(new URL(`../${file}`, import.meta.url)))],
   ["skills pack downloads use distinct filenames", ["download=\\\"ba-structured-notes-SKILL.md\\\"", "download=\\\"ba-prd-draft-SKILL.md\\\"", "download=\\\"ba-user-stories-SKILL.md\\\"", "download=\\\"ba-source-review-gate-SKILL.md\\\""].every(text => js.includes(text))],
+  ["Skills chapter is a working chapter before Agentic BA", statusBlock.includes('"skills": "available"') && js.indexOf('"skills": "available"') < js.indexOf('"agentic-ba": "to-be-delivered"') && js.indexOf('"skills": {', js.indexOf("const chapters")) < js.indexOf('"agentic-ba": {', js.indexOf("const chapters"))],
+  ["Skills chapter explains the full anatomy in both languages", [
+    "Trigger and description",
+    "Inputs",
+    "Sources of truth",
+    "Workflow",
+    "Output contract or template",
+    "Gotchas",
+    "Approval and stop conditions",
+    "Validation and test scenarios",
+    "Триггер и description",
+    "Входы",
+    "Источники правды",
+    "Выходной контракт или шаблон",
+    "Грабли",
+    "Подтверждения и условия остановки",
+    "Валидация и тестовые сценарии"
+  ].every(text => js.includes(text))],
+  ["Skills chapter walks through ba-structured-notes from raw dictation", [
+    "ba-structured-notes",
+    "Dictate the messy process",
+    "Надиктуй грязный процесс",
+    "raw meeting notes, a transcript, or extracted text",
+    "сырые заметки, транскрипт или извлечённый текст",
+    "does not create a PRD or user stories",
+    "не создаёт PRD или user stories"
+  ].every(text => js.includes(text))],
+  ["Skills chapter keeps MCP optional and read-only", [
+    "Optional read-only MCP",
+    "Опциональный read-only MCP",
+    "Confluence",
+    "Grafana",
+    "Notion",
+    "not required",
+    "не обязателен",
+    "Verify support and configuration in your host's current documentation",
+    "Проверь поддержку и настройку в актуальной документации своего хоста"
+  ].every(text => js.includes(text))],
+  ["Skills chapter links the two main sources and optional deep dive", [
+    "https://agentskills.io/skill-creation/best-practices",
+    "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills",
+    "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf",
+    "Optional deep dive",
+    "Опциональное погружение"
+  ].every(text => js.includes(text))],
+  ["each locale renders exactly the approved Skills chapter source links", skillsChapterBlocks.every(block => {
+    const links = [...block.matchAll(/href: "(https:[^"]+)"/g)].map(match => match[1]);
+    return links.length === skillSourceUrls.length && links.every((link, index) => link === skillSourceUrls[index]);
+  })],
+  ["skill drafting prompt requires review before installation and trigger tests", [
+    "study my real process, examples, and corrections",
+    "2-3 positive test cases",
+    "at least one non-trigger case",
+    "Show me the draft and tests first",
+    "do not install or write the skill files until I approve",
+    "изучи мой реальный процесс, примеры и коррекции",
+    "2-3 позитивных тест-кейса",
+    "минимум один non-trigger case",
+    "Сначала покажи черновик и тесты",
+    "не устанавливай и не записывай файлы skill без моего подтверждения"
+  ].every(text => js.includes(text))],
+  ["Skills chapter separates reusable capability from future Agentic BA", [
+    "A skill designs one repeatable capability",
+    "Agentic BA starts later",
+    "autonomously chooses and combines skills and sources",
+    "Skill проектирует одну повторяемую способность",
+    "Agentic BA начинается позже",
+    "автономно выбирает и комбинирует skills и источники"
+  ].every(text => js.includes(text))],
+  ["Skills chapter explains the no-link-access fallback", js.includes("If your agent cannot open links, attach the files or paste the source text") && js.includes("Если агент не умеет открывать ссылки, приложи файлы или вставь текст источников")],
+  ["Russian Skills copy avoids calqued output wording", js.includes("одобренные результаты") && !js.includes("принятые выходы")],
   ["structured notes replace intermediate notes across the current product", ["Structured Notes", "Структурированные заметки"].every(text => currentProductCopy.includes(text)) && !/\bintermediate(?!-notes\b)|промежуточ/i.test(currentProductCopy) && structuredNotesFiles.every(file => existsSync(new URL(`../downloads/${file}`, import.meta.url))) && legacyIntermediateNotesFiles.every(file => !existsSync(new URL(`../downloads/${file}`, import.meta.url)))],
   ["cover uses the approved no-recap positioning in both languages", ["Stop starting every AI chat with a recap", "Time to set up a workflow!", "Хватит начинать каждый чат с ИИ с пересказа", "Пора настроить воркфлоу!"].every(text => js.includes(text))],
   ["cover presents the same workflow in both languages", ["raw notes, structured notes, PRD draft, user stories", "сырые заметки, структурированные заметки, PRD draft, user stories", "Already have one? Add to the context and go write stories.", "Уже есть - дополняешь контекст и идёшь делать стори."].every(text => js.includes(text))],
@@ -311,9 +400,9 @@ const checks = [
   // --- Old generic content must be gone ---
   ["generic invented content is removed", ["Frame before prompting", "OBS-01", "Five workflows that survive", "Business analysis for systems"].every(text => !js.includes(text))],
   ["current docs follow the current v0.2 route", `${readme}\n${agentDocs}`.includes("structured notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories") && `${readme}\n${agentDocs}`.includes("Skills Pack")],
-  ["current docs preserve sequential Case 1/reference chapter framing", `${readme}\n${agentDocs}`.includes("Case 1") && `${readme}\n${agentDocs}`.includes("sequential chapters") && `${readme}\n${agentDocs}`.includes("Real cases, resources, and contacts are reference chapters")],
+  ["current docs preserve sequential Case 1/next-level/reference chapter framing", `${readme}\n${agentDocs}`.includes("Case 1") && `${readme}\n${agentDocs}`.includes("sequential chapters") && `${readme}\n${agentDocs}`.includes("The Skills chapter is the next level after Case 1") && `${readme}\n${agentDocs}`.includes("Real cases, resources, and contacts are reference chapters")],
   ["current docs place the lab and benchmark in their current chapters", readme.includes("The self-service refund guided lab is split across the route") && agentDocs.includes("The measured time-saving claim stays inside Score Case 1")],
-  ["current state documents analytics and supported URL forms", currentState.includes("Last updated: 2026-07-02") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "email-signup", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` are supported") && currentState.includes("normalizes `/toolkit` to `/toolkit/` before the Playbook renders") && currentState.includes("canonical tag also points to `/toolkit/`")],
+  ["current state documents analytics and supported URL forms", currentState.includes("Last updated: 2026-07-27") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "email-signup", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` are supported") && currentState.includes("normalizes `/toolkit` to `/toolkit/` before the Playbook renders") && currentState.includes("canonical tag also points to `/toolkit/`")],
   ["internal review files are not publicly served by Netlify", !existsSync(new URL("../Reviews/PROJECT_REVIEWS_2026-07/02-ai-ba-playbook-v02-scope.md", import.meta.url)) || (netlifyToml.includes('from = "/Reviews/*"') && netlifyToml.includes("status = 404") && netlifyToml.includes("force = true"))],
   ["planning docs do not reintroduce PersonalOS as a public case label", !docsContent.includes("PersonalOS")],
   ["old toolkit plan is marked archived", oldToolkitPlan.includes("ARCHIVED") && oldToolkitPlan.includes("superseded by") && oldToolkitPlan.includes("AI BA Playbook Alpha")],

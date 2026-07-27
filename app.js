@@ -17,6 +17,7 @@ const STATUS = {
   "prd-draft": "available",
   "user-stories": "available",
   "check-output": "available",
+  "skills": "available",
   "agentic-ba": "to-be-delivered",
   "real-cases": "available",
   "resources": "available"
@@ -49,6 +50,7 @@ const UI = {
     emailError: "Could not send. Try again or ping @stepan_builds.",
     menu: "Chapters",
     navCase: "Case 1",
+    navNextLevel: "Next level",
     navReferences: "Reference materials",
     status: { "to-be-delivered": "to be delivered" },
     copy: "Copy",
@@ -57,12 +59,13 @@ const UI = {
     home: "Home / Cover",
     next: "Mark done & continue",
     nextLast: "Mark done",
+    nextLevel: "Next: Agentic BA",
     nextReference: "Continue to references",
     nextResource: "Next: resources",
     prev: "Previous",
     progress: (done, total) => `${done} of ${total} chapters done`,
     lab: { source: "Source / input", prompt: "Prompt / action", output: "Output / check", openCopy: (f) => `Open or copy <code>${f}</code>.` },
-    routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. Agentic BA is still to be delivered; the reference chapters are available separately.", subscribe: "Get new chapters by email", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
+    routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. The Skills chapter is the next level after Case 1. Agentic BA is still to be delivered; the reference chapters are available separately.", subscribe: "Get new chapters by email", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   },
   ru: {
     coverBadge: "Ранний доступ · v0.2",
@@ -90,6 +93,7 @@ const UI = {
     emailError: "Не отправилось. Попробуй ещё раз или напиши @stepan_builds.",
     menu: "Главы",
     navCase: "Кейс 1",
+    navNextLevel: "Следующий уровень",
     navReferences: "Справочные материалы",
     status: { "to-be-delivered": "to be delivered" },
     copy: "Копировать",
@@ -98,12 +102,13 @@ const UI = {
     home: "На главную",
     next: "Готово, дальше",
     nextLast: "Отметить готово",
+    nextLevel: "Дальше: Agentic BA",
     nextReference: "К справочным главам",
     nextResource: "Дальше: ресурсы",
     prev: "Назад",
     progress: (done, total) => `${done} из ${total} глав пройдено`,
     lab: { source: "Источник / вход", prompt: "Промпт / действие", output: "Выход / проверка", openCopy: (f) => `Открой или скопируй <code>${f}</code>.` },
-    routeDone: { title: "Кейс 1 пройден", body: "Ты прошёл полный маршрут Кейса 1. Прогони scorecard из пяти проверок на своём результате и реши: оставить, поменять или отказаться. Agentic BA ещё не выпущена; справочные главы доступны отдельно.", subscribe: "Получать новые главы на почту", share: "Поделиться плейбуком", shared: "Ссылка скопирована", invite: "Собрал что-то по нему? Поделись в <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Нашёл проблему? Пиши в <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
+    routeDone: { title: "Кейс 1 пройден", body: "Ты прошёл полный маршрут Кейса 1. Прогони scorecard из пяти проверок на своём результате и реши: оставить, поменять или отказаться. Skills-глава - следующий уровень после Кейса 1. Agentic BA ещё не выпущена; справочные главы доступны отдельно.", subscribe: "Получать новые главы на почту", share: "Поделиться плейбуком", shared: "Ссылка скопирована", invite: "Собрал что-то по нему? Поделись в <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Нашёл проблему? Пиши в <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   }
 };
 
@@ -265,6 +270,72 @@ const REVIEW_GATE_RU = `Прочитай context.md, decisions.md, formats.md, �
 ===== ВСТАВЬ ЧЕРНОВОЙ АРТЕФАКТ НИЖЕ =====
 <вставь черновой артефакт>`;
 
+const SKILL_CREATOR_PROMPT_EN = `Help me turn a repeated BA workflow into one focused agent skill.
+
+First, read these sources:
+1. https://agentskills.io/skill-creation/best-practices
+2. https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills
+Optional deep dive:
+3. https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf
+
+If you cannot open links, tell me and ask me to attach the files or paste the source text.
+
+Then study my real process, examples, and corrections. Ask me for:
+- raw stakeholder context or requirements - I can dictate them without preparing a specification;
+- 2-3 completed examples, including at least one that needed corrections;
+- repeated corrections, failure patterns, and gotchas;
+- the files or systems that are sources of truth;
+- one approved output example or template;
+- actions that require approval and conditions where the workflow must stop.
+
+Inspect any project files I identify before drafting. Separate source facts, my working preferences, and your assumptions. Do not invent missing rules.
+
+Propose one skill with:
+- trigger and description, including when it should and should not trigger;
+- inputs;
+- sources of truth;
+- workflow;
+- output contract or template;
+- gotchas;
+- approval points and stop conditions;
+- validation;
+- 2-3 positive test cases and at least one non-trigger case.
+
+Show me the draft and tests first, and do not install or write the skill files until I approve.`;
+
+const SKILL_CREATOR_PROMPT_RU = `Помоги превратить повторяющийся BA-воркфлоу в один сфокусированный agent skill.
+
+Сначала прочитай источники:
+1. https://agentskills.io/skill-creation/best-practices
+2. https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills
+Опциональное погружение:
+3. https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf
+
+Если не умеешь открывать ссылки, скажи об этом и попроси приложить файлы или вставить текст источников.
+
+Потом изучи мой реальный процесс, примеры и коррекции. Попроси у меня:
+- сырой stakeholder context или требования - я могу надиктовать их без готовой спецификации;
+- 2-3 законченных примера, включая минимум один после правок;
+- повторяющиеся коррекции, ошибки и грабли;
+- файлы или системы, которые считаются источниками правды;
+- один одобренный пример выхода или шаблон;
+- действия, где нужно подтверждение, и условия, когда воркфлоу должен остановиться.
+
+До черновика изучи указанные мной файлы проекта. Раздели факты из источников, мои рабочие предпочтения и свои допущения. Не выдумывай недостающие правила.
+
+Предложи один skill, в котором есть:
+- trigger и description, включая случаи, когда skill должен и не должен срабатывать;
+- входы;
+- источники правды;
+- workflow;
+- выходной контракт или шаблон;
+- грабли;
+- точки подтверждения и условия остановки;
+- валидация;
+- 2-3 позитивных тест-кейса и минимум один non-trigger case.
+
+Сначала покажи черновик и тесты, и не устанавливай и не записывай файлы skill без моего подтверждения.`;
+
 const TREE_EN = `project-name/
   AGENTS.md       <- entry point for Codex
   CLAUDE.md       <- entry point for Claude Code
@@ -306,7 +377,7 @@ const chapters = {
         { t: "note", h: "Quality gate:", html: "The point is not that AI writes the truth in one shot. The workflow creates a draft, then a separate AI review gate checks ambiguity, assumptions, unsupported claims, hallucinations, contradictions, and scope creep. The BA makes the final call from a focused list instead of rereading blind." },
         { t: "note", h: "Prompts vs Skills Pack:", html: "Every step ships two ways. Prompts: copy into any capable chat - portable, no setup. Skills: drop into Codex or Claude Code so the agent runs the step from your project files without pasting. The Skills Pack packages the Case 1 steps as reusable agent skills - it is not the Agentic BA chapter, which stays to be delivered." },
         { t: "note", h: "Where you enter:", html: "No AI-ready project yet? The route onboards the AI and builds the context pack from scratch in <a href=\"#workspace\">Chapter 2</a>. Already have an AI-ready project? Skip the setup, drop in fresh notes, and run the same route to stories. Already have a PRD in some form? Paste it as the source, run it through the same review gate, and generate stories - the route just starts later. A brought-in PRD has no upstream link to the original notes, so the gate checks consistency and INVEST more than fidelity to a first source." },
-        { t: "note", html: "Chapters 9 and 10 are not route steps; use them as field cases, references, and contacts." }
+        { t: "note", html: "The Skills chapter is the next level after Case 1. Chapters 10 and 11 are not route steps; use them as field cases, references, and contacts." }
       ]
     },
     "workspace": {
@@ -443,6 +514,48 @@ const chapters = {
         { t: "note", h: "Warnings:", html: "The time moves to review, not away. Cognitive load goes <em>up</em> - you are constantly checking the AI, framing prompts, and deciding. And context quality decides output quality: garbage in, garbage out. See <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">post 156 on writing good prompts</a>." }
       ]
     },
+    "skills": {
+      title: "Turn repeated BA work into skills",
+      blocks: [
+        { t: "lead", html: "When the task repeats and you keep giving the same corrections, stop rebuilding the prompt from memory. Capture the working method as a focused skill that an agent can discover, follow, and test." },
+        { t: "note", h: "The practical rule:", html: "Repeated task + repeated corrections = a candidate for a skill. Start from real work, not a generic checklist. Completed examples, review comments, failure cases, source files, and approved outputs carry the expertise." },
+        { t: "h", html: "Start with raw work, not a prepared specification" },
+        { t: "p", html: "Open Codex, Claude Code, or Cursor and dictate the messy stakeholder context, requirements, examples, and corrections as they are. You do not need to prepare a specification for the skill first. Ask the agent to inspect the real files and examples, separate facts from assumptions, then show a draft and trigger tests before it writes or installs anything." },
+        { t: "note", h: "Portability check:", html: "Skill packages can be portable, but host behavior is not identical. Check each host's current documentation for discovery paths, available tools, permissions, dependencies, hooks, and MCP configuration." },
+        { t: "h", html: "Anatomy of a useful skill" },
+        { t: "ul", items: [
+          "<strong>Trigger and description</strong> - the user phrases and task boundaries that should activate the skill, plus cases that should not.",
+          "<strong>Inputs</strong> - the files, pasted material, paths, or answers the workflow needs.",
+          "<strong>Sources of truth</strong> - which inputs outrank assumptions and where the agent must verify mutable facts.",
+          "<strong>Workflow</strong> - the smallest ordered procedure that consistently produces the result.",
+          "<strong>Output contract or template</strong> - the sections, format, and quality bar of the deliverable.",
+          "<strong>Gotchas</strong> - repeated failure modes and corrections the agent is unlikely to infer.",
+          "<strong>Approval and stop conditions</strong> - actions that need confirmation and missing inputs that must pause the workflow.",
+          "<strong>Validation and test scenarios</strong> - checks for the output, positive trigger cases, and at least one non-trigger case."
+        ] },
+        { t: "h", html: "Walkthrough: ba-structured-notes" },
+        { t: "steps", items: [
+          { h: "Dictate the messy process", b: "Tell the agent what arrives, what you do with it, and what keeps going wrong. Example: \"I get raw meeting notes, a transcript, or extracted text. Read context.md, decisions.md, and formats.md first. Keep contradictions and legal or policy questions open. The agent keeps jumping to a PRD and inventing thresholds. I need structured notes first.\"" },
+          { h: "Anchor it in real sources", b: "Point to completed structured notes, the source notes behind them, and the corrections you made. The current skill treats source notes and reusable project context as sources of truth, and refuses to fill gaps with invented names, dates, metrics, policy thresholds, or decisions." },
+          { h: "Draft one bounded capability", b: "The trigger is raw meeting notes, a transcript, or extracted text before PRD work. Inputs are context.md, decisions.md, formats.md, and the identified source notes. The output contract keeps facts, decisions, assumptions, contradictions, open questions, risks, scope candidates, candidate requirements, and suggested decisions.md updates separate. It does not create a PRD or user stories." },
+          { h: "Test both sides of the trigger", b: "Positive: \"Turn the transcript in notes/ into structured notes.\" Positive: \"Here are raw stakeholder notes - preserve contradictions and open questions.\" Non-trigger: \"Create a PRD draft from these reviewed structured notes.\" The last request belongs to ba-prd-draft, not this skill." }
+        ] },
+        { t: "cards", items: [
+          { tag: "EXAMPLE", h: "ba-structured-notes", b: "Inspect the complete working skill from the Skills Pack while you follow the walkthrough.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Download SKILL.md</a>" }
+        ] },
+        { t: "note", h: "Optional read-only MCP:", html: "If your host already has an appropriate connector or MCP server, the skill can use read-only context from Confluence, Grafana, or Notion. MCP is not required: export or paste the material when no connector is available. Verify support and configuration in your host's current documentation, and do not assume the same server, permissions, or tools work identically in Codex, Claude Code, and Cursor." },
+        { t: "h", html: "Give your agent the source material" },
+        { t: "p", html: "These sources explain how to ground a skill in real work, keep it focused, disclose detail only when needed, and test the trigger. The third item is an Optional deep dive with Claude-specific details, so treat host-specific limits and paths as examples rather than universal rules." },
+        { t: "links", items: [
+          { href: "https://agentskills.io/skill-creation/best-practices", label: "Agent Skills - skill creation best practices", note: "main source" },
+          { href: "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills", label: "Claude - lessons from building Claude Code skills", note: "main source" },
+          { href: "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf", label: "The Complete Guide to Building Skills for Claude", note: "Optional deep dive" }
+        ] },
+        { t: "note", html: "If your agent cannot open links, attach the files or paste the source text before asking it to design the skill." },
+        { t: "prompt", title: "Draft a skill from my real workflow", body: SKILL_CREATOR_PROMPT_EN },
+        { t: "note", h: "Skill vs Agentic BA:", html: "A skill designs one repeatable capability. Agentic BA starts later, when an agent autonomously chooses and combines skills and sources for a broader goal. That chapter is still to be delivered." }
+      ]
+    },
     "agentic-ba": {
       title: "Agentic BA",
       blocks: [
@@ -514,7 +627,7 @@ const chapters = {
         { t: "note", h: "Quality gate:", html: "Смысл не в том, что AI с первого раза пишет истину. Воркфлоу создаёт черновик, затем отдельный AI review gate проверяет неоднозначности, допущения, неподтверждённые утверждения, галлюцинации, противоречия и scope creep. BA принимает финальное решение по сфокусированному списку, а не вычитывает вслепую." },
         { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг теперь есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в Codex или Claude Code, и агент запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills - это не глава Agentic BA, она остаётся to be delivered." },
         { t: "note", h: "Откуда заходишь:", html: "AI в проект ещё не заведён? Маршрут онбордит AI и собирает context pack с нуля в <a href=\"#workspace\">Главе 2</a>. AI-ready проект уже есть? Пропускаешь настройку, подкладываешь свежие заметки и идёшь по тому же маршруту до stories. Уже есть PRD в каком-то виде? Кладёшь его как исходник, прогоняешь через тот же review gate и собираешь stories - маршрут просто стартует позже. У принесённого PRD нет апстрим-связи с первичными заметками, поэтому гейт тут проверяет скорее консистентность и INVEST, чем верность исходному источнику." },
-        { t: "note", html: "Главы 9 и 10 - не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
+        { t: "note", html: "Skills-глава - следующий уровень после Кейса 1. Главы 10 и 11 - не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
       ]
     },
     "workspace": {
@@ -651,6 +764,48 @@ const chapters = {
         { t: "note", h: "Предупреждения:", html: "Время уходит в ревью, а не исчезает. Когнитивная нагрузка <em>растёт</em> - ты постоянно проверяешь за AI, формулируешь промпты и принимаешь решения. И качество контекста решает качество результата: garbage in, garbage out. См. <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">пост 156 про хорошие промпты</a>." }
       ]
     },
+    "skills": {
+      title: "Преврати повторяющуюся BA-работу в skills",
+      blocks: [
+        { t: "lead", html: "Если задача повторяется и ты снова даёшь одни и те же коррекции, хватит каждый раз восстанавливать промпт по памяти. Закрепи рабочий способ в сфокусированном skill, который агент сможет распознать, выполнить и проверить." },
+        { t: "note", h: "Практическое правило:", html: "Повторяется задача + повторяются коррекции = кандидат в skill. Начинай не с универсального чек-листа, а с реальной работы. Законченные примеры, комментарии с ревью, провалы, исходные файлы и одобренные результаты и есть экспертиза." },
+        { t: "h", html: "Начинай с сырой работы, а не с готовой спецификации" },
+        { t: "p", html: "Открой Codex, Claude Code или Cursor и надиктуй сырой stakeholder context, требования, примеры и коррекции как есть. Заранее писать спецификацию для skill не нужно. Попроси агента изучить реальные файлы и примеры, отделить факты от допущений, затем показать черновик и trigger-тесты до записи или установки файлов." },
+        { t: "note", h: "Проверка переносимости:", html: "Skill можно переносить между хостами, но поведение хостов не одинаковое. Сверяйся с актуальной документацией каждого инструмента: где он ищет skills, какие даёт инструменты и права, как работает с зависимостями, hooks и MCP." },
+        { t: "h", html: "Анатомия полезного skill" },
+        { t: "ul", items: [
+          "<strong>Триггер и description</strong> - пользовательские формулировки и границы задачи, при которых skill должен сработать, плюс случаи, когда не должен.",
+          "<strong>Входы</strong> - файлы, вставленный материал, пути или ответы, без которых воркфлоу не стартует.",
+          "<strong>Источники правды</strong> - что важнее допущений и где агент обязан перепроверять изменяемые факты.",
+          "<strong>Workflow</strong> - минимальная последовательность действий, которая стабильно приводит к результату.",
+          "<strong>Выходной контракт или шаблон</strong> - разделы, формат и планка качества результата.",
+          "<strong>Грабли</strong> - повторяющиеся ошибки и коррекции, которые агент сам не угадает.",
+          "<strong>Подтверждения и условия остановки</strong> - действия, где нужно согласие, и недостающие входы, при которых надо остановиться.",
+          "<strong>Валидация и тестовые сценарии</strong> - проверки выхода, позитивные trigger-кейсы и минимум один non-trigger case."
+        ] },
+        { t: "h", html: "Walkthrough: ba-structured-notes" },
+        { t: "steps", items: [
+          { h: "Надиктуй грязный процесс", b: "Расскажи агенту, что приходит на вход, что ты с этим делаешь и где он постоянно ошибается. Например: \"Я получаю сырые заметки, транскрипт или извлечённый текст. Сначала читай context.md, decisions.md и formats.md. Не закрывай противоречия и legal/policy вопросы догадками. Агент постоянно перескакивает к PRD и выдумывает thresholds. Сначала мне нужны structured notes.\"" },
+          { h: "Привяжи процесс к реальным источникам", b: "Покажи готовые structured notes, исходные заметки и свои коррекции. Текущий skill считает источниками правды исходные заметки и переиспользуемый контекст проекта, а пробелы не заполняет выдуманными именами, датами, метриками, policy thresholds или решениями." },
+          { h: "Спроектируй одну ограниченную способность", b: "Триггер - сырые заметки, транскрипт или извлечённый текст до работы над PRD. Входы - context.md, decisions.md, formats.md и указанные исходные заметки. В выходе отдельно остаются факты, решения, допущения, противоречия, открытые вопросы, риски, кандидаты в scope, кандидаты в требования и предложения для decisions.md. Skill не создаёт PRD или user stories." },
+          { h: "Проверь обе стороны триггера", b: "Позитивный кейс: \"Преврати транскрипт из notes/ в structured notes\". Ещё один: \"Вот сырые stakeholder notes - сохрани противоречия и открытые вопросы\". Non-trigger: \"Собери PRD draft из этих отревьюенных structured notes\". Последняя задача относится к ba-prd-draft, а не к этому skill." }
+        ] },
+        { t: "cards", items: [
+          { tag: "ПРИМЕР", h: "ba-structured-notes", b: "Открой полный рабочий skill из Skills Pack и сверяйся с ним по ходу walkthrough.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Скачать SKILL.md</a>" }
+        ] },
+        { t: "note", h: "Опциональный read-only MCP:", html: "Если в твоём хосте уже есть подходящий коннектор или MCP server, skill может брать read-only контекст из Confluence, Grafana или Notion. MCP не обязателен: если коннектора нет, экспортируй или вставь материалы. Проверь поддержку и настройку в актуальной документации своего хоста и не считай, что один и тот же server, права и инструменты одинаково работают в Codex, Claude Code и Cursor." },
+        { t: "h", html: "Дай агенту исходные материалы" },
+        { t: "p", html: "Эти источники объясняют, как собирать skill из реальной работы, держать его сфокусированным, подгружать детали только когда они нужны и тестировать триггер. Третий материал - Опциональное погружение с деталями для Claude, поэтому конкретные лимиты и пути считай примерами одного хоста, а не универсальными правилами." },
+        { t: "links", items: [
+          { href: "https://agentskills.io/skill-creation/best-practices", label: "Agent Skills - лучшие практики создания skills", note: "основной источник" },
+          { href: "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills", label: "Claude - чему научились на skills для Claude Code", note: "основной источник" },
+          { href: "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf", label: "The Complete Guide to Building Skills for Claude", note: "Опциональное погружение" }
+        ] },
+        { t: "note", html: "Если агент не умеет открывать ссылки, приложи файлы или вставь текст источников до проектирования skill." },
+        { t: "prompt", title: "Собери черновик skill из моего реального процесса", body: SKILL_CREATOR_PROMPT_RU },
+        { t: "note", h: "Skill и Agentic BA:", html: "Skill проектирует одну повторяемую способность. Agentic BA начинается позже, когда агент автономно выбирает и комбинирует skills и источники ради более широкой цели. Эта глава всё ещё to be delivered." }
+      ]
+    },
     "agentic-ba": {
       title: "Agentic BA",
       blocks: [
@@ -705,7 +860,8 @@ const chapters = {
 };
 
 const ORDER = Object.keys(STATUS);
-const CASE_ROUTE = ORDER.slice(0, ORDER.indexOf("agentic-ba"));
+const CASE_ROUTE = ORDER.slice(0, ORDER.indexOf("skills"));
+const NEXT_LEVEL_CHAPTERS = ["skills", "agentic-ba"];
 const REFERENCE_CHAPTERS = ["real-cases", "resources"];
 const LEGACY_CHAPTER_IDS = {
   "feed-real-work": "real-notes",
@@ -821,10 +977,10 @@ const renderNav = () => {
       <span class="chapter-text"><span class="chapter-title">${ui.home}</span></span>
     </button>`;
   const caseLinks = CASE_ROUTE.map((id, i) => renderChapterLink(id, { index: i + 1 })).join("");
-  const agenticLink = renderChapterLink("agentic-ba", { showIndex: false });
+  const nextLevelLinks = NEXT_LEVEL_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false })).join("");
   const referenceLinks = REFERENCE_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false })).join("");
   const groupedLinks = renderNavGroup(ui.navCase, caseLinks)
-    + agenticLink
+    + renderNavGroup(ui.navNextLevel, nextLevelLinks)
     + renderNavGroup(ui.navReferences, referenceLinks);
   $("#chapter-nav").innerHTML = homeLink + groupedLinks;
   $("#cover-chapter-nav").innerHTML = groupedLinks;
@@ -863,6 +1019,8 @@ const renderChapter = () => {
   nextBtn.hidden = completedScore || current === REFERENCE_CHAPTERS[REFERENCE_CHAPTERS.length - 1];
   nextBtn.textContent = status !== "available"
     ? ui.nextReference
+    : current === "skills"
+      ? ui.nextLevel
     : current === REFERENCE_CHAPTERS[0]
       ? ui.nextResource
       : current === CASE_ROUTE[CASE_ROUTE.length - 1]
