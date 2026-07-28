@@ -25,7 +25,7 @@ const STATUS = {
 
 const UI = {
   en: {
-    coverBadge: "Early Access · v0.2",
+    coverBadge: "Early Access · v0.3",
     coverUpdated: "Updated Jul 2026",
     coverTitle: "AI BA/PO Playbook",
     coverLead: "Stop starting every AI chat with a recap of \"what happened in the last episode\". Time to set up a workflow!",
@@ -34,7 +34,7 @@ const UI = {
     resetProgress: "Start over",
     resetConfirm: "Start over and clear your Case 1 progress?",
     close: "Close chapters",
-    coverNote: "Set up an AI-ready project, build coherent context, and run the flow: raw notes, structured notes, PRD draft, user stories - with review gates after the PRD draft and user stories so AI does not hallucinate. No project yet? The flow onboards AI from scratch. Already have one? Add to the context and go write stories.",
+    coverNote: "Set up an AI-ready project, build coherent context, and run the flow: raw notes, structured notes, PRD draft, user stories - with review gates after the PRD draft and user stories so AI does not hallucinate. No project yet? The flow onboards AI from scratch. Already have one? Add to the context and go write stories. Next level: turn a repeated BA workflow into your own agent skill.",
     coverMadeBy: "Made by",
     coverAuthor: "Stepan Sazanavets",
     coverCreated: "June 2026",
@@ -65,10 +65,10 @@ const UI = {
     prev: "Previous",
     progress: (done, total) => `${done} of ${total} chapters done`,
     lab: { source: "Source / input", prompt: "Prompt / action", output: "Output / check", openCopy: (f) => `Open or copy <code>${f}</code>.` },
-    routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. The Skills chapter is the next level after Case 1. Agentic BA is still to be delivered; the reference chapters are available separately.", subscribe: "Get new chapters by email", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
+    routeDone: { title: "Case 1 complete", body: "You've completed the full Case 1 route. Use the five-check scorecard on your own output to decide what to keep, change, or drop. The Skills chapter is the next level after Case 1: it turns a workflow you now run by hand into your own agent skill. Agentic BA is still to be delivered; the reference chapters are available separately.", nextChapter: "Open the Skills chapter", subscribe: "Get new chapters by email", share: "Share the playbook", shared: "Link copied", invite: "Built something with it? Share it at <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Found an issue? Ping <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   },
   ru: {
-    coverBadge: "Ранний доступ · v0.2",
+    coverBadge: "Ранний доступ · v0.3",
     coverUpdated: "Обновлено в июле 2026",
     coverTitle: "AI BA/PO Playbook",
     coverLead: "Хватит начинать каждый чат с ИИ с пересказа \"что было в прошлой серии\". Пора настроить воркфлоу!",
@@ -77,7 +77,7 @@ const UI = {
     resetProgress: "Начать заново",
     resetConfirm: "Начать заново и сбросить прогресс Кейса 1?",
     close: "Закрыть главы",
-    coverNote: "Заводим AI-ready проект, создаем целостный контекст и проходим флоу: сырые заметки, структурированные заметки, PRD draft, user stories - с review-гейтами после PRD draft и user stories, чтобы AI не галлюционировал. Нет проекта - флоу онбордит AI с нуля. Уже есть - дополняешь контекст и идёшь делать стори.",
+    coverNote: "Заводим AI-ready проект, создаем целостный контекст и проходим флоу: сырые заметки, структурированные заметки, PRD draft, user stories - с review-гейтами после PRD draft и user stories, чтобы AI не галлюционировал. Нет проекта - флоу онбордит AI с нуля. Уже есть - дополняешь контекст и идёшь делать стори. Следующий уровень: превратить повторяющийся BA-воркфлоу в свой agent skill.",
     coverMadeBy: "",
     coverAuthor: "Степан Сазанавец",
     coverCreated: "июнь 2026",
@@ -108,7 +108,7 @@ const UI = {
     prev: "Назад",
     progress: (done, total) => `${done} из ${total} глав пройдено`,
     lab: { source: "Источник / вход", prompt: "Промпт / действие", output: "Выход / проверка", openCopy: (f) => `Открой или скопируй <code>${f}</code>.` },
-    routeDone: { title: "Кейс 1 пройден", body: "Ты прошёл полный маршрут Кейса 1. Прогони scorecard из пяти проверок на своём результате и реши: оставить, поменять или отказаться. Skills-глава - следующий уровень после Кейса 1. Agentic BA ещё не выпущена; справочные главы доступны отдельно.", subscribe: "Получать новые главы на почту", share: "Поделиться плейбуком", shared: "Ссылка скопирована", invite: "Собрал что-то по нему? Поделись в <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Нашёл проблему? Пиши в <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
+    routeDone: { title: "Кейс 1 пройден", body: "Ты прошёл полный маршрут Кейса 1. Прогони scorecard из пяти проверок на своём результате и реши: оставить, поменять или отказаться. Skills-глава - следующий уровень после Кейса 1: она превращает воркфлоу, который ты сейчас гоняешь руками, в твой собственный agent skill. Agentic BA ещё не выпущена; справочные главы доступны отдельно.", nextChapter: "Открыть главу Skills", subscribe: "Получать новые главы на почту", share: "Поделиться плейбуком", shared: "Ссылка скопирована", invite: "Собрал что-то по нему? Поделись в <a href=\"https://t.me/psyreq\" target=\"_blank\" rel=\"noreferrer\">@psyreq</a>. Нашёл проблему? Пиши в <a href=\"https://t.me/stepan_builds\" target=\"_blank\" rel=\"noreferrer\">@stepan_builds</a>." }
   }
 };
 
@@ -375,9 +375,9 @@ const chapters = {
           { h: "Score Case 1", b: "Run the five-check scorecard on your output. Decide whether to keep, change, or drop the workflow. <a href=\"#check-output\">Chapter 7.</a>" }
         ] },
         { t: "note", h: "Quality gate:", html: "The point is not that AI writes the truth in one shot. The workflow creates a draft, then a separate AI review gate checks ambiguity, assumptions, unsupported claims, hallucinations, contradictions, and scope creep. The BA makes the final call from a focused list instead of rereading blind." },
-        { t: "note", h: "Prompts vs Skills Pack:", html: "Every step ships two ways. Prompts: copy into any capable chat - portable, no setup. Skills: drop into Codex or Claude Code so the agent runs the step from your project files without pasting. The Skills Pack packages the Case 1 steps as reusable agent skills - it is not the Agentic BA chapter, which stays to be delivered." },
+        { t: "note", h: "Prompts vs Skills Pack:", html: "Every step ships two ways. Prompts: copy into any capable chat - portable, no setup. Skills: drop into Codex or Claude Code so the agent runs the step from your project files without pasting. The Skills Pack packages the Case 1 steps as reusable agent skills. New to skills? <a href=\"#skills\">The Skills chapter</a> explains what they are and how to build your own - it is not the Agentic BA chapter, which stays to be delivered." },
         { t: "note", h: "Where you enter:", html: "No AI-ready project yet? The route onboards the AI and builds the context pack from scratch in <a href=\"#workspace\">Chapter 2</a>. Already have an AI-ready project? Skip the setup, drop in fresh notes, and run the same route to stories. Already have a PRD in some form? Paste it as the source, run it through the same review gate, and generate stories - the route just starts later. A brought-in PRD has no upstream link to the original notes, so the gate checks consistency and INVEST more than fidelity to a first source." },
-        { t: "note", html: "The Skills chapter is the next level after Case 1. Chapters 10 and 11 are not route steps; use them as field cases, references, and contacts." }
+        { t: "note", html: "<a href=\"#skills\">Skills</a> is the next level after Case 1, not a route step. Real cases and Resources are not route steps either; use them as field cases, references, and contacts." }
       ]
     },
     "workspace": {
@@ -399,7 +399,9 @@ const chapters = {
         { t: "p", html: "The init prompt is one paste that scaffolds this whole folder: it asks three questions, then writes AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, and the artifacts folders so you don't build them by hand. The toolbox is the short set of tools behind the route - Codex and Claude Code for the work, Gemini in browser for a second opinion, Perplexity in browser for quick research. The posts below are the source notes, not required reading." },
         { t: "prompt", title: "Init prompt (starter)", file: "init-workspace-prompt.md", body: INIT_PROMPT_EN },
         { t: "h", html: "Skills Pack" },
-        { t: "p", html: "The Skills Pack is the agent-native version of the same route. Each link is that skill's SKILL.md. Create a folder per skill, for example <code>skills/ba-structured-notes/SKILL.md</code>, and save the file as <code>SKILL.md</code>. Use project-local <code>skills/</code> for a portable project pack, or <code>~/.claude/skills/</code> for Claude Code user-level install." },
+        { t: "p", html: "First, what a skill is: a Markdown file that tells the agent when to act, what to read, which steps to follow, and what the output must look like. Instead of pasting a prompt, you install the file once and the agent picks it up from the project. The Skills Pack is the agent-native version of this same route - the four Case 1 steps already written as skills." },
+        { t: "note", h: "Understand first, then install:", html: "Skipping the prompts on your first pass is optional, not recommended. Run the route with prompts once, so you know what good output looks like, then install the pack. Want to build your own skill from a workflow you already repeat? That is <a href=\"#skills\">the Skills chapter</a>, the next level after Case 1." },
+        { t: "p", html: "Each link is that skill's SKILL.md. Create a folder per skill, for example <code>skills/ba-structured-notes/SKILL.md</code>, and save the file as <code>SKILL.md</code>. Use project-local <code>skills/</code> for a portable project pack, or <code>~/.claude/skills/</code> for Claude Code user-level install." },
         { t: "cards", items: [
           { tag: "SKILL", h: "ba-structured-notes", b: "Turn raw notes into source-grounded structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Download SKILL.md</a>" },
           { tag: "SKILL", h: "ba-prd-draft", b: "Create a compact PRD draft from reviewed structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-prd-draft/SKILL.md\" download=\"ba-prd-draft-SKILL.md\">Download SKILL.md</a>" },
@@ -509,7 +511,7 @@ const chapters = {
           { name: "Research for features", time: "~3h → 45m" },
           { name: "PRD → Use Cases", time: "~2.5h → 1h" },
           { name: "PRD + Use Cases → User Stories", time: "~4h → 1h" }
-        ], total: "Measured result on the full tuned workflow from the source post, including discovery/context work beyond this v0.2 slice: ~17.5 hours → ~5.75 hours (~67% saved)" },
+        ], total: "Measured result on the full tuned workflow from the source post, including discovery/context work beyond this v0.3 slice: ~17.5 hours → ~5.75 hours (~67% saved)" },
         { t: "p", html: "Source: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">post 197 - from kick-off to user stories in a day</a>. Measured on one tuned workflow, not a guarantee. Your numbers will differ depending on domain, context quality, and review depth." },
         { t: "note", h: "Warnings:", html: "The time moves to review, not away. Cognitive load goes <em>up</em> - you are constantly checking the AI, framing prompts, and deciding. And context quality decides output quality: garbage in, garbage out. See <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">post 156 on writing good prompts</a>." }
       ]
@@ -541,7 +543,7 @@ const chapters = {
           { h: "Test both sides of the trigger", b: "Positive: \"Turn the transcript in notes/ into structured notes.\" Positive: \"Here are raw stakeholder notes - preserve contradictions and open questions.\" Non-trigger: \"Create a PRD draft from these reviewed structured notes.\" The last request belongs to ba-prd-draft, not this skill." }
         ] },
         { t: "cards", items: [
-          { tag: "EXAMPLE", h: "ba-structured-notes", b: "Inspect the complete working skill from the Skills Pack while you follow the walkthrough.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Download SKILL.md</a>" }
+          { tag: "EXAMPLE", h: "ba-structured-notes", b: "Inspect the complete working skill from the Skills Pack while you follow the walkthrough. Every element above is in the file, including its validation checks and trigger tests.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Download SKILL.md</a>" }
         ] },
         { t: "note", h: "Optional read-only MCP:", html: "If your host already has an appropriate connector or MCP server, the skill can use read-only context from Confluence, Grafana, or Notion. MCP is not required: export or paste the material when no connector is available. Verify support and configuration in your host's current documentation, and do not assume the same server, permissions, or tools work identically in Codex, Claude Code, and Cursor." },
         { t: "h", html: "Give your agent the source material" },
@@ -552,14 +554,14 @@ const chapters = {
           { href: "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf", label: "The Complete Guide to Building Skills for Claude", note: "Optional deep dive" }
         ] },
         { t: "note", html: "If your agent cannot open links, attach the files or paste the source text before asking it to design the skill." },
-        { t: "prompt", title: "Draft a skill from my real workflow", body: SKILL_CREATOR_PROMPT_EN },
+        { t: "prompt", title: "Draft a skill from my real workflow", file: "workflow-to-skill-prompt-en.md", body: SKILL_CREATOR_PROMPT_EN },
         { t: "note", h: "Skill vs Agentic BA:", html: "A skill designs one repeatable capability. Agentic BA starts later, when an agent autonomously chooses and combines skills and sources for a broader goal. That chapter is still to be delivered." }
       ]
     },
     "agentic-ba": {
       title: "Agentic BA",
       blocks: [
-        { t: "note", h: "to be delivered.", html: "This chapter is the direction, not a promise. Early Access v0.2 does not teach this as a complete system and makes no claim of mature evaluation capability." },
+        { t: "note", h: "to be delivered.", html: "This chapter is the direction, not a promise. Early Access v0.3 does not teach this as a complete system and makes no claim of mature evaluation capability." },
         { t: "lead", html: "Where the broader Playbook is heading: specifications as executable context, reusable skills, knowledge connectors and MCP, role-based model routing, and Shapiro autonomy levels mapped to BA work." },
         { t: "h", html: "Field note: model-to-model consultation" },
         { t: "p", html: "One concrete pattern is usable today. A primary agent can open or invoke a second AI for an independent opinion. A free, already-available tool like Gemini in browser makes a sharp product critic for promise, activation, scope, and drop-off." },
@@ -603,7 +605,7 @@ const chapters = {
           { href: "https://t.me/stepan_builds", label: "Telegram - @stepan_builds", note: "report an issue or broken link" },
           { href: "https://sazanavets.cc/", label: "Portfolio & services" }
         ] },
-        { t: "note", h: "Changelog:", html: "Jul 2026 - Early Access v0.2: added the Case 1 Skills Pack and split the guided lab across the route. Jun 2026 - Alpha v0.1: Case 1 as sequential chapters, five-check scorecard, verified downloads." }
+        { t: "note", h: "Changelog:", html: "Jul 2026 - Early Access v0.3: added the <a href=\"#skills\">Skills chapter</a>, the next level after Case 1 - how a repeated BA workflow becomes your own agent skill, with a walkthrough of <code>ba-structured-notes</code> and a drafting prompt. Jul 2026 - Early Access v0.2: added the Case 1 Skills Pack and split the guided lab across the route. Jun 2026 - Alpha v0.1: Case 1 as sequential chapters, five-check scorecard, verified downloads." }
       ]
     }
   },
@@ -625,9 +627,9 @@ const chapters = {
           { h: "Оцени Кейс 1", b: "Прогони scorecard из пяти проверок на своём результате. Реши: оставить, поменять или отказаться. <a href=\"#check-output\">Глава 7.</a>" }
         ] },
         { t: "note", h: "Quality gate:", html: "Смысл не в том, что AI с первого раза пишет истину. Воркфлоу создаёт черновик, затем отдельный AI review gate проверяет неоднозначности, допущения, неподтверждённые утверждения, галлюцинации, противоречия и scope creep. BA принимает финальное решение по сфокусированному списку, а не вычитывает вслепую." },
-        { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг теперь есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в Codex или Claude Code, и агент запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills - это не глава Agentic BA, она остаётся to be delivered." },
+        { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг теперь есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в Codex или Claude Code, и агент запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills. Скиллы для тебя новое? <a href=\"#skills\">Глава Skills</a> объясняет, что это и как собрать свой - это не глава Agentic BA, она остаётся to be delivered." },
         { t: "note", h: "Откуда заходишь:", html: "AI в проект ещё не заведён? Маршрут онбордит AI и собирает context pack с нуля в <a href=\"#workspace\">Главе 2</a>. AI-ready проект уже есть? Пропускаешь настройку, подкладываешь свежие заметки и идёшь по тому же маршруту до stories. Уже есть PRD в каком-то виде? Кладёшь его как исходник, прогоняешь через тот же review gate и собираешь stories - маршрут просто стартует позже. У принесённого PRD нет апстрим-связи с первичными заметками, поэтому гейт тут проверяет скорее консистентность и INVEST, чем верность исходному источнику." },
-        { t: "note", html: "Skills-глава - следующий уровень после Кейса 1. Главы 10 и 11 - не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
+        { t: "note", html: "<a href=\"#skills\">Skills</a> - следующий уровень после Кейса 1, а не шаг маршрута. Реальные кейсы и Ресурсы тоже не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
       ]
     },
     "workspace": {
@@ -649,7 +651,9 @@ const chapters = {
         { t: "p", html: "Init-промпт - это одна вставка, которая собирает всю папку: он задаёт три вопроса, потом пишет AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md и папки artifacts, чтобы ты не делал это руками. Ящик с инструментами - короткий набор за маршрутом: Codex и Claude Code для работы, Gemini in browser для второго мнения, Perplexity in browser для быстрого ресёрча. Посты ниже - это источники, а не обязательное чтение." },
         { t: "prompt", title: "Init-промпт (стартовый)", file: "init-workspace-prompt.md", body: INIT_PROMPT_RU },
         { t: "h", html: "Skills Pack" },
-        { t: "p", html: "Skills Pack - agent-native версия того же маршрута. Каждая ссылка скачивает SKILL.md конкретного скилла. Создай отдельную папку на каждый скилл, например <code>skills/ba-structured-notes/SKILL.md</code>, и сохрани файл как SKILL.md. Для переносимого project pack используй локальную папку <code>skills/</code>, для user-level установки Claude Code - <code>~/.claude/skills/</code>." },
+        { t: "p", html: "Сначала о том, что такое skill: это Markdown-файл, который говорит агенту, когда включаться, что прочитать, по каким шагам идти и как должен выглядеть результат. Вместо копипасты промпта ты один раз кладёшь файл, и агент подхватывает его из проекта. Skills Pack - agent-native версия того же маршрута, четыре шага Кейса 1 уже оформленные как скиллы." },
+        { t: "note", h: "Сначала пойми, потом ставь:", html: "Пропустить промпты на первом проходе можно, но не советую. Пройди маршрут на промптах один раз, чтобы понимать, как выглядит хороший результат, и уже потом ставь пак. Хочешь собрать свой скилл из воркфлоу, который сам повторяешь? Это <a href=\"#skills\">глава Skills</a>, следующий уровень после Кейса 1." },
+        { t: "p", html: "Каждая ссылка скачивает SKILL.md конкретного скилла. Создай отдельную папку на каждый скилл, например <code>skills/ba-structured-notes/SKILL.md</code>, и сохрани файл как SKILL.md. Для переносимого project pack используй локальную папку <code>skills/</code>, для user-level установки Claude Code - <code>~/.claude/skills/</code>." },
         { t: "cards", items: [
           { tag: "SKILL", h: "ba-structured-notes", b: "Превращает сырые заметки в source-grounded structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Скачать SKILL.md</a>" },
           { tag: "SKILL", h: "ba-prd-draft", b: "Создаёт компактный PRD draft из отревьюенных structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-prd-draft/SKILL.md\" download=\"ba-prd-draft-SKILL.md\">Скачать SKILL.md</a>" },
@@ -759,7 +763,7 @@ const chapters = {
           { name: "Research для фич", time: "~3ч → 45м" },
           { name: "PRD → Use Cases", time: "~2.5ч → 1ч" },
           { name: "PRD + Use Cases → User Stories", time: "~4ч → 1ч" }
-        ], total: "Измеренный результат на полном настроенном воркфлоу из исходного поста, включая discovery/context work за пределами среза v0.2: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
+        ], total: "Измеренный результат на полном настроенном воркфлоу из исходного поста, включая discovery/context work за пределами среза v0.3: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
         { t: "p", html: "Источник: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">пост 197 - от kick-off до user stories за день</a>. Измеренный результат на одном настроенном воркфлоу, не гарантия. Ваши цифры будут отличаться в зависимости от домена, качества контекста и глубины ревью." },
         { t: "note", h: "Предупреждения:", html: "Время уходит в ревью, а не исчезает. Когнитивная нагрузка <em>растёт</em> - ты постоянно проверяешь за AI, формулируешь промпты и принимаешь решения. И качество контекста решает качество результата: garbage in, garbage out. См. <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">пост 156 про хорошие промпты</a>." }
       ]
@@ -791,7 +795,7 @@ const chapters = {
           { h: "Проверь обе стороны триггера", b: "Позитивный кейс: \"Преврати транскрипт из notes/ в structured notes\". Ещё один: \"Вот сырые stakeholder notes - сохрани противоречия и открытые вопросы\". Non-trigger: \"Собери PRD draft из этих отревьюенных structured notes\". Последняя задача относится к ba-prd-draft, а не к этому skill." }
         ] },
         { t: "cards", items: [
-          { tag: "ПРИМЕР", h: "ba-structured-notes", b: "Открой полный рабочий skill из Skills Pack и сверяйся с ним по ходу walkthrough.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Скачать SKILL.md</a>" }
+          { tag: "ПРИМЕР", h: "ba-structured-notes", b: "Открой полный рабочий skill из Skills Pack и сверяйся с ним по ходу walkthrough. Все элементы выше есть в файле, включая проверки валидации и trigger-тесты.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Скачать SKILL.md</a>" }
         ] },
         { t: "note", h: "Опциональный read-only MCP:", html: "Если в твоём хосте уже есть подходящий коннектор или MCP server, skill может брать read-only контекст из Confluence, Grafana или Notion. MCP не обязателен: если коннектора нет, экспортируй или вставь материалы. Проверь поддержку и настройку в актуальной документации своего хоста и не считай, что один и тот же server, права и инструменты одинаково работают в Codex, Claude Code и Cursor." },
         { t: "h", html: "Дай агенту исходные материалы" },
@@ -802,14 +806,14 @@ const chapters = {
           { href: "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf", label: "The Complete Guide to Building Skills for Claude", note: "Опциональное погружение" }
         ] },
         { t: "note", html: "Если агент не умеет открывать ссылки, приложи файлы или вставь текст источников до проектирования skill." },
-        { t: "prompt", title: "Собери черновик skill из моего реального процесса", body: SKILL_CREATOR_PROMPT_RU },
+        { t: "prompt", title: "Собери черновик skill из моего реального процесса", file: "workflow-to-skill-prompt-ru.md", body: SKILL_CREATOR_PROMPT_RU },
         { t: "note", h: "Skill и Agentic BA:", html: "Skill проектирует одну повторяемую способность. Agentic BA начинается позже, когда агент автономно выбирает и комбинирует skills и источники ради более широкой цели. Эта глава всё ещё to be delivered." }
       ]
     },
     "agentic-ba": {
       title: "Agentic BA",
       blocks: [
-        { t: "note", h: "to be delivered.", html: "Эта глава - направление, а не обещание. Ранний доступ v0.2 не учит этому как готовой системе и не заявляет зрелую способность к оценке." },
+        { t: "note", h: "to be delivered.", html: "Эта глава - направление, а не обещание. Ранний доступ v0.3 не учит этому как готовой системе и не заявляет зрелую способность к оценке." },
         { t: "lead", html: "Куда движется большой Playbook: спецификации как исполняемый контекст, переиспользуемые скиллы, коннекторы знаний и MCP, ролевая маршрутизация моделей и уровни автономности Шапиро, наложенные на работу BA." },
         { t: "h", html: "Полевая заметка: консультация модели с моделью" },
         { t: "p", html: "Один конкретный паттерн уже применим. Главный агент может открыть или вызвать вторую AI для независимого мнения. Бесплатный, уже доступный инструмент вроде Gemini in browser становится острым продуктовым критиком по обещанию, активации, scope и точкам отвала." },
@@ -853,7 +857,7 @@ const chapters = {
           { href: "https://t.me/stepan_builds", label: "Telegram - @stepan_builds", note: "сообщить о проблеме или битой ссылке" },
           { href: "https://sazanavets.cc/", label: "Портфолио и услуги" }
         ] },
-        { t: "note", h: "Changelog:", html: "Июль 2026 - Ранний доступ v0.2: добавлен Skills Pack для Кейса 1, guided lab разнесена по маршруту. Июнь 2026 - Альфа v0.1: Кейс 1 как последовательные главы, скоркарта из пяти проверок, проверенные загрузки." }
+        { t: "note", h: "Changelog:", html: "Июль 2026 - Ранний доступ v0.3: добавлена <a href=\"#skills\">глава Skills</a>, следующий уровень после Кейса 1 - как повторяющийся BA-воркфлоу становится твоим agent skill, с разбором <code>ba-structured-notes</code> и промптом для черновика. Июль 2026 - Ранний доступ v0.2: добавлен Skills Pack для Кейса 1, guided lab разнесена по маршруту. Июнь 2026 - Альфа v0.1: Кейс 1 как последовательные главы, скоркарта из пяти проверок, проверенные загрузки." }
       ]
     }
   }
@@ -862,6 +866,8 @@ const chapters = {
 const ORDER = Object.keys(STATUS);
 const CASE_ROUTE = ORDER.slice(0, ORDER.indexOf("skills"));
 const NEXT_LEVEL_CHAPTERS = ["skills", "agentic-ba"];
+// Skills can be marked done, but stays out of the seven-chapter Case 1 progress.
+const COMPLETABLE = [...CASE_ROUTE, "skills"];
 const REFERENCE_CHAPTERS = ["real-cases", "resources"];
 const LEGACY_CHAPTER_IDS = {
   "feed-real-work": "real-notes",
@@ -941,7 +947,7 @@ let completed = [];
 let emailSource = "sidebar";
 try {
   const stored = JSON.parse(localStorage.getItem(KEY_COMPLETED) || "[]");
-  if (Array.isArray(stored)) completed = [...new Set(stored.map(normalizeChapterId))].filter(id => CASE_ROUTE.includes(id));
+  if (Array.isArray(stored)) completed = [...new Set(stored.map(normalizeChapterId))].filter(id => COMPLETABLE.includes(id));
 } catch (_) { completed = []; }
 localStorage.setItem(KEY_CURRENT, current);
 localStorage.setItem(KEY_COMPLETED, JSON.stringify(completed));
@@ -960,11 +966,13 @@ const renderNav = () => {
     ? `<span class="status-badge" data-status="${status}">${ui.status[status]}</span>`
     : "";
   const renderChapterLink = (id, { index = null, showIndex = true } = {}) => {
-    const done = CASE_ROUTE.includes(id) && completed.includes(id);
-    const indexMarkup = showIndex
+    const done = COMPLETABLE.includes(id) && completed.includes(id);
+    // Next-level chapters carry no number, but a completed one still gets the tick in that slot.
+    const hasMarker = showIndex || done;
+    const indexMarkup = hasMarker
       ? `<span class="chapter-index">${done ? "✓" : String(index).padStart(2, "0")}</span>`
       : "";
-    return `<button class="chapter-link${showIndex ? "" : " chapter-link-no-index"}${id === current ? " is-current" : ""}${done ? " is-done" : ""}" type="button" data-goto="${id}" aria-current="${id === current ? "true" : "false"}">
+    return `<button class="chapter-link${hasMarker ? "" : " chapter-link-no-index"}${id === current ? " is-current" : ""}${done ? " is-done" : ""}" type="button" data-goto="${id}" aria-current="${id === current ? "true" : "false"}">
         ${indexMarkup}
         <span class="chapter-text"><span class="chapter-title">${chapters[lang][id].title}</span>${statusBadge(STATUS[id])}</span>
       </button>`;
@@ -1003,7 +1011,7 @@ const renderChapter = () => {
   const routeDone = CASE_ROUTE.every(id => completed.includes(id));
   const completedScore = routeDone && current === CASE_ROUTE[CASE_ROUTE.length - 1];
   const milestone = completedScore
-    ? `<aside class="milestone"><strong>${ui.routeDone.title}</strong><p>${ui.routeDone.body}</p><div class="milestone-actions"><button class="button button-primary" type="button" data-subscribe>${ui.routeDone.subscribe}</button><button class="button button-ghost" type="button" data-share>${ui.routeDone.share}</button></div><p class="milestone-invite">${ui.routeDone.invite}</p></aside>`
+    ? `<aside class="milestone"><strong>${ui.routeDone.title}</strong><p>${ui.routeDone.body}</p><div class="milestone-actions"><button class="button button-primary" type="button" data-goto="skills">${ui.routeDone.nextChapter}</button><button class="button button-ghost" type="button" data-subscribe>${ui.routeDone.subscribe}</button><button class="button button-ghost" type="button" data-share>${ui.routeDone.share}</button></div><p class="milestone-invite">${ui.routeDone.invite}</p></aside>`
     : "";
   $("#reader-body").innerHTML =
     milestone +
@@ -1014,9 +1022,16 @@ const renderChapter = () => {
   const idx = ORDER.indexOf(current);
   const prevBtn = $("#prev-step");
   const nextBtn = $("#next-step");
+  const doneBtn = $("#mark-done");
   prevBtn.hidden = idx === 0;
   prevBtn.textContent = ui.prev;
+  // Skills is markable but outside the route, so it gets its own primary action
+  // and demotes the link into the still undelivered Agentic BA chapter.
+  doneBtn.hidden = current !== "skills" || completed.includes("skills");
+  doneBtn.textContent = ui.nextLast;
   nextBtn.hidden = completedScore || current === REFERENCE_CHAPTERS[REFERENCE_CHAPTERS.length - 1];
+  nextBtn.classList.toggle("button-primary", current !== "skills");
+  nextBtn.classList.toggle("button-ghost", current === "skills");
   nextBtn.textContent = status !== "available"
     ? ui.nextReference
     : current === "skills"
@@ -1046,7 +1061,7 @@ const goTo = (id) => {
 };
 
 const markDone = (id) => {
-  if (!CASE_ROUTE.includes(id)) return;
+  if (!COMPLETABLE.includes(id)) return;
   if (!completed.includes(id)) {
     completed.push(id);
     localStorage.setItem(KEY_COMPLETED, JSON.stringify(completed));
@@ -1240,6 +1255,10 @@ $("#next-step").addEventListener("click", () => {
   const idx = ORDER.indexOf(current);
   if (idx < ORDER.length - 1) goTo(ORDER[idx + 1]);
   else { renderChapter(); }
+});
+$("#mark-done").addEventListener("click", () => {
+  markDone(current);
+  renderChapter();
 });
 $("#prev-step").addEventListener("click", () => {
   const idx = ORDER.indexOf(current);

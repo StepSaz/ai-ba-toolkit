@@ -1,11 +1,11 @@
 # AI BA/PO Playbook - current state
 
-Last updated: 2026-07-27.
+Last updated: 2026-07-28.
 
 ## Public surface
 
 - Public name: **AI BA/PO Playbook**.
-- Public maturity: **Early Access v0.2**.
+- Public maturity: **Early Access v0.3**.
 - Canonical launch URL: `https://sazanavets.cc/toolkit/` with the trailing slash.
 - Both `/toolkit` and `/toolkit/` are supported. A head script normalizes `/toolkit` to `/toolkit/` before the Playbook renders; the canonical tag also points to `/toolkit/`.
 - Direct custom domain `toolkit.sazanavets.cc` is configured in Netlify, but is not considered production-ready until DNS resolves publicly. Current launch URL remains `https://sazanavets.cc/toolkit/`.
@@ -33,11 +33,15 @@ The cover promise is not just "meeting notes to PRD to stories". The product sho
 - keep updating PRD and user stories without restarting from a blank chat.
 - use either portable prompts or the minimal Skills Pack for the same Case 1 route.
 
-Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, prompts vs Skills Pack, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. The Skills chapter is the next level after Case 1 and stays outside Case 1 progress. Agentic BA follows it and is not delivered yet. Real cases, resources, and contacts are reference chapters, not route steps.
+Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, prompts vs Skills Pack, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. The Skills chapter is the next level after Case 1 and stays outside Case 1 progress. Agentic BA follows it and is not delivered yet. Real cases, resources, and contacts are reference chapters, not route steps. Only Case 1 chapters carry sidebar numbers, so public copy names the later chapters instead of numbering them.
 
-The v0.2 Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. Prompts remain the portable path for any capable chat. Skills are the agent-native path for Codex or Claude Code style folder workflows. The Skills Pack is not the Agentic BA chapter, which stays marked `to be delivered`.
+The Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. Prompts remain the portable path for any capable chat. Skills are the agent-native path for Codex or Claude Code style folder workflows. The Skills Pack is not the Agentic BA chapter, which stays marked `to be delivered`.
 
 The working Skills chapter explains how repeated BA tasks and corrections become a focused skill. It starts from raw dictated stakeholder context rather than requiring a prepared specification, walks through `ba-structured-notes`, covers the full skill anatomy and trigger tests, and keeps read-only MCP optional. It also separates one repeatable skill capability from the future Agentic BA layer that would autonomously choose and combine skills and sources.
+
+The chapter is reachable from inside the product, not only from the sidebar: Start Here links it twice, the Skills Pack section in the workspace chapter links it after explaining what a skill is, the Case 1 completion milestone opens it with its primary action, and the changelog links it. Its drafting prompt is downloadable as `workflow-to-skill-prompt-en.md` / `-ru.md`. Every skill in the pack carries a `Validation` section and `Trigger Tests` with a positive and a non-trigger case, so the shipped example matches the anatomy the chapter teaches.
+
+Skills is the only non-route chapter that can be marked done. It has its own primary action in the reader footer, gets a tick in the sidebar, and never changes the seven-chapter Case 1 counter. On the Skills chapter the link into the undelivered Agentic BA chapter is demoted to a ghost button.
 
 Voice, video, and PDF are supported as an optional Codex transcription or text-extraction step before Case 1. The route itself starts from meeting notes, an existing transcript, or extracted text. The Case 1 scorecard builds a personal baseline through an AI interview; the sourced `~17.5h -> ~5.75h` result is visually and verbally separated as evidence from the broader workflow, not a target for Case 1.
 

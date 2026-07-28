@@ -51,6 +51,26 @@ Use lightweight source anchors when the source has a clear speaker, timestamp, q
 - Do not update `context.md` from raw notes directly; structured notes come first.
 - Keep open policy or legal questions visible.
 
+## Validation
+
+Before returning the artifact, check that:
+
+- every fact, decision, and requirement candidate traces to the source or existing context;
+- assumptions and open questions are in their own sections, not mixed into facts;
+- contradictions from the source are still visible;
+- no PRD, user stories, or invented thresholds appear in the output.
+
+## Trigger Tests
+
+Should trigger:
+
+- "Turn the transcript in `notes/` into structured notes."
+- "Here are raw stakeholder notes - preserve contradictions and open questions."
+
+Should not trigger:
+
+- "Create a PRD draft from these reviewed structured notes." That is `ba-prd-draft`.
+
 ## Done Means
 
 The user can review contradictions and open questions, update `decisions.md`, and then move to the PRD draft step.

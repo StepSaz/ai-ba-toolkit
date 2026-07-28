@@ -1,6 +1,6 @@
 # AI BA/PO Playbook - reviewer brief
 
-Early Access (v0.1) bilingual (EN/RU) playbook for business analysts and product owners who already use AI. Dependency-free static site: `index.html`, `styles.css`, `app.js` (all chapter content + i18n + render engine live in `app.js`), downloadable artifacts in `downloads/`. Deployed at https://sazanavets.cc/toolkit/.
+Early Access (v0.3) bilingual (EN/RU) playbook for business analysts and product owners who already use AI. Dependency-free static site: `index.html`, `styles.css`, `app.js` (all chapter content + i18n + render engine live in `app.js`), downloadable artifacts in `downloads/`, and a minimal Case 1 Skills Pack in `skills/`. Deployed at https://sazanavets.cc/toolkit/.
 
 ## Read first
 - `README.md` - product shape, source policy, chapter availability, current-state link.

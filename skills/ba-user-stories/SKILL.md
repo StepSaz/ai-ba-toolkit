@@ -54,6 +54,28 @@ End with:
 - Do not invent actors, systems, or policies not present in the PRD or structured notes.
 - Do not bypass the review gate after stories.
 
+## Validation
+
+Before returning the artifact, check that:
+
+- every story traces to the reviewed PRD draft;
+- each story has Given-When-Then acceptance criteria;
+- no story contains test cases or implementation detail;
+- NFR references appear only where a global PRD constraint affects that story;
+- the set has 3-5 stories and ends with the INVEST self-review.
+
+## Trigger Tests
+
+Should trigger:
+
+- "Create the MVP user stories from the reviewed PRD draft."
+- "The PRD passed the review gate - write 3-5 stories with acceptance criteria."
+
+Should not trigger:
+
+- "Draft the PRD from these structured notes." That is `ba-prd-draft`.
+- "Write test cases for these stories." Out of scope for the Case 1 route.
+
 ## Done Means
 
 The story set is ready for `ba-source-review-gate` and then a human BA final pass.

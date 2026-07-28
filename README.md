@@ -1,8 +1,8 @@
 # AI BA/PO Playbook
 
-Early Access (v0.2) of a bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
+Early Access (v0.3) of a bilingual (EN/RU) playbook for business analysts and product owners who already use AI but do it through disconnected chats, repeated context, and inconsistent output.
 
-It shows Stepan Sazanavets' real working system for creating an AI-ready project context, producing the first BA/PO artifacts, continuing the work without restarting from scratch, and turning repeated BA workflows into agent skills. v0.2 includes a minimal Skills Pack for the Case 1 route and a complete Skills chapter - not a finished agentic BA system.
+It shows Stepan Sazanavets' real working system for creating an AI-ready project context, producing the first BA/PO artifacts, continuing the work without restarting from scratch, and turning repeated BA workflows into agent skills. v0.3 adds the complete Skills chapter on top of the v0.2 Skills Pack - not a finished agentic BA system.
 
 ## Product shape
 
@@ -11,15 +11,15 @@ A dependency-free static site with two surfaces:
 1. **Cover** - the approved dark Warsaw pixel-art hero, kept as the entry page and visual identity.
 2. **Learning app-shell** - after *Start Playbook* you enter a utilitarian reader: a fixed left sidebar (chapters, the single `to be delivered` marker, progress, language) and a focused reader capped at 800px. On mobile it becomes a sticky top bar with an off-canvas menu and a clear next-step action.
 
-State (language, current chapter, completed chapters) persists in `localStorage`. Progress tracks the seven chapters of Case 1; Skills, Agentic BA, and the reference chapters stay outside that route. Chapters are non-linear - any chapter is one click away. Working chapters do not show status badges; only Agentic BA is marked `to be delivered`.
+State (language, current chapter, completed chapters) persists in `localStorage`. Progress tracks the seven chapters of Case 1; Skills, Agentic BA, and the reference chapters stay outside that route. Skills can still be marked done and gets a tick in the sidebar, but it never changes the `x of 7` counter. Chapters are non-linear - any chapter is one click away. Working chapters do not show status badges; only Agentic BA is marked `to be delivered`.
 
-The chapter map has a clear sequential route for Case 1, then a next-level section and reference chapters:
+The chapter map has a clear sequential route for Case 1, then a next-level section and reference chapters. Only the Case 1 chapters are numbered in the sidebar, so public copy refers to the later chapters by name, not by number:
 
-- Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, and the route map.
-- Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add notes, create structured notes, create a PRD draft, create user stories, score the result.
-- Chapter 8, **Skills**, is the next level after Case 1: turn a repeated BA workflow, examples, and corrections into a focused skill with a tested trigger and output contract.
-- Chapter 9, **Agentic BA**, is not delivered yet.
-- Chapters 10-11 are reference chapters: Real cases, resources, and contacts are reference chapters, not route steps.
+- **Start Here** is **Case 1**: overview, prerequisites, and the route map.
+- The next six numbered chapters are the sequential steps of Case 1: workspace setup, add notes, create structured notes, create a PRD draft, create user stories, score the result.
+- **Skills** is the next level after Case 1: turn a repeated BA workflow, examples, and corrections into a focused skill with a tested trigger and output contract. It is linked from Start Here, from the Skills Pack section, from the Case 1 completion milestone, and from the changelog.
+- **Agentic BA** is not delivered yet.
+- **Real cases** and **Resources** are reference chapters, not route steps.
 
 ## The Start Here route
 
@@ -44,7 +44,9 @@ Every step ships two ways:
 
 The minimal Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. The Skills Pack packages the Case 1 steps as reusable agent skills - it is not the Agentic BA chapter, which stays to be delivered.
 
-The Skills chapter is the next level after Case 1. It shows how to start from raw dictated stakeholder context, inspect a real workflow and its corrections, define triggers, inputs, sources of truth, workflow, output contract, gotchas, approval points, stop conditions, validation, and positive/non-trigger tests. Optional read-only MCP can provide context, but it is not required.
+The Skills chapter is the next level after Case 1. It shows how to start from raw dictated stakeholder context, inspect a real workflow and its corrections, define triggers, inputs, sources of truth, workflow, output contract, gotchas, approval points, stop conditions, validation, and positive/non-trigger tests. Its drafting prompt ships as `downloads/workflow-to-skill-prompt-en.md` and `-ru.md`, like every other route prompt. Optional read-only MCP can provide context, but it is not required.
+
+Every skill in the pack ships the same anatomy the chapter teaches, including a `Validation` section and `Trigger Tests` with both a positive and a non-trigger case, so `ba-structured-notes` can be read side by side with the walkthrough.
 
 ## Current state
 

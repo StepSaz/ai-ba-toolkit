@@ -54,6 +54,27 @@ Produce a PRD draft with these sections:
 - Do not make success metrics more precise than the source supports.
 - Keep out-of-scope items visible when they prevent scope creep.
 
+## Validation
+
+Before returning the artifact, check that:
+
+- every requirement traces to the reviewed structured notes;
+- open questions from the structured notes are still open, not silently answered;
+- success metrics are no more precise than the source supports;
+- no user stories and no implementation detail appear in the output.
+
+## Trigger Tests
+
+Should trigger:
+
+- "Build a PRD draft from the reviewed structured notes in `artifacts/structured-notes/`."
+- "I have reviewed structured notes for the refund flow - draft the MVP PRD."
+
+Should not trigger:
+
+- "Turn this transcript into structured notes." That is `ba-structured-notes`.
+- "Write the user stories for this PRD." That is `ba-user-stories`, after the review gate.
+
 ## Done Means
 
 The PRD draft is ready for `ba-source-review-gate` before any story work starts.

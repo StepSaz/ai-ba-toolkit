@@ -49,7 +49,9 @@ const downloads = [
   "demo-user-stories.md",
   "formats.md",
   "early-access-scorecard.md",
-  "early-access-scorecard-ru.md"
+  "early-access-scorecard-ru.md",
+  "workflow-to-skill-prompt-en.md",
+  "workflow-to-skill-prompt-ru.md"
 ];
 const skillFiles = [
   "skills/README.md",
@@ -103,6 +105,15 @@ const skillsChapterBlocks = [
   js.slice(enSkillsStart, enAgenticStart),
   js.slice(ruSkillsStart, ruAgenticStart)
 ];
+const chaptersEnd = js.indexOf("\n};", ruChaptersStart);
+// Source of a single chapter, bounded by the next chapter id in ORDER.
+const chapterSource = (lang, id) => {
+  const from = js.indexOf(`    "${id}": {`, lang === "en" ? chaptersStart : ruChaptersStart);
+  if (from < 0) return "";
+  const nextId = chapterIds[chapterIds.indexOf(id) + 1];
+  const to = nextId ? js.indexOf(`    "${nextId}": {`, from) : -1;
+  return js.slice(from, to > from ? to : (lang === "en" ? ruChaptersStart : chaptersEnd));
+};
 const skillSourceUrls = [
   "https://agentskills.io/skill-creation/best-practices",
   "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills",
@@ -238,7 +249,12 @@ const checks = [
   ].every(text => js.includes(text))],
   ["Start Here links to Case 1 route chapters", ["#workspace", "#real-notes", "#structured-notes", "#prd-draft", "#user-stories", "#check-output"].every(hash => js.includes(`href=\\"${hash}\\"`))],
   ["Case 1 chapters are not framed as optional deep dives", !js.includes("optional deep dives") && !js.includes("опциональные углубления")],
-  ["chapters 10 and 11 are framed outside the route", js.includes("Chapters 10 and 11 are not route steps") && js.includes("Главы 10 и 11 - не шаги маршрута")],
+  ["next-level and reference chapters are framed outside the route without unnumbered sidebar references", js.includes("is the next level after Case 1, not a route step") && js.includes("следующий уровень после Кейса 1, а не шаг маршрута") && !js.includes("Chapters 10 and 11 are not route steps") && !js.includes("Главы 10 и 11 - не шаги маршрута")],
+  ["the Skills chapter is reachable from the route, not only from the sidebar", ["start-here", "workspace", "resources"].every(id => {
+    const en = chapterSource("en", id);
+    const ru = chapterSource("ru", id);
+    return en.includes('href=\\"#skills\\"') && ru.includes('href=\\"#skills\\"');
+  }) && js.includes('data-goto="skills">${ui.routeDone.nextChapter}') && ["Open the Skills chapter", "Открыть главу Skills"].every(text => js.includes(text))],
   ["Agentic BA uses only the delivery label", !js.includes("navInProgress") && !js.includes("chapter in progress") && !js.includes("глава в работе") && js.includes('"to-be-delivered": "to be delivered"')],
   ["chapters are deep-linkable via hash routing", js.includes("hashchange") && js.includes("location.hash")],
   ["Case 1 completion milestone has no redundant scorecard action", js.includes("routeDone") && js.includes("Case 1 complete") && !js.includes('data-goto="check-output">${ui.routeDone.cta}') && !js.includes('cta: "Open the scorecard"') && !js.includes('cta: "Открыть scorecard"')],
@@ -249,8 +265,10 @@ const checks = [
   ["Skills, Agentic BA, and reference links render without numbered progress indices", js.includes("NEXT_LEVEL_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false }))") && js.includes("REFERENCE_CHAPTERS.map(id => renderChapterLink(id, { showIndex: false }))")],
   ["chapter order moves from Skills to Agentic BA without changing Case 1 progress", statusIds.slice(0, 7).join(",") === ["start-here", "workspace", "real-notes", "structured-notes", "prd-draft", "user-stories", "check-output"].join(",") && statusIds[7] === "skills" && statusIds[8] === "agentic-ba" && !statusIds.slice(0, 7).includes("skills") && !statusIds.slice(0, 7).includes("agentic-ba") && js.includes("goTo(ORDER[idx + 1])") && js.includes("goTo(ORDER[idx - 1])")],
   ["Case 1 route stops before Agentic BA", js.includes("current === CASE_ROUTE[CASE_ROUTE.length - 1]") && js.includes("renderChapter();")],
-  ["Agentic BA cannot be marked completed", js.includes("if (!CASE_ROUTE.includes(id)) return;") && js.includes("nextReference")],
-  ["only Case 1 IDs can persist as completed", js.includes("filter(id => CASE_ROUTE.includes(id))") && js.includes("if (!CASE_ROUTE.includes(id)) return;")],
+  ["Agentic BA cannot be marked completed", js.includes('const COMPLETABLE = [...CASE_ROUTE, "skills"]') && js.includes("if (!COMPLETABLE.includes(id)) return;") && js.includes("nextReference")],
+  ["only Case 1 and Skills IDs can persist as completed", js.includes("filter(id => COMPLETABLE.includes(id))") && js.includes("if (!COMPLETABLE.includes(id)) return;")],
+  ["Skills has its own done action and does not lead with the undelivered chapter", js.includes('doneBtn.hidden = current !== "skills" || completed.includes("skills")') && js.includes('nextBtn.classList.toggle("button-primary", current !== "skills")') && js.includes('nextBtn.classList.toggle("button-ghost", current === "skills")') && html.includes('id="mark-done"')],
+  ["a completed Skills chapter is ticked in the sidebar", js.includes("const done = COMPLETABLE.includes(id) && completed.includes(id)") && js.includes("const hasMarker = showIndex || done")],
   ["reference pages expose navigation without completion actions", js.includes("current === REFERENCE_CHAPTERS[REFERENCE_CHAPTERS.length - 1]") && js.includes("if (CASE_ROUTE.includes(current))") && js.includes("nextResource")],
   ["legacy chapter ids migrate to the nearest current chapters", ["feed-real-work", "ba-workflows", "templates", "intermediate-notes"].every(id => js.includes(`"${id}"`)) && js.includes("normalizeChapterId") && js.includes("new Set(stored.map(normalizeChapterId))")],
   ["completion milestone offers email, share, and feedback to the channel", js.includes("data-subscribe") && js.includes("data-share") && js.includes("navigator.share") && js.includes("t.me/psyreq") && ["Get new chapters by email", "Получать новые главы на почту", "Share the playbook"].every(text => js.includes(text))],
@@ -274,7 +292,7 @@ const checks = [
   ["chapters are reachable non-linearly from the nav", js.includes("chapter-nav") && js.includes("data-goto")],
 
   // --- Truthful, sourced bilingual content ---
-  ["product maturity is Early Access v0.2 in both languages", ["Early Access · v0.2", "Ранний доступ · v0.2"].every(text => currentProductCopy.includes(text))],
+  ["product maturity is Early Access v0.3 in both languages", ["Early Access · v0.3", "Ранний доступ · v0.3"].every(text => currentProductCopy.includes(text))],
   ["old Alpha v0.1 maturity labels are absent from active surfaces", !/Alpha \(v0\.1\)|Alpha · v0\.1|Альфа · v0\.1|Альфа v0\.1/.test(`${html}\n${readme}\n${currentState}\n${agentDocs}`)],
   ["public downloads do not use old Alpha maturity wording", !/Alpha (Scorecard|workflow|route)|скоркарта Альфы|воркфлоу Альфы|маршруте Альфы/.test(Object.values(downloadContent).join("\n"))],
   ["skills pack is visible without claiming Agentic BA is delivered", ["Skills Pack", "ba-structured-notes", "ba-prd-draft", "ba-user-stories", "ba-source-review-gate", "Prompts: copy into any capable chat", "Skills: drop into Codex or Claude Code", "not the Agentic BA chapter", "Skills Pack", "не глава Agentic BA"].every(text => js.includes(text) || readme.includes(text) || currentState.includes(text))],
@@ -330,6 +348,9 @@ const checks = [
     const links = [...block.matchAll(/href: "(https:[^"]+)"/g)].map(match => match[1]);
     return links.length === skillSourceUrls.length && links.every((link, index) => link === skillSourceUrls[index]);
   })],
+  ["skill drafting prompt is downloadable like every other route prompt in both languages", [["en", "workflow-to-skill-prompt-en.md", "SKILL_CREATOR_PROMPT_EN"], ["ru", "workflow-to-skill-prompt-ru.md", "SKILL_CREATOR_PROMPT_RU"]].every(([lang, file, constant]) =>
+    chapterSource(lang, "skills").includes(`file: "${file}"`) && downloadContent[file].includes(jsConst(constant).trim()))],
+  ["every skill in the pack ships validation and both sides of its trigger", skillMarkdownEntries.every(([, text]) => text.includes("## Validation") && text.includes("## Trigger Tests") && text.includes("Should trigger:") && text.includes("Should not trigger:"))],
   ["skill drafting prompt requires review before installation and trigger tests", [
     "study my real process, examples, and corrections",
     "2-3 positive test cases",
@@ -358,7 +379,7 @@ const checks = [
   ["chapters 1-4 carry the no-recap promise into the route", ["reads the project files instead of asking for another recap", "читает файлы проекта вместо очередного пересказа", "Raw notes are source material, not reusable project context yet", "Сырые заметки - это исходник, а не переиспользуемый контекст проекта"].every(text => js.includes(text))],
   ["Russian cover note starts directly with the project setup", js.includes('coverNote: "Заводим AI-ready проект') && !js.includes("Начинаем с самого сложного")],
   ["cover limits review gates to PRD draft and user stories in both languages", js.includes("with review gates after the PRD draft and user stories") && js.includes("с review-гейтами после PRD draft и user stories") && !js.includes("each passed through a review gate")],
-  ["HTML metadata describes the current v0.2 route", html.includes("Early Access (v0.2)") && html.includes("structured notes, a PRD draft, user stories, and reusable agent skills") && !html.includes("review-ready BA artifact")],
+  ["HTML metadata describes the current v0.3 route", html.includes("Early Access (v0.3)") && html.includes("structured notes, a PRD draft, user stories, and reusable agent skills") && !html.includes("review-ready BA artifact")],
   ["measured BA workflow is quoted with both numbers", js.includes("17.5") && js.includes("5.75")],
   ["the Early Access BA workflow chain is shown", ["Structured Notes", "PRD Draft", "User Stories"].every(stage => js.includes(stage))],
   ["raw-input pipeline is present without the PersonalOS label", js.includes("transcription") && js.includes("voice")],
@@ -399,10 +420,10 @@ const checks = [
 
   // --- Old generic content must be gone ---
   ["generic invented content is removed", ["Frame before prompting", "OBS-01", "Five workflows that survive", "Business analysis for systems"].every(text => !js.includes(text))],
-  ["current docs follow the current v0.2 route", `${readme}\n${agentDocs}`.includes("structured notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories") && `${readme}\n${agentDocs}`.includes("Skills Pack")],
+  ["current docs follow the current v0.3 route", `${readme}\n${agentDocs}`.includes("structured notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories") && `${readme}\n${agentDocs}`.includes("Skills Pack")],
   ["current docs preserve sequential Case 1/next-level/reference chapter framing", `${readme}\n${agentDocs}`.includes("Case 1") && `${readme}\n${agentDocs}`.includes("sequential chapters") && `${readme}\n${agentDocs}`.includes("The Skills chapter is the next level after Case 1") && `${readme}\n${agentDocs}`.includes("Real cases, resources, and contacts are reference chapters")],
   ["current docs place the lab and benchmark in their current chapters", readme.includes("The self-service refund guided lab is split across the route") && agentDocs.includes("The measured time-saving claim stays inside Score Case 1")],
-  ["current state documents analytics and supported URL forms", currentState.includes("Last updated: 2026-07-27") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "email-signup", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` are supported") && currentState.includes("normalizes `/toolkit` to `/toolkit/` before the Playbook renders") && currentState.includes("canonical tag also points to `/toolkit/`")],
+  ["current state documents analytics and supported URL forms", currentState.includes("Last updated: 2026-07-28") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "email-signup", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` are supported") && currentState.includes("normalizes `/toolkit` to `/toolkit/` before the Playbook renders") && currentState.includes("canonical tag also points to `/toolkit/`")],
   ["internal review files are not publicly served by Netlify", !existsSync(new URL("../Reviews/PROJECT_REVIEWS_2026-07/02-ai-ba-playbook-v02-scope.md", import.meta.url)) || (netlifyToml.includes('from = "/Reviews/*"') && netlifyToml.includes("status = 404") && netlifyToml.includes("force = true"))],
   ["planning docs do not reintroduce PersonalOS as a public case label", !docsContent.includes("PersonalOS")],
   ["old toolkit plan is marked archived", oldToolkitPlan.includes("ARCHIVED") && oldToolkitPlan.includes("superseded by") && oldToolkitPlan.includes("AI BA Playbook Alpha")],

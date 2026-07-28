@@ -311,7 +311,9 @@ h1, h2, h3 { margin-top: 0; }
 /* Reader footer actions */
 .reader-foot { position: sticky; bottom: 0; display: flex; gap: 12px; justify-content: space-between; padding: 14px clamp(20px, 5vw, 56px); background: rgba(7,11,18,.92); border-top: 1px solid var(--line); backdrop-filter: blur(12px); }
 .reader-foot .button { min-width: 140px; }
+.reader-foot #mark-done { margin-left: auto; }
 .reader-foot #next-step { margin-left: auto; }
+.reader-foot #mark-done:not([hidden]) + #next-step { margin-left: 0; }
 
 /* ---------- Responsive ---------- */
 
@@ -339,7 +341,9 @@ h1, h2, h3 { margin-top: 0; }
   .cover-shade { background: linear-gradient(90deg, rgba(4, 9, 20, 0.99) 0%, rgba(4, 9, 20, 0.94) 48%, rgba(4, 9, 20, 0.62) 74%, rgba(4, 9, 20, 0.28) 100%); }
   .cover-actions .button { width: 100%; }
   .cover-actions { width: 100%; }
-  .reader-foot .button { min-width: 0; flex: 1; padding: 0 12px; }
+  .reader-foot { flex-wrap: wrap; }
+  .reader-foot .button { min-width: 0; flex: 1 1 42%; padding: 0 12px; }
+  .reader-foot #mark-done { margin-left: 0; }
   .flow-stage { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 

@@ -76,6 +76,28 @@ Return:
 - Do not make the source sound more certain than it is.
 - Do not treat this gate as a replacement for human BA judgment.
 
+## Validation
+
+Before returning the review, check that:
+
+- findings come before the revised artifact;
+- every finding points at a specific claim in the draft and its source status;
+- findings are grouped by severity, not merged into one list;
+- the revised artifact introduces no new scope;
+- the go/no-go decision is stated explicitly.
+
+## Trigger Tests
+
+Should trigger:
+
+- "Review this PRD draft against the structured notes before I write stories."
+- "Run the source review gate on these user stories."
+
+Should not trigger:
+
+- "Create the PRD draft." That is `ba-prd-draft`.
+- "Review my code." Out of scope for this skill.
+
 ## Done Means
 
 The user has a focused review list, a revised artifact, and a clear go/no-go decision for the next route step.
