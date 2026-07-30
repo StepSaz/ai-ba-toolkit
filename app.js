@@ -523,7 +523,7 @@ const chapters = {
         { t: "note", h: "The practical rule:", html: "Repeated task + repeated corrections = a candidate for a skill. Start from real work, not a generic checklist. Completed examples, review comments, failure cases, source files, and approved outputs carry the expertise." },
         { t: "h", html: "Start with raw work, not a prepared specification" },
         { t: "p", html: "Open Codex, Claude Code, or Cursor and dictate the messy stakeholder context, requirements, examples, and corrections as they are. You do not need to prepare a specification for the skill first. Ask the agent to inspect the real files and examples, separate facts from assumptions, then show a draft and trigger tests before it writes or installs anything." },
-        { t: "note", h: "Portability check:", html: "Skill packages can be portable, but host behavior is not identical. Check each host's current documentation for discovery paths, available tools, permissions, dependencies, hooks, and MCP configuration." },
+        { t: "note", h: "Portability check:", html: "Skill packages can be portable, but host behavior is not identical. Check each host's current documentation for discovery paths, available tools, permissions, dependencies, and hooks." },
         { t: "h", html: "Anatomy of a useful skill" },
         { t: "ul", items: [
           "<strong>Trigger and description</strong> - the user phrases and task boundaries that should activate the skill, plus cases that should not.",
@@ -545,7 +545,6 @@ const chapters = {
         { t: "cards", items: [
           { tag: "EXAMPLE", h: "ba-structured-notes", b: "Inspect the complete working skill from the Skills Pack while you follow the walkthrough. Every element above is in the file, including its validation checks and trigger tests.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Download SKILL.md</a>" }
         ] },
-        { t: "note", h: "Optional read-only MCP:", html: "If your host already has an appropriate connector or MCP server, the skill can use read-only context from Confluence, Grafana, or Notion. MCP is not required: export or paste the material when no connector is available. Verify support and configuration in your host's current documentation, and do not assume the same server, permissions, or tools work identically in Codex, Claude Code, and Cursor." },
         { t: "h", html: "Give your agent the source material" },
         { t: "p", html: "These sources explain how to ground a skill in real work, keep it focused, disclose detail only when needed, and test the trigger. The third item is an Optional deep dive with Claude-specific details, so treat host-specific limits and paths as examples rather than universal rules." },
         { t: "links", items: [
@@ -563,6 +562,14 @@ const chapters = {
       blocks: [
         { t: "note", h: "to be delivered.", html: "This chapter is the direction, not a promise. Early Access v0.3 does not teach this as a complete system and makes no claim of mature evaluation capability." },
         { t: "lead", html: "Where the broader Playbook is heading: specifications as executable context, reusable skills, knowledge connectors and MCP, role-based model routing, and Shapiro autonomy levels mapped to BA work." },
+        { t: "h", html: "Field note: when a ready-made MCP server does not exist" },
+        { t: "p", html: "MCP belongs to the Agentic BA layer because, once a server is configured and authorized, it can connect an agent to external systems instead of only describing a reusable workflow. Codex, Cursor, and Claude Code can help investigate the options and build a custom MCP server when their marketplace or connector catalog has no suitable option. Give the agent the system name, its URL, the access you need, and the boundary - start read-only. Ask it to compare an official connector, a trusted ready-made server, direct API access, and a custom server before it changes anything." },
+        { t: "prompt", title: "Ask an agent to find an MCP route", body: "I use [Confluence or Grafana] at [URL]. I want read-only access to this system through MCP.\n\nCheck whether an official connector or trusted ready-made MCP server exists. If not, inspect the available API and propose a custom MCP server. Compare the options, authentication, permissions, data exposed, hosting, and setup effort. Check what my current agent surface and organization policy allow.\n\nShow me the options, recommendation, risks, and approval points first. Do not request secrets in chat, install anything, change configuration, or build the server until I approve." },
+        { t: "links", items: [
+          { href: "https://learn.chatgpt.com/docs/extend/mcp", label: "Codex - MCP documentation" },
+          { href: "https://cursor.com/docs/mcp", label: "Cursor - MCP documentation" },
+          { href: "https://code.claude.com/docs/en/mcp", label: "Claude Code - MCP documentation" }
+        ] },
         { t: "h", html: "Field note: model-to-model consultation" },
         { t: "p", html: "One concrete pattern is usable today. A primary agent can open or invoke a second AI for an independent opinion. A free, already-available tool like Gemini in browser makes a sharp product critic for promise, activation, scope, and drop-off." },
         { t: "ul", items: [
@@ -775,7 +782,7 @@ const chapters = {
         { t: "note", h: "Практическое правило:", html: "Повторяется задача + повторяются коррекции = кандидат в skill. Начинай не с универсального чек-листа, а с реальной работы. Законченные примеры, комментарии с ревью, провалы, исходные файлы и одобренные результаты и есть экспертиза." },
         { t: "h", html: "Начинай с сырой работы, а не с готовой спецификации" },
         { t: "p", html: "Открой Codex, Claude Code или Cursor и надиктуй сырой stakeholder context, требования, примеры и коррекции как есть. Заранее писать спецификацию для skill не нужно. Попроси агента изучить реальные файлы и примеры, отделить факты от допущений, затем показать черновик и trigger-тесты до записи или установки файлов." },
-        { t: "note", h: "Проверка переносимости:", html: "Skill можно переносить между хостами, но поведение хостов не одинаковое. Сверяйся с актуальной документацией каждого инструмента: где он ищет skills, какие даёт инструменты и права, как работает с зависимостями, hooks и MCP." },
+        { t: "note", h: "Проверка переносимости:", html: "Skill можно переносить между хостами, но поведение хостов не одинаковое. Сверяйся с актуальной документацией каждого инструмента: где он ищет skills, какие даёт инструменты и права, как работает с зависимостями и hooks." },
         { t: "h", html: "Анатомия полезного skill" },
         { t: "ul", items: [
           "<strong>Триггер и description</strong> - пользовательские формулировки и границы задачи, при которых skill должен сработать, плюс случаи, когда не должен.",
@@ -797,7 +804,6 @@ const chapters = {
         { t: "cards", items: [
           { tag: "ПРИМЕР", h: "ba-structured-notes", b: "Открой полный рабочий skill из Skills Pack и сверяйся с ним по ходу walkthrough. Все элементы выше есть в файле, включая проверки валидации и trigger-тесты.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Скачать SKILL.md</a>" }
         ] },
-        { t: "note", h: "Опциональный read-only MCP:", html: "Если в твоём хосте уже есть подходящий коннектор или MCP server, skill может брать read-only контекст из Confluence, Grafana или Notion. MCP не обязателен: если коннектора нет, экспортируй или вставь материалы. Проверь поддержку и настройку в актуальной документации своего хоста и не считай, что один и тот же server, права и инструменты одинаково работают в Codex, Claude Code и Cursor." },
         { t: "h", html: "Дай агенту исходные материалы" },
         { t: "p", html: "Эти источники объясняют, как собирать skill из реальной работы, держать его сфокусированным, подгружать детали только когда они нужны и тестировать триггер. Третий материал - Опциональное погружение с деталями для Claude, поэтому конкретные лимиты и пути считай примерами одного хоста, а не универсальными правилами." },
         { t: "links", items: [
@@ -815,6 +821,14 @@ const chapters = {
       blocks: [
         { t: "note", h: "to be delivered.", html: "Эта глава - направление, а не обещание. Ранний доступ v0.3 не учит этому как готовой системе и не заявляет зрелую способность к оценке." },
         { t: "lead", html: "Куда движется большой Playbook: спецификации как исполняемый контекст, переиспользуемые скиллы, коннекторы знаний и MCP, ролевая маршрутизация моделей и уровни автономности Шапиро, наложенные на работу BA." },
+        { t: "h", html: "Полевая заметка: когда готового MCP server нет" },
+        { t: "p", html: "MCP относится к слою Agentic BA, потому что после настройки сервера и авторизации может подключить агента к внешним системам, а не просто описать повторяемый workflow. Codex, Cursor и Claude Code могут помочь найти вариант и собрать custom MCP server, если в marketplace или каталоге коннекторов нет подходящего решения. Дай агенту название системы, URL, нужный доступ и границу - начинай с read-only. Попроси сравнить официальный коннектор, проверенный готовый server, прямую работу через API и custom server до любых изменений." },
+        { t: "prompt", title: "Попроси агента найти путь через MCP", body: "Я использую [Confluence или Grafana] по адресу [URL]. Хочу дать агенту read-only доступ к этой системе через MCP.\n\nПроверь, есть ли официальный коннектор или проверенный готовый MCP server. Если нет, изучи доступный API и предложи custom MCP server. Сравни варианты, авторизацию, права, доступные данные, хостинг и сложность настройки. Проверь ограничения моей текущей агентной системы и политики организации.\n\nСначала покажи варианты, рекомендацию, риски и точки подтверждения. Не проси секреты в чате, ничего не устанавливай, не меняй конфиг и не собирай server без моего подтверждения." },
+        { t: "links", items: [
+          { href: "https://learn.chatgpt.com/docs/extend/mcp", label: "Codex - документация по MCP" },
+          { href: "https://cursor.com/docs/mcp", label: "Cursor - документация по MCP" },
+          { href: "https://code.claude.com/docs/en/mcp", label: "Claude Code - документация по MCP" }
+        ] },
         { t: "h", html: "Полевая заметка: консультация модели с моделью" },
         { t: "p", html: "Один конкретный паттерн уже применим. Главный агент может открыть или вызвать вторую AI для независимого мнения. Бесплатный, уже доступный инструмент вроде Gemini in browser становится острым продуктовым критиком по обещанию, активации, scope и точкам отвала." },
         { t: "ul", items: [

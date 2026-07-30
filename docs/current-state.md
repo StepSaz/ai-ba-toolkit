@@ -1,6 +1,6 @@
 # AI BA/PO Playbook - current state
 
-Last updated: 2026-07-28.
+Last updated: 2026-07-30.
 
 ## Public surface
 
@@ -37,7 +37,9 @@ Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, prompts vs Sk
 
 The Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. Prompts remain the portable path for any capable chat. Skills are the agent-native path for Codex or Claude Code style folder workflows. The Skills Pack is not the Agentic BA chapter, which stays marked `to be delivered`.
 
-The working Skills chapter explains how repeated BA tasks and corrections become a focused skill. It starts from raw dictated stakeholder context rather than requiring a prepared specification, walks through `ba-structured-notes`, covers the full skill anatomy and trigger tests, and keeps read-only MCP optional. It also separates one repeatable skill capability from the future Agentic BA layer that would autonomously choose and combine skills and sources.
+The working Skills chapter explains how repeated BA tasks and corrections become a focused skill. It starts from raw dictated stakeholder context rather than requiring a prepared specification, walks through `ba-structured-notes`, and covers the full skill anatomy and trigger tests. It also separates one repeatable skill capability from the future Agentic BA layer that would autonomously choose and combine skills and sources.
+
+The undelivered Agentic BA chapter owns MCP guidance. Its current field note shows how to give an agent a system name and URL, ask it to compare an official connector, a trusted ready-made MCP server, direct API access, and a custom server, then review authentication, permissions, risks, and approval points before setup. This is discovery guidance, not a delivered Agentic BA workflow.
 
 The chapter is reachable from inside the product, not only from the sidebar: Start Here links it twice, the Skills Pack section in the workspace chapter links it after explaining what a skill is, the Case 1 completion milestone opens it with its primary action, and the changelog links it. Its drafting prompt is downloadable as `workflow-to-skill-prompt-en.md` / `-ru.md`. Every skill in the pack carries a `Validation` section and `Trigger Tests` with a positive and a non-trigger case, so the shipped example matches the anatomy the chapter teaches.
 

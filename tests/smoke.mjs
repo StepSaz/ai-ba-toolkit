@@ -119,6 +119,11 @@ const skillSourceUrls = [
   "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills",
   "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf"
 ];
+const agenticMcpSourceUrls = [
+  "https://learn.chatgpt.com/docs/extend/mcp",
+  "https://cursor.com/docs/mcp",
+  "https://code.claude.com/docs/en/mcp"
+];
 const embeddedFormats = downloadContent["init-workspace-prompt.md"].match(/### formats\.md[\s\S]*?````markdown\n([\s\S]*?)\n````/)?.[1] ?? "";
 const currentProductCopy = [html, js, readme, currentState, ...Object.values(downloadContent)].join("\n");
 const structuredNotesFiles = [
@@ -326,17 +331,24 @@ const checks = [
     "does not create a PRD or user stories",
     "не создаёт PRD или user stories"
   ].every(text => js.includes(text))],
-  ["Skills chapter keeps MCP optional and read-only", [
-    "Optional read-only MCP",
-    "Опциональный read-only MCP",
-    "Confluence",
-    "Grafana",
-    "Notion",
-    "not required",
-    "не обязателен",
-    "Verify support and configuration in your host's current documentation",
-    "Проверь поддержку и настройку в актуальной документации своего хоста"
-  ].every(text => js.includes(text))],
+  ["Skills chapter keeps MCP outside its scope", skillsChapterBlocks.every(block => !/\bMCP\b|Model Context Protocol/i.test(block))],
+  ["Agentic BA owns MCP discovery and custom-server guidance", [
+    "Field note: when a ready-made MCP server does not exist",
+    "Полевая заметка: когда готового MCP server нет",
+    "once a server is configured and authorized, it can connect an agent to external systems",
+    "после настройки сервера и авторизации может подключить агента к внешним системам",
+    "Codex, Cursor, and Claude Code can help investigate the options and build a custom MCP server",
+    "Codex, Cursor и Claude Code могут помочь найти вариант и собрать custom MCP server",
+    "I use [Confluence or Grafana] at [URL]",
+    "Я использую [Confluence или Grafana] по адресу [URL]",
+    "Do not request secrets in chat, install anything, change configuration, or build the server until I approve",
+    "Не проси секреты в чате, ничего не устанавливай, не меняй конфиг и не собирай server без моего подтверждения"
+  ].every(text => chapterSource("en", "agentic-ba").includes(text) || chapterSource("ru", "agentic-ba").includes(text))],
+  ["each locale renders every official Agentic BA MCP source link once", ["en", "ru"].every(lang => {
+    const block = chapterSource(lang, "agentic-ba");
+    const links = [...block.matchAll(/href: "(https:[^"]+)"/g)].map(match => match[1]);
+    return agenticMcpSourceUrls.every(url => links.filter(link => link === url).length === 1);
+  })],
   ["Skills chapter links the two main sources and optional deep dive", [
     "https://agentskills.io/skill-creation/best-practices",
     "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills",
@@ -423,7 +435,7 @@ const checks = [
   ["current docs follow the current v0.3 route", `${readme}\n${agentDocs}`.includes("structured notes") && `${readme}\n${agentDocs}`.includes("PRD draft") && `${readme}\n${agentDocs}`.includes("user stories") && `${readme}\n${agentDocs}`.includes("Skills Pack")],
   ["current docs preserve sequential Case 1/next-level/reference chapter framing", `${readme}\n${agentDocs}`.includes("Case 1") && `${readme}\n${agentDocs}`.includes("sequential chapters") && `${readme}\n${agentDocs}`.includes("The Skills chapter is the next level after Case 1") && `${readme}\n${agentDocs}`.includes("Real cases, resources, and contacts are reference chapters")],
   ["current docs place the lab and benchmark in their current chapters", readme.includes("The self-service refund guided lab is split across the route") && agentDocs.includes("The measured time-saving claim stays inside Score Case 1")],
-  ["current state documents analytics and supported URL forms", currentState.includes("Last updated: 2026-07-28") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "email-signup", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` are supported") && currentState.includes("normalizes `/toolkit` to `/toolkit/` before the Playbook renders") && currentState.includes("canonical tag also points to `/toolkit/`")],
+  ["current state documents analytics and supported URL forms", currentState.includes("Last updated: 2026-07-30") && currentState.includes("## Analytics") && currentState.includes("PostHog") && currentState.includes("207000") && currentState.includes("cookieless") && ["language-toggle", "outbound", "download", "route-complete", "email-signup", "copy-prompt"].every(text => currentState.includes(text)) && currentState.includes("Both `/toolkit` and `/toolkit/` are supported") && currentState.includes("normalizes `/toolkit` to `/toolkit/` before the Playbook renders") && currentState.includes("canonical tag also points to `/toolkit/`")],
   ["internal review files are not publicly served by Netlify", !existsSync(new URL("../Reviews/PROJECT_REVIEWS_2026-07/02-ai-ba-playbook-v02-scope.md", import.meta.url)) || (netlifyToml.includes('from = "/Reviews/*"') && netlifyToml.includes("status = 404") && netlifyToml.includes("force = true"))],
   ["planning docs do not reintroduce PersonalOS as a public case label", !docsContent.includes("PersonalOS")],
   ["old toolkit plan is marked archived", oldToolkitPlan.includes("ARCHIVED") && oldToolkitPlan.includes("superseded by") && oldToolkitPlan.includes("AI BA Playbook Alpha")],

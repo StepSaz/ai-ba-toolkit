@@ -18,7 +18,7 @@ The chapter map has a clear sequential route for Case 1, then a next-level secti
 - **Start Here** is **Case 1**: overview, prerequisites, and the route map.
 - The next six numbered chapters are the sequential steps of Case 1: workspace setup, add notes, create structured notes, create a PRD draft, create user stories, score the result.
 - **Skills** is the next level after Case 1: turn a repeated BA workflow, examples, and corrections into a focused skill with a tested trigger and output contract. It is linked from Start Here, from the Skills Pack section, from the Case 1 completion milestone, and from the changelog.
-- **Agentic BA** is not delivered yet.
+- **Agentic BA** is not delivered yet. Its field notes place MCP in that future layer and show how to ask an agent to compare existing connectors, direct API access, and a custom MCP server before any setup.
 - **Real cases** and **Resources** are reference chapters, not route steps.
 
 ## The Start Here route
@@ -44,7 +44,7 @@ Every step ships two ways:
 
 The minimal Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. The Skills Pack packages the Case 1 steps as reusable agent skills - it is not the Agentic BA chapter, which stays to be delivered.
 
-The Skills chapter is the next level after Case 1. It shows how to start from raw dictated stakeholder context, inspect a real workflow and its corrections, define triggers, inputs, sources of truth, workflow, output contract, gotchas, approval points, stop conditions, validation, and positive/non-trigger tests. Its drafting prompt ships as `downloads/workflow-to-skill-prompt-en.md` and `-ru.md`, like every other route prompt. Optional read-only MCP can provide context, but it is not required.
+The Skills chapter is the next level after Case 1. It shows how to start from raw dictated stakeholder context, inspect a real workflow and its corrections, define triggers, inputs, sources of truth, workflow, output contract, gotchas, approval points, stop conditions, validation, and positive/non-trigger tests. Its drafting prompt ships as `downloads/workflow-to-skill-prompt-en.md` and `-ru.md`, like every other route prompt.
 
 Every skill in the pack ships the same anatomy the chapter teaches, including a `Validation` section and `Trigger Tests` with both a positive and a non-trigger case, so `ba-structured-notes` can be read side by side with the walkthrough.
 
