@@ -1,6 +1,9 @@
 # Local Netlify folder
 .netlify
 
+# Local feature worktrees
+.worktrees/
+
 # Local QA / browser-automation artifacts
 .playwright-cli
 output
