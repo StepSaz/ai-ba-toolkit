@@ -84,3 +84,8 @@ Later candidates:
 - 2026-06-16 - High-value refunds require finance approval - Finance asked to review requests above a threshold that still needs confirmation.
 - 2026-06-16 - Legal must confirm refund window - The source confirms a window exists, but not the exact rule.
 - 2026-06-16 - Track refund-ticket reduction - Product stated a target of at least 30% reduction in refund-related support tickets during the first month after launch.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

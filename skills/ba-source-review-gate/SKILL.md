@@ -101,3 +101,8 @@ Should not trigger:
 ## Done Means
 
 The user has a focused review list, a revised artifact, and a clear go/no-go decision for the next route step.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

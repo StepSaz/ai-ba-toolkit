@@ -79,3 +79,8 @@ Should not trigger:
 ## Done Means
 
 The story set is ready for `ba-source-review-gate` and then a human BA final pass.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

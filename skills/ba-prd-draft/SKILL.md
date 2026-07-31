@@ -78,3 +78,8 @@ Should not trigger:
 ## Done Means
 
 The PRD draft is ready for `ba-source-review-gate` before any story work starts.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

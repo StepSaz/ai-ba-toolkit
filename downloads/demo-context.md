@@ -42,3 +42,8 @@ Enable customers to request eligible refunds from their account without contacti
   - Initial discovery for self-service refund flow.
 - Next:
   - Align MVP scope, refund window, approval rules, and success criteria.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

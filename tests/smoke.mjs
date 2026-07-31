@@ -74,6 +74,31 @@ const skillContent = Object.fromEntries(skillFiles.map(file => [
   file,
   readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
 ]));
+const attributionUrls = [
+  "https://sazanavets.cc/",
+  "https://sazanavets.cc/toolkit/",
+  "https://t.me/psyreq"
+];
+const ruAttributionFiles = new Set([
+  "early-access-scorecard-ru.md",
+  "meeting-notes-to-structured-notes-prompt-ru.md",
+  "structured-notes-to-prd-prompt-ru.md",
+  "prd-to-user-stories-prompt-ru.md",
+  "source-review-gate-prompt-ru.md",
+  "workflow-to-skill-prompt-ru.md"
+]);
+const distributedMarkdownContent = [
+  ...Object.entries(downloadContent).map(([file, text]) => ({
+    file,
+    text,
+    language: ruAttributionFiles.has(file) ? "ru" : "en"
+  })),
+  ...Object.entries(skillContent).map(([file, text]) => ({
+    file,
+    text,
+    language: "en"
+  }))
+];
 const skillYamlContent = Object.fromEntries(skillYamlFiles.map(file => [
   file,
   readFileSync(new URL(`../${file}`, import.meta.url), "utf8")
@@ -160,6 +185,30 @@ const checks = [
   ["Early Access downloads are not truncated", Object.values(downloadContent).every(text => text.length > 200)],
   ["minimal skills pack files exist", skillFiles.every(file => existsSync(new URL(`../${file}`, import.meta.url)))],
   ["minimal skills pack files are not truncated", Object.values(skillContent).every(text => text.length > 200)],
+  [
+    "distributed Markdown carries canonical attribution",
+    distributedMarkdownContent.every(({ text }) =>
+      attributionUrls.every(url => text.includes(url))
+    )
+  ],
+  [
+    "distributed Markdown names Stepan as author",
+    distributedMarkdownContent.every(({ text, language }) =>
+      language === "ru"
+        ? text.includes("Автор: [Степан Сазанавец]")
+        : text.includes("Author: [Stepan Sazanavets]")
+    )
+  ],
+  [
+    "distributed Markdown uses the matching footer language",
+    distributedMarkdownContent.every(({ text, language }) =>
+      language === "ru"
+        ? text.includes("Канонический источник: [AI BA/PO Playbook]")
+          && text.includes("Больше практики AI для BA/PO: [@psyreq]")
+        : text.includes("Canonical source: [AI BA/PO Playbook]")
+          && text.includes("More practical AI for BA/PO: [@psyreq]")
+    )
+  ],
   ["skills pack interface metadata files exist", skillYamlFiles.every(file => existsSync(new URL(`../${file}`, import.meta.url)))],
   ["skills pack interface metadata files are not truncated", Object.values(skillYamlContent).every(text => text.length > 50)],
   ["every download is real Markdown with an H1", Object.values(downloadContent).every(text => /^#\s+\S/m.test(text.trimStart()))],

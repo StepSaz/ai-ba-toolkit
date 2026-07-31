@@ -26,3 +26,8 @@ skills/
 Use a project-local `skills/` folder for a portable project pack. Claude Code can also read user-level skills from `~/.claude/skills/`. The optional `agents/openai.yaml` files in this repo provide Codex interface metadata; the skills still work from `SKILL.md` alone.
 
 Prompts remain the portable path for browser chats and tools without skill support. Skills are the agent-native path for folder-based workflows.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

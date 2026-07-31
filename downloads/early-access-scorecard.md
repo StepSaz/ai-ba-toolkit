@@ -51,3 +51,8 @@ Output a table: metric / previous task / Case 1 / change / confidence. End with 
 - Keep this workflow:
 - Change before reuse:
 - Stop using it because:
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

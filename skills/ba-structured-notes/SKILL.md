@@ -74,3 +74,8 @@ Should not trigger:
 ## Done Means
 
 The user can review contradictions and open questions, update `decisions.md`, and then move to the PRD draft step.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

@@ -38,3 +38,8 @@ Propose one skill with:
 - 2-3 positive test cases and at least one non-trigger case.
 
 Show me the draft and tests first, and do not install or write the skill files until I approve.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

@@ -24,3 +24,8 @@ Describe the project goal in one paragraph, two or three sentences maximum.
 - What's done:
 - In progress:
 - Next:
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

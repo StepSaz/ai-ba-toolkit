@@ -55,3 +55,8 @@ Language note: the raw notes are in Russian because many real capture workflows 
 Игорь: саппорту нужно хотя бы видеть статус и refund id. не обязательно редактировать.
 
 Аня: да. итого: web, customer request, статус, partial под вопросом но скорее надо, finance approval на крупных суммах, legal window надо подтвердить. Можно из этого сделать PRD и user stories?
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

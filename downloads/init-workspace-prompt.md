@@ -293,6 +293,11 @@ flowchart TD
     C --> E[End]
     D --> E
 ```
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)
 ````
 
 ## Step 5 - Install tooling
@@ -395,3 +400,8 @@ Then stop. Don't start working on actual project content until I give you the ne
 ---
 
 That's the whole setup. From this point on, every conversation about this project starts with you reading `context.md` and `formats.md`, and we keep them current as we go.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

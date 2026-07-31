@@ -35,3 +35,8 @@ Output format:
 
 ===== PASTE STRUCTURED NOTES BELOW =====
 <paste structured notes here>
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

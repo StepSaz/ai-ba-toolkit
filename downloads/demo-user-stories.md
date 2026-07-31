@@ -137,3 +137,8 @@ NFR reference (optional):
 - Estimable: Stories are small enough for rough estimation after policy decisions.
 - Small: Partial refunds are intentionally excluded to keep MVP small.
 - Testable: Each story has Given-When-Then acceptance criteria.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

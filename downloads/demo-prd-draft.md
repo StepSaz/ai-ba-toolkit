@@ -80,3 +80,8 @@ Customers get a clearer refund path and status visibility. Support gets fewer re
 - Web-first and mobile-out decisions come from the meeting conclusion.
 - Finance approval comes from the finance stakeholder note.
 - Legal dependency comes from the unresolved refund eligibility window discussion.
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

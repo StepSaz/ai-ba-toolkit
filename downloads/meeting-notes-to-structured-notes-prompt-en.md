@@ -42,3 +42,8 @@ After reviewing the output above, stop before running the next prompt. Read the 
 
 ===== PASTE MEETING NOTES OR TRANSCRIPT BELOW =====
 <paste your notes or transcript here>
+
+---
+Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Author: [Stepan Sazanavets](https://sazanavets.cc/)
+More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)

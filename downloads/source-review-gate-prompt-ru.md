@@ -34,3 +34,8 @@
 
 ===== ВСТАВЬ ЧЕРНОВОЙ АРТЕФАКТ НИЖЕ =====
 <вставь черновой артефакт>
+
+---
+Канонический источник: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)
+Автор: [Степан Сазанавец](https://sazanavets.cc/)
+Больше практики AI для BA/PO: [@psyreq](https://t.me/psyreq)
