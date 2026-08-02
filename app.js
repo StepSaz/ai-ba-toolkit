@@ -971,6 +971,17 @@ const t = () => UI[lang];
 
 // PostHog analytics - no-op outside production; never throws.
 const track = (name, data) => { try { if (window.posthog) window.posthog.capture(name, data); } catch (_) {} };
+const trackLanding = () => {
+  try {
+    const params = new URLSearchParams(location.search);
+    const landingData = { path: location.pathname, chapter: current, lang };
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(key => {
+      const value = params.get(key);
+      if (value) landingData[key] = value;
+    });
+    track("landing", landingData);
+  } catch (_) {}
+};
 
 /* ---------- Rendering ---------- */
 
@@ -1355,5 +1366,8 @@ const initHash = normalizeChapterId(location.hash.slice(1));
 if (ORDER.includes(initHash)) {
   current = initHash;
   localStorage.setItem(KEY_CURRENT, current);
+}
+trackLanding();
+if (ORDER.includes(initHash)) {
   enterApp();
 }
