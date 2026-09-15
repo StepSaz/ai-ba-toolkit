@@ -20,6 +20,8 @@ project-name/
     user-stories/
     diagrams/
 ```
+Not a BA or PO? Rename the `artifacts/` subfolders to the outputs you keep, and adapt the `formats.md` templates to them instead of pasting the BA ones verbatim.
+
 2. At the start of each session, upload `context.md`, `decisions.md`, and `formats.md` to the chat. Without these files in the conversation, the AI has no project context.
 3. Generate each file's content by pasting the relevant template from Step 4 below into the chat and asking the AI to fill it for your project.
 
@@ -33,7 +35,7 @@ Paste everything below the `---` separator into your agent in an empty project f
 
 ---
 
-You are about to initialize a new project folder for me. I work as a business analyst and I use AI agents (you) heavily for turning raw notes into structured notes, PRD drafts, user stories, use cases, and supporting diagrams. I want a portable folder structure that works across different AI tools so I don't lose context when I switch between them.
+You are about to initialize a new project folder for me. I use AI agents (you) heavily for my day-to-day work, and I want a portable folder structure that works across different AI tools so I don't lose context when I switch between them. The default in this prompt is business analyst and product owner work - turning raw notes into structured notes, PRD drafts, user stories, use cases, and supporting diagrams. If I tell you a different role, keep the same structure and adapt the artifact folders and templates to what that role actually produces.
 
 Do all of the following in order. Stop and wait for me where a step explicitly says "wait for my answer" or "show me before creating" / "ask first". Otherwise keep going and report at the end.
 
@@ -47,19 +49,20 @@ First, figure out which agent you are. Look at your own runtime and tell me:
 
 Report what you found before continuing.
 
-## Step 2 - Ask me three short questions
+## Step 2 - Ask me four short questions
 
 Before generating anything, ask me:
 
-1. What is the project name and a one-line description?
-2. What domain or industry is this project in?
-3. Is this a personal project (will live in GitHub) or a work project (stays on the local machine)? If personal, what should the GitHub repo be named?
+1. What is my role, and what do I actually produce in this project?
+2. What is the project name and a one-line description?
+3. What domain or industry is this project in?
+4. Is this a personal project (will live in GitHub) or a work project (stays on the local machine)? If personal, what should the GitHub repo be named?
 
-Wait for my answers. Don't guess.
+Wait for my answers. Don't guess. If my answer to question 1 is not business analyst or product owner, propose which artifact folders and templates you will use instead, show me the list, and wait for my OK before creating anything.
 
 ## Step 3 - Create the folder structure
 
-In the current directory, create exactly this layout:
+In the current directory, create this layout. For a non-BA role, swap the `artifacts/` subfolders for the ones I approved in Step 2 and keep all top-level files:
 
 ```
 ./
@@ -67,7 +70,7 @@ In the current directory, create exactly this layout:
 ├── CLAUDE.md          (instructions for Claude Code)
 ├── context.md         (tool-agnostic project context)
 ├── decisions.md       (running log of decisions)
-├── formats.md         (templates for BA artifacts)
+├── formats.md         (templates for my artifacts)
 ├── notes/             (meeting notes, raw drafts, research)
 └── artifacts/         (finished deliverables)
     ├── structured-notes/
@@ -85,10 +88,10 @@ Generate the contents of each file based on what I told you in Step 2. Use the s
 
 Entry points each agent reads automatically. Keep them short - under 40 lines each. Both files should contain the same content. Required content:
 
-- Who I am: a business analyst working on `{project name}` in the `{domain}` space.
+- Who I am: `{my role}` working on `{project name}` in the `{domain}` space.
 - Where to find context: "Always read `context.md` and `formats.md` before producing any deliverable. Check `decisions.md` for past decisions before proposing new ones."
 - Communication rules: respond in the language I write in; be concise; no fluff; ask before assuming.
-- Output rules: when producing structured notes, PRD drafts, use cases, user stories, or diagrams, follow `formats.md` strictly. No implementation details in user stories. No test cases in user stories (separate step). Apply INVEST to every story.
+- Output rules: follow `formats.md` strictly for every deliverable it covers. For business analyst and product owner work that means: no implementation details in user stories; no test cases in user stories (separate step); apply INVEST to every story.
 - Update rules: after any significant working session, propose updates to `context.md` and `decisions.md`. Show me the diff first, don't update silently.
 
 ### context.md
@@ -129,7 +132,7 @@ Format: `YYYY-MM-DD - short title - one-line rationale`
 
 ### formats.md
 
-This is the most important file. Pre-fill with the templates below verbatim. These are battle-tested across real projects, do not "improve" them.
+This is the most important file. For BA or PO work, pre-fill it with the templates below verbatim - they are battle-tested across real projects, do not "improve" them. For any other role, keep the same shape (rules up front, numbered sections, source line at the end) and write templates for the outputs I named in Step 2; show me the new templates before writing the file.
 
 ````markdown
 # Artifact Formats
@@ -323,22 +326,22 @@ The plugin syntax has changed before - verify against the latest Claude Code plu
 
 Check `~/.claude/skills/` and any installed plugins for `frontend-design` and `brainstorming`. If missing, tell me how to install them from skills.sh with the current syntax.
 
-Do NOT generate custom skills yet. After we've worked together for two or three sessions, offer to analyze our chat history and propose custom skills for the patterns you keep seeing (writing BA documents, generating diagrams, anything project-specific). Generate them only when there's real signal to base them on.
+Do NOT generate custom skills yet. After we've worked together for two or three sessions, offer to analyze our chat history and propose custom skills for the patterns you keep seeing (the documents I actually write, diagrams, anything project-specific). Generate them only when there's real signal to base them on.
 
 ### 5c. Sub-agents
 
 Offer to create `.claude/agents/` with four sub-agent files, each calibrated to a different model based on task difficulty:
 
-- `architect.md` - model: `opus`. Role: drafts high-level structure for structured notes, PRD drafts, system designs; reasons about scope and trade-offs. Use when thinking matters more than typing speed.
+- `architect.md` - model: `opus`. Role: drafts high-level structure for my main deliverables; for BA or PO work that means structured notes, PRD drafts, and system designs. Reasons about scope and trade-offs. Use when thinking matters more than typing speed.
 - `engineer.md` - model: `sonnet`. Role: fills in detail from an outline, expands sections, generates draft user stories from a feature brief.
-- `qa.md` - model: `sonnet`. Role: reviews artifacts against `formats.md`, runs the INVEST check on every user story, flags implementation details that slipped into BA docs and test cases stuck inside stories.
+- `qa.md` - model: `sonnet`. Role: reviews my outputs against `formats.md`; for BA or PO work that means the INVEST check on every user story, implementation details that slipped into artifacts, and test cases stuck inside stories.
 - `writer.md` - model: `haiku`. Role: formatting, restructuring, cleanup, polishing tone. Fast and cheap.
 
-Show me the proposed contents of each file before creating. Adapt the role descriptions to my project's domain (from Step 2) - for example, an architect for a healthcare project should mention compliance concerns; for a fintech one, transaction integrity. Don't copy the descriptions verbatim.
+Show me the proposed contents of each file before creating. Adapt the role descriptions to my project's domain and my role (both from Step 2); for a non-BA role, replace the artifact checks with checks against my own outputs - for example, an architect for a healthcare project should mention compliance concerns; for a fintech one, transaction integrity. Don't copy the descriptions verbatim.
 
 ### 5d. MCP servers (optional, ask first)
 
-List MCP servers useful for BA work and offer to configure them. Don't install anything without my OK. For each, show me the exact JSON block to add to `~/.claude.json` (user-level) or project-level `.mcp.json`, plus how to authenticate.
+List MCP servers useful for my work and offer to configure them. Don't install anything without my OK. For each, show me the exact JSON block to add to `~/.claude.json` (user-level) or project-level `.mcp.json`, plus how to authenticate.
 
 Common picks worth offering:
 

@@ -77,7 +77,7 @@ const UI = {
     resetProgress: "Начать заново",
     resetConfirm: "Начать заново и сбросить прогресс Кейса 1?",
     close: "Закрыть главы",
-    coverNote: "Заводим твой AI-проект: папку, где контекст лежит в файлах, а не в переписке - любой чат или агент читает её и сразу в теме. Дальше проходим один маршрут целиком: сырые заметки, структурированные заметки, PRD draft, user stories - с review-гейтами после PRD draft и user stories, чтобы AI не галлюцинировал. За один заход у тебя есть и окружение, и первый набор документов. Что значит каждый термин - на первой странице. Следующий уровень: превратить повторяющийся BA-воркфлоу в свой agent skill.",
+    coverNote: "Заводим твой AI-проект: папку, где контекст лежит в файлах, а не в переписке - любой чат или агент читает её и сразу в теме. Дальше проходим один маршрут целиком: сырые заметки, структурированные заметки, PRD draft, user stories - с review-гейтами после PRD draft и user stories, чтобы AI не галлюцинировал. За один заход у тебя есть и окружение, и первый набор документов. Что значат все эти слова - на первой странице. Следующий уровень: превратить повторяющийся BA-воркфлоу в свой agent skill.",
     coverMadeBy: "",
     coverAuthor: "Степан Сазанавец",
     coverCreated: "июнь 2026",
@@ -117,13 +117,13 @@ const UI = {
 const INIT_PROMPT_EN = `Init prompt (starter) - for Codex or Claude Code, or any agent that can read a folder.
 If you only have a browser chat, create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session. The full download covers that fallback.
 
-You are initializing a portable, AI-ready project folder for a business analyst.
+You are initializing a portable, AI-ready project folder.
 Work across tools: write BOTH AGENTS.md (Codex) and CLAUDE.md (Claude Code).
 
-1. Ask me three things: project name + one line, the domain, and personal (lives in GitHub) or work (local only).
-2. Create: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/, and artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/.
-3. AGENTS.md and CLAUDE.md (same content, under 40 lines): who I am; "always read context.md and formats.md first, check decisions.md before proposing"; be concise; no implementation details in BA artifacts; no test cases in user stories; apply INVEST to every story; show me a diff before editing context.
-4. Pre-fill formats.md with Structured Notes, PRD, User Story, PlantUML and Mermaid templates.
+1. Ask me four things: my role and what I produce, project name + one line, the domain, and personal (lives in GitHub) or work (local only).
+2. Create: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/, and artifacts/. For BA or PO work use artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/; for any other role name the subfolders after the written outputs I keep and show me the list first.
+3. AGENTS.md and CLAUDE.md (same content, under 40 lines): who I am; "always read context.md and formats.md first, check decisions.md before proposing"; be concise; show me a diff before editing context. For BA or PO work add: no implementation details in artifacts; no test cases in user stories; apply INVEST to every story.
+4. Pre-fill formats.md with the templates my role uses (for a non-BA role, propose them first). For BA or PO that is Structured Notes, PRD, User Story, PlantUML and Mermaid.
 5. Show me the folder tree and the two entry files, then stop and wait.
 
 The full download adds the browser-chat flow, tooling, sub-agents, and MCP.`;
@@ -131,13 +131,13 @@ The full download adds the browser-chat flow, tooling, sub-agents, and MCP.`;
 const INIT_PROMPT_RU = `Init-промпт (стартовый) - для Codex или Claude Code, или любого агента, который умеет читать папку.
 Если под рукой только браузерный чат без доступа к папке, создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии. Полный файл ниже разбирает этот запасной вариант.
 
-Ты инициализируешь переносимую AI-ready папку проекта для бизнес-аналитика.
+Ты инициализируешь переносимую AI-ready папку проекта.
 Работай кросс-тульно: создай И AGENTS.md (Codex), И CLAUDE.md (Claude Code).
 
-1. Задай мне три вопроса: название проекта + одна строка, домен, и личный (живёт в GitHub) или рабочий (только локально).
-2. Создай: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/ и artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/.
-3. AGENTS.md и CLAUDE.md (одинаковые, до 40 строк): кто я; «всегда сначала читай context.md и formats.md, проверяй decisions.md перед предложениями»; коротко; никаких деталей реализации в BA-артефактах; никаких тест-кейсов в user stories; применяй INVEST к каждой story; показывай дифф перед правкой контекста.
-4. Заполни formats.md шаблонами Structured Notes, PRD, User Story, PlantUML и Mermaid.
+1. Задай мне четыре вопроса: моя роль и что я произвожу, название проекта + одна строка, домен, и личный (живёт в GitHub) или рабочий (только локально).
+2. Создай: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/ и artifacts/. Для BA- или PO-работы используй artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/; для другой роли назови подпапки по письменным результатам, которые я веду, и сначала покажи список.
+3. AGENTS.md и CLAUDE.md (одинаковые, до 40 строк): кто я; «всегда сначала читай context.md и formats.md, проверяй decisions.md перед предложениями»; коротко; показывай дифф перед правкой контекста. Для BA- или PO-работы добавь: никаких деталей реализации в артефактах, никаких тест-кейсов в user stories, применяй INVEST к каждой story.
+4. Заполни formats.md шаблонами под мою роль (для другой роли сначала предложи их). Для BA или PO это Structured Notes, PRD, User Story, PlantUML и Mermaid.
 5. Покажи дерево папок и два входных файла, затем остановись и жди.
 
 Полный файл ниже добавляет вариант с браузерным чатом, тулинг, саб-агентов и MCP.`;
@@ -361,13 +361,13 @@ const chapters = {
     "start-here": {
       title: "Start here - Case 1",
       blocks: [
-        { t: "lead", html: "Case 1 is the first complete route out of the recap loop. In one 60-90 minute sitting you set up your own AI project - a folder where the project context lives in files. Then you add real meeting notes and turn them into documents your team can actually use." },
+        { t: "lead", html: "Case 1 is the first complete route out of the recap loop. In one 60-90 minute sitting you set up your own AI project - a folder where the context lives in files. Then you add real meeting notes and turn them into documents your team can actually use." },
         { t: "note", h: "What you have at the end:", html: "A working AI project folder - <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>context.md</code>, <code>decisions.md</code>, <code>formats.md</code>, <code>notes/</code> and <code>artifacts/</code> - that any chat or agent can read, so you stop retelling the project every session. Inside it, built from your own meeting notes: structured notes, a PRD draft, and 3-5 user stories with acceptance criteria in a format a developer can pick up. Plus a five-check scorecard that tells you whether any of it was worth the time." },
-        { t: "note", h: "Who this is for:", html: "BA and PO by default - the route ends in BA artifacts because that is the workflow I run and measured. But the first half is just an AI project: <a href=\"#workspace\">Chapter 2</a> sets up the folder that carries your context, and <a href=\"#real-notes\">Chapter 3</a> is how you feed real material into it. That part is the same whether you go on to write requirements, study notes, or code. If you came only for the setup, do those two chapters and stop there. One thing to change as you go: the init prompt in Chapter 2 opens with \"for a business analyst\" and fills <code>formats.md</code> with BA templates. Put your own role in that line and the folder comes out the same shape." },
+        { t: "note", h: "Who this is for:", html: "BA and PO by default - the route ends in BA artifacts because that is the workflow I run and measured. But the first half is just an AI project: <a href=\"#workspace\">Chapter 2</a> sets up the folder that carries your context, and <a href=\"#real-notes\">Chapter 3</a> is how you feed real material into it. That part is the same whether you go on to write requirements, study notes, or code. If you came only for the setup, do those two chapters and stop there. The init prompt in Chapter 2 asks for your role and adapts the artifact folders and templates to it, so you do not have to edit the prompt by hand." },
         { t: "h", html: "Plain words first" },
         { t: "ul", items: [
           "<strong>AI project</strong> - an ordinary folder on your computer with a few Markdown files in it; the AI reads them instead of asking you to recap.",
-          "<strong>Agent</strong> - Codex or Claude Code, started in a terminal inside that folder, reading and writing its files itself. A browser chat also works; you upload the files at the start of each session instead.",
+          "<strong>Agent</strong> - Codex or Claude Code in a terminal inside that folder - it reads and writes the files itself. A browser chat also works; you upload the files at the start of each session instead.",
           "<strong>Context</strong> - what the project is, who wants it, and what is already decided.",
           "<strong>Structured notes</strong> - messy notes sorted into facts, decisions, assumptions and open questions, so nothing gets quietly invented later.",
           "<strong>PRD</strong> - Product Requirements Document: a short text describing what the product does and what is out of scope. <strong>MVP</strong> is the smallest version of it worth shipping.",
@@ -383,13 +383,13 @@ const chapters = {
           { h: "Set up the AI workspace", b: "Create the project folder and fill in a short context file. One paste-in prompt does most of it. <a href=\"#workspace\">Chapter 2.</a>" },
           { h: "Add real notes", b: "Drop a real transcript or your meeting notes into notes/. Messy is fine - do not clean them up first. <a href=\"#real-notes\">Chapter 3.</a>" },
           { h: "Create structured notes", b: "Sort the mess into facts, decisions, assumptions, contradictions, open questions, risks and scope candidates. This is the layer that keeps the AI honest later. <a href=\"#structured-notes\">Chapter 4.</a>" },
-          { h: "Create a PRD draft", b: "Turn the structured notes into a short MVP product description, then run the review gate to find what the AI invented. <a href=\"#prd-draft\">Chapter 5.</a>" },
+          { h: "Create a PRD draft", b: "Write a short MVP product description from the structured notes, then run the review gate to see what the AI invented. <a href=\"#prd-draft\">Chapter 5.</a>" },
           { h: "Create user stories", b: "Turn the reviewed PRD draft into 3-5 user stories with Given-When-Then acceptance criteria and an INVEST self-check. <a href=\"#user-stories\">Chapter 6.</a>" },
           { h: "Score Case 1", b: "Run five checks on what came out and decide: keep the workflow, change it, or drop it. <a href=\"#check-output\">Chapter 7.</a>" }
         ] },
-        { t: "note", h: "Why this is not blind trust in the AI:", html: "Nobody claims the AI gets it right the first time. It writes a draft; then a separate pass - the review gate - checks that draft against the source notes and lists ambiguity, unmarked assumptions, unsupported claims, hallucinations, contradictions and scope creep. You make the final call from a short list instead of rereading everything blind." },
+        { t: "note", h: "Why this is not blind trust in the AI:", html: "The AI does not get it right the first time. It writes a draft; then a separate pass - the review gate - checks it against the source notes and lists ambiguity, unmarked assumptions, unsupported claims, hallucinations, contradictions and scope creep. You make the final call from a short list instead of rereading everything blind." },
         { t: "note", h: "Prompts vs Skills Pack:", html: "Every step ships two ways. Prompts: copy into any capable chat - portable, no setup. Skills: drop into Codex or Claude Code so the agent runs the step from your project files without pasting. The Skills Pack packages the Case 1 steps as reusable agent skills. New to skills? <a href=\"#skills\">The Skills chapter</a> explains what they are and how to build your own - it is not the Agentic BA chapter, which stays to be delivered." },
-        { t: "note", h: "Where you enter:", html: "No AI setup yet? Start at <a href=\"#workspace\">Chapter 2</a> - the route builds the folder and the context files from an empty directory. Already have a project the AI knows? Skip the setup, drop in fresh notes, and run the same route down to stories. Already have a PRD written some other way? Paste it in as the source, then go straight to the review gate and the stories - the route just starts later. One caveat: a PRD brought in from outside has no trail back to the original notes, so the gate checks it for consistency and INVEST rather than fidelity to a first source." },
+        { t: "note", h: "Where you enter:", html: "No AI setup yet? Start at <a href=\"#workspace\">Chapter 2</a> - the route builds the folder and the context files from an empty directory. Already have a project the AI knows? Skip the setup, drop in fresh notes, and run the same route down to stories. Already have a PRD written some other way? Paste it in as the source, then go straight to the review gate and the stories - the route just starts later. One caveat: a PRD brought in from outside has no trail back to the original notes, so the gate checks it for consistency and INVEST rather than fidelity to the source." },
         { t: "note", html: "<a href=\"#skills\">Skills</a> is the next level after Case 1, not a route step. Real cases and Resources are not route steps either; use them as field cases, references, and contacts." }
       ]
     },
@@ -410,7 +410,7 @@ const chapters = {
         { t: "p", html: "Use Codex or Claude Code for Case 1, because both can read the project folder directly and you can switch between them through GitHub without losing context. Gemini in browser is useful for a second opinion, and Perplexity in browser is useful for quick research. Tool choice should not block you from starting, but the folder is the center of the workflow." },
         { t: "note", h: "Rules learned through use:", html: "Keep context.md short - past two pages the model loses the thread, so move detail into separate files. Don't write rigid step-by-step scripts in AGENTS.md/CLAUDE.md - short principled constraints beat choreography. Keep work and personal environments separate; syncing them costs more than it saves." },
         { t: "h", html: "The init prompt and the toolbox" },
-        { t: "p", html: "The init prompt is one paste that scaffolds this whole folder: it asks three questions, then writes AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, and the artifacts folders so you don't build them by hand. The toolbox is the short set of tools behind the route - Codex and Claude Code for the work, Gemini in browser for a second opinion, Perplexity in browser for quick research. The posts below are the source notes, not required reading." },
+        { t: "p", html: "The init prompt is one paste that scaffolds this whole folder: it asks four questions, then writes AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, and the artifacts folders so you don't build them by hand. The toolbox is the short set of tools behind the route - Codex and Claude Code for the work, Gemini in browser for a second opinion, Perplexity in browser for quick research. The posts below are the source notes, not required reading." },
         { t: "prompt", title: "Init prompt (starter)", file: "init-workspace-prompt.md", body: INIT_PROMPT_EN },
         { t: "h", html: "Skills Pack" },
         { t: "p", html: "First, what a skill is: a Markdown file that tells the agent when to act, what to read, which steps to follow, and what the output must look like. Instead of pasting a prompt, you install the file once and the agent picks it up from the project. The Skills Pack is the agent-native version of this same route - the four Case 1 steps already written as skills." },
@@ -437,7 +437,7 @@ const chapters = {
     "real-notes": {
       title: "Add real notes",
       blocks: [
-        { t: "lead", html: "Raw notes are source material, not reusable project context yet. Put meeting notes or an existing transcript into notes/; the next chapter turns them into structured notes you can safely use for the PRD." },
+        { t: "lead", html: "Raw notes are source material, not reusable project context yet. Put meeting notes, a transcript, or any raw text you want to work from into notes/; the next chapter turns them into structured notes you can safely use for the PRD." },
         { t: "pipeline", items: [
           "Optional input preparation: voice note / meeting recording / video / PDF",
           "Codex transcription or text extraction",
@@ -634,12 +634,12 @@ const chapters = {
     "start-here": {
       title: "Начни здесь - Кейс 1",
       blocks: [
-        { t: "lead", html: "Кейс 1 - первый законченный маршрут без пересказа прошлой серии. За один проход в 60-90 минут ты заводишь свой AI-проект - папку, в которой контекст проекта лежит в файлах. Потом добавляешь реальные заметки со встречи и превращаешь их в документы, которыми реально пользуются в команде." },
-        { t: "note", h: "Что у тебя будет в конце:", html: "Рабочая папка AI-проекта - <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>context.md</code>, <code>decisions.md</code>, <code>formats.md</code>, <code>notes/</code> и <code>artifacts/</code> - которую читает любой чат или агент, так что пересказывать проект каждую сессию больше не нужно. Внутри, собранные из твоих же заметок со встречи: структурированные заметки, PRD draft и 3-5 user stories с критериями приёмки в формате, который разработчик берёт в работу. Плюс scorecard из пяти проверок, по которому видно, стоило оно потраченного времени или нет." },
-        { t: "note", h: "Для кого это:", html: "По умолчанию для BA и PO - маршрут заканчивается BA-артефактами, потому что это воркфлоу, который я гоняю сам и замерил. Но первая половина - это просто AI-проект: <a href=\"#workspace\">Глава 2</a> собирает папку, которая держит твой контекст, а <a href=\"#real-notes\">Глава 3</a> - это как класть в неё реальный материал. Эта часть одинаковая, неважно, идёшь ты потом писать требования, конспекты или код. Пришёл только за окружением - пройди эти две главы и остановись. Одно надо будет поправить по ходу: init-промпт в Главе 2 начинается со слов «для бизнес-аналитика» и заполняет <code>formats.md</code> BA-шаблонами. Поставь туда свою роль - папка получится ровно той же формы." },
-        { t: "h", html: "Сначала по-русски" },
+        { t: "lead", html: "Кейс 1 - первый законченный маршрут без пересказа прошлой серии. За один проход в 60-90 минут ты заводишь свой AI-проект - папку, в которой контекст лежит в файлах. Потом добавляешь реальные заметки со встречи и превращаешь их в документы, которыми команда реально пользуется." },
+        { t: "note", h: "Что у тебя будет в конце:", html: "Рабочая папка AI-проекта - <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>context.md</code>, <code>decisions.md</code>, <code>formats.md</code>, <code>notes/</code> и <code>artifacts/</code> - которую читает любой чат или агент, так что пересказывать проект каждую сессию больше не нужно. Внутри, из твоих же заметок со встречи: структурированные заметки, PRD draft и 3-5 user stories с критериями приёмки в формате, который разработчик берёт в работу. Плюс scorecard из пяти проверок, по которому видно, окупилось оно или нет." },
+        { t: "note", h: "Для кого это:", html: "По умолчанию для BA и PO - маршрут заканчивается BA-артефактами, потому что это воркфлоу, который я гоняю сам и замерил. Но первая половина - это просто AI-проект: <a href=\"#workspace\">Глава 2</a> собирает папку, которая держит твой контекст, а <a href=\"#real-notes\">Глава 3</a> - это как класть в неё реальный материал. Эта часть одинаковая, неважно, идёшь ты потом писать требования, конспекты или код. Пришёл только за окружением - пройди эти две главы и остановись. Init-промпт в Главе 2 сам спрашивает твою роль и подгоняет под неё папки артефактов и шаблоны, так что править промпт руками не придётся." },
+        { t: "h", html: "Что значат все эти слова" },
         { t: "ul", items: [
-          "<strong>AI-проект</strong> - обычная папка на компьютере, в ней несколько Markdown-файлов; AI читает их вместо того, чтобы просить пересказ.",
+          "<strong>AI-проект</strong> - обычная папка на компьютере, в ней несколько Markdown-файлов; AI читает их сам, а не выпрашивает пересказ.",
           "<strong>Агент</strong> - Codex или Claude Code, запущенный в терминале внутри этой папки: он сам читает и пишет её файлы. Браузерный чат тоже подходит, только файлы придётся загружать в начале каждой сессии.",
           "<strong>Контекст</strong> - что за проект, кому он нужен и что уже решено.",
           "<strong>Структурированные заметки</strong> - грязные заметки, разложенные на факты, решения, допущения и открытые вопросы, чтобы дальше ничего не досочинилось.",
@@ -653,16 +653,16 @@ const chapters = {
         { t: "note", h: "Совет:", html: "Открой этот плейбук на половину экрана, а Codex или Claude Code - на вторую, и иди по шагам маршрута." },
         { t: "h", html: "Маршрут Кейса 1" },
         { t: "steps", items: [
-          { h: "Собери AI-окружение", b: "Создай папку проекта и заполни короткий файл контекста. Большую часть делает один вставляемый промпт. <a href=\"#workspace\">Глава 2.</a>" },
+          { h: "Собери AI-окружение", b: "Создай папку проекта и заполни короткий файл контекста. Большую часть делает один промпт на вставку. <a href=\"#workspace\">Глава 2.</a>" },
           { h: "Добавь реальные заметки", b: "Положи настоящий транскрипт или заметки встречи в notes/. Грязные - нормально, приглаживать не надо. <a href=\"#real-notes\">Глава 3.</a>" },
           { h: "Сделай структурированные заметки", b: "Разложи эту кашу на факты, решения, допущения, противоречия, открытые вопросы, риски и кандидатов в скоуп. Этот слой дальше не даёт AI сочинять. <a href=\"#structured-notes\">Глава 4.</a>" },
-          { h: "Сделай PRD draft", b: "Преврати структурированные заметки в короткое описание MVP, потом прогони review gate и найди, что AI выдумал. <a href=\"#prd-draft\">Глава 5.</a>" },
+          { h: "Сделай PRD draft", b: "Сделай из структурированных заметок короткое описание MVP, потом прогони review gate и найди, что AI выдумал. <a href=\"#prd-draft\">Глава 5.</a>" },
           { h: "Сделай user stories", b: "Преврати отревьюенный PRD draft в 3-5 user stories с Given-When-Then и самопроверкой по INVEST. <a href=\"#user-stories\">Глава 6.</a>" },
           { h: "Оцени Кейс 1", b: "Прогони пять проверок по результату и реши: оставить воркфлоу, поменять или отказаться. <a href=\"#check-output\">Глава 7.</a>" }
         ] },
-        { t: "note", h: "Почему это не слепое доверие AI:", html: "Никто не утверждает, что AI с первого раза пишет истину. Он делает черновик, а потом отдельный проход - review gate - сверяет этот черновик с исходными заметками и выписывает неоднозначности, непомеченные допущения, неподтверждённые утверждения, галлюцинации, противоречия и расползание скоупа. Ты принимаешь финальное решение по короткому списку, а не вычитываешь всё вслепую." },
+        { t: "note", h: "Почему это не слепое доверие AI:", html: "AI с первого раза истину не пишет. Он делает черновик, а потом отдельный проход - review gate - сверяет его с исходными заметками и выписывает неоднозначности, непомеченные допущения, неподтверждённые утверждения, галлюцинации, противоречия и расползание скоупа. Ты принимаешь финальное решение по короткому списку, а не вычитываешь всё вслепую." },
         { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг теперь есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в Codex или Claude Code, и агент запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills. Скиллы для тебя новое? <a href=\"#skills\">Глава Skills</a> объясняет, что это и как собрать свой - это не глава Agentic BA, она остаётся to be delivered." },
-        { t: "note", h: "Откуда заходишь:", html: "AI в проект ещё не заведён? Начинай с <a href=\"#workspace\">Главы 2</a> - маршрут собирает папку и файлы контекста из пустой директории. Проект, который AI уже знает, есть? Пропускай настройку, подкладывай свежие заметки и иди по тому же маршруту до stories. PRD уже написан другим способом? Вставляй его как исходник и сразу иди на review gate и stories - маршрут просто стартует позже. Одна оговорка: у принесённого извне PRD нет следа к первичным заметкам, поэтому гейт проверяет его скорее на консистентность и INVEST, чем на верность исходному источнику." },
+        { t: "note", h: "Откуда заходишь:", html: "AI в проект ещё не заведён? Начинай с <a href=\"#workspace\">Главы 2</a> - маршрут собирает папку и файлы контекста из пустой директории. Есть проект, который AI уже знает? Пропускай настройку, подкладывай свежие заметки и иди по тому же маршруту до stories. PRD уже написан другим способом? Вставляй его как исходник и сразу иди на review gate и stories - маршрут просто стартует позже. Одна оговорка: у принесённого извне PRD нет следа к первичным заметкам, поэтому гейт проверяет его скорее на консистентность и INVEST, чем на верность источнику." },
         { t: "note", html: "<a href=\"#skills\">Skills</a> - следующий уровень после Кейса 1, а не шаг маршрута. Реальные кейсы и Ресурсы тоже не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
       ]
     },
@@ -683,7 +683,7 @@ const chapters = {
         { t: "p", html: "Для Кейса 1 используй Codex или Claude Code: оба читают папку проекта напрямую, и между ними можно переключаться через GitHub без потери контекста. Gemini in browser хорош для второго мнения, Perplexity in browser - для быстрого ресёрча. Выбор тула не должен мешать старту, но центр воркфлоу - папка проекта." },
         { t: "note", h: "Правила, выработанные на практике:", html: "Держи context.md коротким - после двух страниц модель теряет нить, так что выноси детали в отдельные файлы. Не пиши жёсткие пошаговые скрипты в AGENTS.md/CLAUDE.md - короткие принципы работают лучше хореографии. Разделяй рабочее и личное окружение; синхронизация стоит дороже, чем экономит." },
         { t: "h", html: "Init-промпт и ящик с инструментами" },
-        { t: "p", html: "Init-промпт - это одна вставка, которая собирает всю папку: он задаёт три вопроса, потом пишет AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md и папки artifacts, чтобы ты не делал это руками. Ящик с инструментами - короткий набор за маршрутом: Codex и Claude Code для работы, Gemini in browser для второго мнения, Perplexity in browser для быстрого ресёрча. Посты ниже - это источники, а не обязательное чтение." },
+        { t: "p", html: "Init-промпт - это одна вставка, которая собирает всю папку: он задаёт четыре вопроса, потом пишет AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md и папки artifacts, чтобы ты не делал это руками. Ящик с инструментами - короткий набор за маршрутом: Codex и Claude Code для работы, Gemini in browser для второго мнения, Perplexity in browser для быстрого ресёрча. Посты ниже - это источники, а не обязательное чтение." },
         { t: "prompt", title: "Init-промпт (стартовый)", file: "init-workspace-prompt.md", body: INIT_PROMPT_RU },
         { t: "h", html: "Skills Pack" },
         { t: "p", html: "Сначала о том, что такое skill: это Markdown-файл, который говорит агенту, когда включаться, что прочитать, по каким шагам идти и как должен выглядеть результат. Вместо копипасты промпта ты один раз кладёшь файл, и агент подхватывает его из проекта. Skills Pack - agent-native версия того же маршрута, четыре шага Кейса 1 уже оформленные как скиллы." },
@@ -710,7 +710,7 @@ const chapters = {
     "real-notes": {
       title: "Добавь реальные заметки",
       blocks: [
-        { t: "lead", html: "Сырые заметки - это исходник, а не переиспользуемый контекст проекта. Клади заметки встречи или готовый транскрипт в notes/; следующая глава превращает их в структурированные заметки для PRD." },
+        { t: "lead", html: "Сырые заметки - это исходник, а не переиспользуемый контекст проекта. Клади заметки встречи, транскрипт или любой сырой текст, с которым хочешь работать, в notes/; следующая глава превращает их в структурированные заметки для PRD." },
         { t: "pipeline", items: [
           "Опциональная подготовка входа: voice note / запись встречи / video / PDF",
           "транскрипция или извлечение текста через Codex",
