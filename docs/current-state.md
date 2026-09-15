@@ -1,6 +1,6 @@
 # AI BA/PO Playbook - current state
 
-Last updated: 2026-08-02.
+Last updated: 2026-09-15.
 
 ## Public surface
 
@@ -25,7 +25,7 @@ Last updated: 2026-08-02.
 
 ## Product promise
 
-The cover promise is not just "meeting notes to PRD to stories". The product shows how to:
+The cover leads with the folder, not with the jargon: "set up your own AI project - a folder where the context lives in files, not in chat history". The old opener ("AI-ready project", "the flow onboards AI from scratch") was cut on 2026-09-15 after reader feedback that the cover was unreadable to anyone who did not already speak BA. The promise is not just "meeting notes to PRD to stories". The product shows how to:
 
 - start an AI-ready BA/PO project;
 - put reusable project context into files;
@@ -33,7 +33,7 @@ The cover promise is not just "meeting notes to PRD to stories". The product sho
 - keep updating PRD and user stories without restarting from a blank chat.
 - use either portable prompts or the minimal Skills Pack for the same Case 1 route.
 
-Chapter 1, **Start Here**, is **Case 1**: overview, prerequisites, prompts vs Skills Pack, and the route map. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. The Skills chapter is the next level after Case 1 and stays outside Case 1 progress. Agentic BA follows it and is not delivered yet. Real cases, resources, and contacts are reference chapters, not route steps. Only Case 1 chapters carry sidebar numbers, so public copy names the later chapters instead of numbering them.
+Chapter 1, **Start Here**, is **Case 1**: the outcome ("What you have at the end"), the audience ("Who this is for"), a plain-words list that decodes AI project, agent, context, structured notes, PRD, MVP, user story, Given-When-Then, INVEST, review gate and agent skill, then prerequisites, prompts vs Skills Pack, and the route map. The outcome and audience blocks come before the route, and the glossary comes before the first chapter that uses the terms. The workspace chapter opens with what the reader physically has after it, and Start Here says in as many words that the first half is just an AI project: a reader who came only for the setup can stop after Chapter 3. That note also names the one BA-shaped thing they will hit, the init prompt opening with "for a business analyst", and tells them to put their own role in that line. The init prompt itself was left unchanged. Chapters 2-7 are the sequential chapters of Case 1: workspace setup, add real notes, create structured notes, create a PRD draft, create user stories, score the result. The Skills chapter is the next level after Case 1 and stays outside Case 1 progress. Agentic BA follows it and is not delivered yet. Real cases, resources, and contacts are reference chapters, not route steps. Only Case 1 chapters carry sidebar numbers, so public copy names the later chapters instead of numbering them.
 
 The Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. Prompts remain the portable path for any capable chat. Skills are the agent-native path for Codex or Claude Code style folder workflows. The Skills Pack is not the Agentic BA chapter, which stays marked `to be delivered`.
 

@@ -15,7 +15,7 @@ State (language, current chapter, completed chapters) persists in `localStorage`
 
 The chapter map has a clear sequential route for Case 1, then a next-level section and reference chapters. Only the Case 1 chapters are numbered in the sidebar, so public copy refers to the later chapters by name, not by number:
 
-- **Start Here** is **Case 1**: overview, prerequisites, and the route map.
+- **Start Here** is **Case 1**: what the reader has at the end, who the route is for, a plain-words list decoding the terminology (AI project, agent, context, structured notes, PRD, MVP, user story, Given-When-Then, INVEST, review gate, agent skill), then prerequisites and the route map. It states that the first half is just an AI project, so a reader who came only for the setup can stop after Add Real Notes.
 - The next six numbered chapters are the sequential steps of Case 1: workspace setup, add notes, create structured notes, create a PRD draft, create user stories, score the result.
 - **Skills** is the next level after Case 1: turn a repeated BA workflow, examples, and corrections into a focused skill with a tested trigger and output contract. It is linked from Start Here, from the Skills Pack section, from the Case 1 completion milestone, and from the changelog.
 - **Agentic BA** is not delivered yet. Its field notes place MCP in that future layer and show how to ask an agent to compare existing connectors, direct API access, and a custom MCP server before any setup.
