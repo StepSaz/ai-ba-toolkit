@@ -1,6 +1,6 @@
 ---
 name: ba-structured-notes
-description: Use when the user has raw meeting notes, a transcript, or extracted text and needs source-grounded structured notes as the first Case 1 BA artifact before PRD work. This skill reads project context and source notes, preserves uncertainty, and does not create a PRD or user stories.
+description: Use when the user has raw meeting notes, a transcript, or extracted text and needs source-grounded structured notes as the first Case 1 BA artifact before PRD work - for example "turn this transcript into structured notes", "разбери заметки со встречи", "сделай structured notes". Reads project context and source notes and preserves uncertainty. Not for a PRD draft (use ba-prd-draft) or user stories (use ba-user-stories).
 ---
 
 # BA Structured Notes
@@ -42,12 +42,17 @@ Produce structured notes with these sections:
 
 Use lightweight source anchors when the source has a clear speaker, timestamp, quote, or line reference. Skip anchors for obvious shared context.
 
+## Size
+
+Match the output to the source. A short note produces short structured notes. If a section has nothing supported by the source, write "None found" instead of padding it with generic items.
+
 ## Gotchas
 
-- Do not invent names, dates, metrics, policy thresholds, or decisions.
-- Do not write a PRD draft.
-- Do not turn assumptions into facts.
-- Do not smooth over conflicts between stakeholders.
+- Do not invent names, dates, metrics, policy thresholds, or decisions. A guessed threshold in structured notes is copied into the PRD and then into acceptance criteria as if a stakeholder had said it.
+- Do not write a PRD draft. The agent tends to jump straight to a PRD because the notes look like requirements; structured notes come first so contradictions are reviewed before anything is specified.
+- Do not turn assumptions into facts. If the source says "probably" or "we think", the item goes under Assumptions, not Facts.
+- Do not smooth over conflicts between stakeholders. Two people wanting different things is a finding for Contradictions, not a compromise to write in prose.
+- A stakeholder answer of "I don't know" is not a resolution. Keep the item under Open questions and say what is at stake.
 - Do not update `context.md` from raw notes directly; structured notes come first.
 - Keep open policy or legal questions visible.
 

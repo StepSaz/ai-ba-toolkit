@@ -1,6 +1,6 @@
 ---
 name: ba-user-stories
-description: Use when the user has a reviewed PRD draft and structured notes and needs 3-5 source-grounded MVP user stories for Case 1. This skill creates stories with Given-When-Then acceptance criteria and INVEST review, without implementation details or test cases.
+description: Use when the user has a reviewed PRD draft and structured notes and needs 3-5 source-grounded MVP user stories for Case 1 - for example "write the MVP user stories from the reviewed PRD", "напиши стори по PRD", "разбей PRD на user stories". Creates stories with Given-When-Then acceptance criteria and INVEST review, without implementation details or test cases. Not for a PRD that has not passed ba-source-review-gate, test cases, or dev tasks.
 ---
 
 # BA User Stories
@@ -45,11 +45,17 @@ End with:
 - INVEST self-review
 - Recommended next step
 
+## Revision Discipline
+
+When the user asks to change one section, item, or wording in an existing draft, patch that part and keep the rest as it is. Rewrite the whole artifact only when the user asks for a new version, when most sections change, or when the sources make the current draft materially wrong. If the scope of the change is unclear, show the smallest replacement snippet and ask before rewriting.
+
 ## Gotchas
 
 - Do not write test cases.
-- Do not include implementation details.
-- Do not force a non-functional requirement into every story.
+- Do not include implementation details. Acceptance criteria describe observable behavior, not the steps a developer takes.
+- Do not write "works correctly" or "is handled properly" without saying what correct looks like.
+- Do not force a non-functional requirement into every story. Add one only where a PRD constraint affects that story; if unsure, ask.
+- Keep story titles short and in user terms. A title that packs several branch conditions or an internal mechanism is a sign the story needs splitting.
 - Do not create more than 5 stories unless the user explicitly asks.
 - Do not invent actors, systems, or policies not present in the PRD or structured notes.
 - Do not bypass the review gate after stories.

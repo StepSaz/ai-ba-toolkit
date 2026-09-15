@@ -1,6 +1,6 @@
 ---
 name: ba-source-review-gate
-description: Use after a PRD draft or user stories are created in the AI BA/PO Playbook route and the user needs a source-grounded review before moving to the next step. This skill checks unsupported claims, assumptions, ambiguity, hallucinations, contradictions, scope creep, and story quality when relevant.
+description: Use after a PRD draft or user stories are created in the AI BA/PO Playbook route and the user needs a source-grounded review before moving to the next step - for example "review this PRD against the structured notes", "проверь стори по источникам", "run the source review gate". Checks unsupported claims, assumptions, ambiguity, hallucinations, contradictions, scope creep, and story quality when relevant. Not for drafting a PRD or stories, and not for code review.
 ---
 
 # BA Source Review Gate
@@ -69,9 +69,11 @@ Return:
 
 ## Gotchas
 
-- Do not rewrite before listing findings.
+- Do not rewrite before listing findings. A rewrite first hides what was wrong and the user cannot judge the fixes.
 - Do not approve an artifact with unsupported claims.
-- Do not hide unresolved questions by rewording them.
+- Do not hide unresolved questions by rewording them. A contradiction written around in careful prose is still a contradiction.
+- An "I don't know" from the user does not close a finding. Keep it open and restate what is at stake.
+- In the revised artifact, change only what the findings require. Rewriting untouched sections turns a review into a new draft that nobody reviewed.
 - Do not expand scope while revising.
 - Do not make the source sound more certain than it is.
 - Do not treat this gate as a replacement for human BA judgment.
