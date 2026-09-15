@@ -1,8 +1,10 @@
 import { readFileSync, existsSync } from "node:fs";
-import { runInNewContext } from "node:vm";
+import { Script, runInNewContext } from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const js = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+// A syntax error anywhere in the content prevents all button handlers from loading.
+new Script(js, { filename: "app.js" });
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const currentState = readFileSync(new URL("../docs/current-state.md", import.meta.url), "utf8");
