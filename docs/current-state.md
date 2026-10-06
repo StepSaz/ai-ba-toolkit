@@ -11,6 +11,9 @@ Last updated: 2026-10-06.
 - Direct custom domain `toolkit.sazanavets.cc` is configured in Netlify, but is not considered production-ready until DNS resolves publicly. Current launch URL remains `https://sazanavets.cc/toolkit/`.
 - The approved Warsaw pixel-art cover image remains unchanged: `assets/hero-warsaw-office.png`.
 - Default language is Russian (2026-10-06): a first visit opens RU regardless of browser language; a reader's EN/RU choice is remembered in localStorage. Page meta and the social preview stay English.
+- `?lang=en` or `?lang=ru` in the URL overrides the default and the remembered choice, for sharing an English link.
+- The workspace chapter has a collapsible "First time in a terminal?" block before the init prompt: open a terminal, install, `cd` by dragging the folder, start and sign in, approve actions, exit and return, plus the official terminal guide and the Claude and Codex desktop apps as a no-terminal path.
+- The Agentic BA status label reads `to be delivered` in EN and `в работе` in RU.
 - Social preview uses the lightweight `1200x630` JPEG: `assets/og-ai-ba-playbook.jpg`.
 
 ## Git and deployment

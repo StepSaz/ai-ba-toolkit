@@ -23,7 +23,7 @@ Early Access (v0.3) bilingual (EN/RU) playbook for business analysts and product
 - Only hyphen `-`, never em dash or en dash characters, anywhere (enforced by smoke test).
 - Russian copy is Stepan's natural voice, not translated corporate English. TG-post text inside files is plain text, no markdown.
 - No PersonalOS label or iGaming/NDA examples in shipped surface.
-- Keep chapter availability honest: all current chapters are usable except Agentic BA, which is marked `to be delivered`.
+- Keep chapter availability honest: all current chapters are usable except Agentic BA, which is marked `to be delivered` in EN and `в работе` in RU.
 
 ## Run
 ```

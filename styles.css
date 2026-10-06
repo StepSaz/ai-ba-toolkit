@@ -356,3 +356,8 @@ h1, h2, h3 { margin-top: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+.details-block summary { cursor: pointer; list-style-position: inside; }
+.details-block[open] summary { margin-bottom: 8px; }
+.details-block ol { margin: 8px 0; padding-left: 20px; }
+.details-block li { margin: 6px 0; }
+.details-block p { margin: 8px 0; }
