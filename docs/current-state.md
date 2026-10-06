@@ -1,6 +1,6 @@
 # AI BA/PO Playbook - current state
 
-Last updated: 2026-09-15.
+Last updated: 2026-10-06.
 
 ## Public surface
 
@@ -46,6 +46,10 @@ The chapter is reachable from inside the product, not only from the sidebar: Sta
 Skills is the only non-route chapter that can be marked done. It has its own primary action in the reader footer, gets a tick in the sidebar, and never changes the seven-chapter Case 1 counter. On the Skills chapter the link into the undelivered Agentic BA chapter is demoted to a ghost button.
 
 Voice, video, and PDF are supported as an optional Codex transcription or text-extraction step before Case 1. The route itself starts from meeting notes, an existing transcript, or extracted text. The Case 1 scorecard builds a personal baseline through an AI interview; the sourced `~17.5h -> ~5.75h` result is visually and verbally separated as evidence from the broader workflow, not a target for Case 1.
+
+Route prompts (2026-10-06) work in both modes: an agent inside the project folder reads the file path the user names and saves to `artifacts/<type>/YYYY-MM-DD-short-name.md`; a browser chat gets pasted text. The PRD and stories prompts stop after the draft and tell the user to run the source review gate separately (fresh chat or `ba-source-review-gate`), because a first-user run showed the agent silently self-reviewing when the gate prompt was not in the folder. The starter init prompt copies the canonical `downloads/formats.md` and leaves context.md placeholders unfilled instead of inventing flows. Start Here installs agents with the official one-command installers, not npm. In the full init download, tooling (Step 5) is opt-in and defaults to skipped on a first project.
+
+The Score Case 1 table lists all five stages of post 197 so the rows add up to the ~17.5h -> ~5.75h total; the first and third stages are labelled "requirements document".
 
 The measured time-saving claim stays inside Score Case 1, where it is sourced and framed as one tuned workflow: `~17.5h -> ~5.75h (~67%)`, sourced to `https://t.me/psyreq/197`. Do not turn it into a general guarantee on the cover.
 

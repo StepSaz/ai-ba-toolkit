@@ -15,7 +15,9 @@ Rules:
 - Keep implementation details out.
 - Keep the slice short enough for a product owner and BA to review in one pass.
 
-**After generating the PRD draft:** run the source review gate prompt before moving to user stories. Validate the PRD against the structured notes and source material. Fix findings, then proceed.
+**Where it goes:** agent in the project folder - read the files I name below and save the draft to `artifacts/prd/` as `YYYY-MM-DD-short-name.md`. Browser chat - I paste the structured notes below; return the draft so I can save it.
+
+**When the draft is ready:** stop and remind me to run the source review gate prompt before moving to user stories. Do not review your own draft in this pass: the gate runs separately, in a fresh chat or with the `ba-source-review-gate` skill.
 
 Output format:
 
@@ -34,7 +36,7 @@ Output format:
     - Link important PRD statements back to facts, decisions, or assumptions from the structured notes.
 
 ===== PASTE STRUCTURED NOTES BELOW =====
-<paste structured notes here>
+<agent: the file path in artifacts/structured-notes/ - chat: paste the structured notes here>
 
 ---
 Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)

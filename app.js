@@ -26,7 +26,7 @@ const STATUS = {
 const UI = {
   en: {
     coverBadge: "Early Access · v0.3",
-    coverUpdated: "Updated Jul 2026",
+    coverUpdated: "Updated Oct 2026",
     coverTitle: "AI BA/PO Playbook",
     coverLead: "Stop starting every AI chat with a recap of \"what happened in the last episode\". Time to set up a workflow!",
     coverStart: "Start Playbook",
@@ -69,7 +69,7 @@ const UI = {
   },
   ru: {
     coverBadge: "Ранний доступ · v0.3",
-    coverUpdated: "Обновлено в июле 2026",
+    coverUpdated: "Обновлено в октябре 2026",
     coverTitle: "AI BA/PO Playbook",
     coverLead: "Хватит начинать каждый чат с ИИ с пересказа \"что было в прошлой серии\". Пора настроить воркфлоу!",
     coverStart: "Начать Playbook",
@@ -123,7 +123,7 @@ Work across tools: write BOTH AGENTS.md (Codex) and CLAUDE.md (Claude Code).
 1. Ask me four things: my role and what I produce, project name + one line, the domain, and personal (lives in GitHub) or work (local only).
 2. Create: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/, and artifacts/. For BA or PO work use artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/; for any other role name the subfolders after the written outputs I keep and show me the list first.
 3. AGENTS.md and CLAUDE.md (same content, under 40 lines): who I am; "always read context.md and formats.md first, check decisions.md before proposing"; be concise; show me a diff before editing context. For BA or PO work add: no implementation details in artifacts; no test cases in user stories; apply INVEST to every story.
-4. Pre-fill formats.md with the templates my role uses (for a non-BA role, propose them first). For BA or PO that is Structured Notes, PRD, User Story, PlantUML and Mermaid.
+4. formats.md: for BA or PO work, copy it verbatim from https://sazanavets.cc/toolkit/downloads/formats.md. If a formats.md is already in the folder, use that one; if you cannot open the link, ask me to download it into the folder. For any other role, propose the templates first. Fill context.md only with what I told you and leave the rest as placeholders: no invented scope, rules, flows, or examples.
 5. Show me the folder tree and the two entry files, then stop and wait.
 
 The full download adds the browser-chat flow, tooling, sub-agents, and MCP.`;
@@ -137,14 +137,14 @@ const INIT_PROMPT_RU = `Init-промпт (стартовый) - для Codex и
 1. Задай мне четыре вопроса: моя роль и что я произвожу, название проекта + одна строка, домен, и личный (живёт в GitHub) или рабочий (только локально).
 2. Создай: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/ и artifacts/. Для BA- или PO-работы используй artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/; для другой роли назови подпапки по письменным результатам, которые я веду, и сначала покажи список.
 3. AGENTS.md и CLAUDE.md (одинаковые, до 40 строк): кто я; «всегда сначала читай context.md и formats.md, проверяй decisions.md перед предложениями»; коротко; показывай дифф перед правкой контекста. Для BA- или PO-работы добавь: никаких деталей реализации в артефактах, никаких тест-кейсов в user stories, применяй INVEST к каждой story.
-4. Заполни formats.md шаблонами под мою роль (для другой роли сначала предложи их). Для BA или PO это Structured Notes, PRD, User Story, PlantUML и Mermaid.
+4. formats.md: для BA- или PO-работы скопируй его один в один с https://sazanavets.cc/toolkit/downloads/formats.md. Если formats.md уже лежит в папке, бери его; если ссылка не открывается, попроси меня скачать файл в папку. Для другой роли сначала предложи шаблоны. В context.md пиши только то, что я сказал, остальное оставь плейсхолдерами: никаких придуманных scope, правил, флоу или примеров.
 5. Покажи дерево папок и два входных файла, затем остановись и жди.
 
 Полный файл ниже добавляет вариант с браузерным чатом, тулинг, саб-агентов и MCP.`;
 
 const NOTES_PROMPT_EN = `Read context.md, decisions.md, and formats.md before you start.
 
-I'm pasting raw meeting notes or a transcript below. Convert them into structured notes.
+I'm giving you raw meeting notes or a transcript. Convert them into structured notes.
 - Use only the source material and reusable project context.
 - Do not invent answers, names, dates, metrics, or decisions.
 - Preserve contradictions instead of resolving them silently.
@@ -154,14 +154,16 @@ I'm pasting raw meeting notes or a transcript below. Convert them into structure
 Output sections:
 Facts from source; Decisions; Assumptions; Contradictions; Open questions; Risks; Scope candidates; Candidate requirements; Suggested decisions.md updates.
 
+Agent in the project folder: read the file I name below and save the result to artifacts/structured-notes/ as YYYY-MM-DD-short-name.md. Browser chat: I paste the notes below; return the result so I can save it.
+
 Human checkpoint before Step 2: after reviewing the output, stop. Read Contradictions and Open questions. Discuss unresolved items or mark them explicitly open. Update decisions.md. Then run the PRD prompt.
 
 ===== PASTE MEETING NOTES OR TRANSCRIPT BELOW =====
-<paste your notes or transcript here>`;
+<agent: the file path, e.g. notes/2026-10-06-kickoff.md - chat: paste the notes here>`;
 
 const NOTES_PROMPT_RU = `Сначала прочитай context.md, decisions.md и formats.md.
 
-Ниже я вставлю сырые заметки со встречи или транскрипт. Преврати их в структурированные заметки.
+Даю тебе сырые заметки со встречи или транскрипт. Преврати их в структурированные заметки.
 - Используй только исходник и переиспользуемый контекст проекта.
 - Не выдумывай ответы, имена, даты, метрики или решения.
 - Сохраняй противоречия, а не решай их молча.
@@ -171,10 +173,12 @@ const NOTES_PROMPT_RU = `Сначала прочитай context.md, decisions.m
 Разделы выхода:
 Факты из источника; Решения; Допущения; Противоречия; Открытые вопросы; Риски; Кандидаты в scope; Кандидаты в требования; Предложения для decisions.md.
 
+Агент в папке проекта: прочитай файл, который я назову ниже, и сохрани результат в artifacts/structured-notes/ как ГГГГ-ММ-ДД-короткое-имя.md. Браузерный чат: заметки я вставлю ниже, верни результат, я сохраню сам.
+
 Чекпоинт человека перед шагом 2: посмотрел результат - остановись. Прочитай Противоречия и Открытые вопросы. Проговори нерешённое или явно пометь «остаётся открытым». Обнови decisions.md. Потом запускай промпт PRD.
 
 ===== ВСТАВЬ СЫРЫЕ ЗАМЕТКИ ИЛИ ТРАНСКРИПТ НИЖЕ =====
-<вставь сюда свои заметки или транскрипт>`;
+<агент: путь к файлу, например notes/2026-10-06-kickoff.md - чат: вставь сюда заметки>`;
 
 const PRD_PROMPT_EN = `Read context.md, decisions.md, formats.md, and the structured notes.
 
@@ -187,10 +191,12 @@ Create a compact PRD draft for the smallest useful product increment.
 Output sections:
 Product overview; Target users; Problem; Key value; MVP scope; Out of scope; Feature requirements; Non-functional requirements; Dependencies; Success metrics; Open questions before build; Traceability notes.
 
-After generating the PRD draft, run the source review gate prompt before moving to user stories. Validate the PRD against the structured notes and source material, fix findings, then proceed.
+Agent in the project folder: read the files I name below and save the draft to artifacts/prd/ as YYYY-MM-DD-short-name.md. Browser chat: I paste the structured notes below; return the draft so I can save it.
+
+When the draft is ready, stop and remind me to run the source review gate prompt before moving to user stories. Do not review your own draft in this pass: the gate runs separately, in a fresh chat or with the ba-source-review-gate skill.
 
 ===== PASTE STRUCTURED NOTES BELOW =====
-<paste structured notes here>`;
+<agent: the file path in artifacts/structured-notes/ - chat: paste the structured notes here>`;
 
 const PRD_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md и структурированные заметки.
 
@@ -203,10 +209,12 @@ const PRD_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md и 
 Разделы выхода:
 Обзор продукта; Целевые пользователи; Проблема; Ключевая ценность; MVP scope; Вне scope; Функциональные требования; Нефункциональные требования; Зависимости; Метрики успеха; Открытые вопросы до разработки; Traceability notes.
 
-После генерации PRD draft запусти source review gate перед переходом к user stories. Проверь PRD против структурированных заметок и исходников, исправь находки, затем продолжай.
+Агент в папке проекта: прочитай файлы, которые я назову ниже, и сохрани черновик в artifacts/prd/ как ГГГГ-ММ-ДД-короткое-имя.md. Браузерный чат: структурированные заметки я вставлю ниже, верни черновик, я сохраню сам.
+
+Когда черновик готов, остановись и напомни мне: запусти source review gate перед переходом к user stories. Свой черновик в этом же проходе не ревьюй: гейт идёт отдельно, в новом чате или скиллом ba-source-review-gate.
 
 ===== ВСТАВЬ СТРУКТУРИРОВАННЫЕ ЗАМЕТКИ НИЖЕ =====
-<вставь структурированные заметки сюда>`;
+<агент: путь к файлу в artifacts/structured-notes/ - чат: вставь сюда структурированные заметки>`;
 
 const STORIES_PROMPT_EN = `Read context.md, decisions.md, formats.md, the PRD draft, and the structured notes.
 
@@ -217,13 +225,15 @@ Create 3-5 user stories for the MVP flow.
 - Mark dependencies and open questions explicitly.
 - Run an INVEST self-review after the stories.
 
-After generating the stories, run the source review gate prompt before the BA final pass.
+Agent in the project folder: read the files I name below and save the stories to artifacts/user-stories/ as YYYY-MM-DD-short-name.md. Browser chat: I paste the PRD draft and structured notes below; return the stories so I can save them.
+
+When the stories are ready, stop and remind me to run the source review gate prompt before the BA final pass. Do not review your own stories in this pass: the gate runs separately, in a fresh chat or with the ba-source-review-gate skill.
 
 ===== PASTE PRD DRAFT BELOW =====
-<paste PRD draft here>
+<agent: the file path in artifacts/prd/ - chat: paste the reviewed PRD draft here>
 
 ===== PASTE STRUCTURED NOTES BELOW =====
-<paste structured notes here>`;
+<agent: the file path in artifacts/structured-notes/ - chat: paste the structured notes here>`;
 
 const STORIES_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md, PRD draft и структурированные заметки.
 
@@ -234,13 +244,15 @@ const STORIES_PROMPT_RU = `Прочитай context.md, decisions.md, formats.md
 - Явно помечай зависимости и открытые вопросы.
 - После stories сделай INVEST self-review.
 
-После генерации stories запусти source review gate перед финальным проходом BA.
+Агент в папке проекта: прочитай файлы, которые я назову ниже, и сохрани stories в artifacts/user-stories/ как ГГГГ-ММ-ДД-короткое-имя.md. Браузерный чат: PRD draft и структурированные заметки я вставлю ниже, верни stories, я сохраню сам.
+
+Когда stories готовы, остановись и напомни мне: запусти source review gate перед финальным проходом BA. Свои stories в этом же проходе не ревьюй: гейт идёт отдельно, в новом чате или скиллом ba-source-review-gate.
 
 ===== ВСТАВЬ PRD DRAFT НИЖЕ =====
-<вставь PRD draft сюда>
+<агент: путь к файлу в artifacts/prd/ - чат: вставь сюда отревьюенный PRD draft>
 
 ===== ВСТАВЬ СТРУКТУРИРОВАННЫЕ ЗАМЕТКИ НИЖЕ =====
-<вставь структурированные заметки сюда>`;
+<агент: путь к файлу в artifacts/structured-notes/ - чат: вставь сюда структурированные заметки>`;
 
 const REVIEW_GATE_EN = `Read context.md, decisions.md, formats.md, the source material, and the draft artifact.
 
@@ -250,11 +262,13 @@ Find: unsupported claims; ambiguous wording; unmarked assumptions; hallucination
 
 Then produce: Review findings by Critical / Important / Minor; Required changes; Revised artifact; Ready for BA final pass: yes/no.
 
+Agent in the project folder: read the files I name below, show me the findings first, and overwrite the draft with the revised version only after I approve. Browser chat: I paste both texts below.
+
 ===== PASTE SOURCE MATERIAL BELOW =====
-<paste source notes, structured notes, or PRD draft here>
+<agent: file paths, e.g. notes/ and artifacts/structured-notes/ - chat: paste the source notes, structured notes, or PRD draft here>
 
 ===== PASTE DRAFT ARTIFACT BELOW =====
-<paste draft artifact here>`;
+<agent: the draft file path - chat: paste the draft artifact here>`;
 
 const REVIEW_GATE_RU = `Прочитай context.md, decisions.md, formats.md, исходные материалы и черновой артефакт.
 
@@ -264,11 +278,13 @@ const REVIEW_GATE_RU = `Прочитай context.md, decisions.md, formats.md, �
 
 Затем выдай: находки ревью по Critical / Important / Minor; обязательные правки; исправленный артефакт; готово к финальному проходу BA: да/нет.
 
+Агент в папке проекта: прочитай файлы, которые я назову ниже, сначала покажи находки и перезаписывай черновик исправленной версией только после моего ок. Браузерный чат: оба текста я вставлю ниже.
+
 ===== ВСТАВЬ ИСХОДНЫЕ МАТЕРИАЛЫ НИЖЕ =====
-<вставь исходные заметки, структурированные заметки или PRD draft>
+<агент: пути к файлам, например notes/ и artifacts/structured-notes/ - чат: вставь исходные заметки, структурированные заметки или PRD draft>
 
 ===== ВСТАВЬ ЧЕРНОВОЙ АРТЕФАКТ НИЖЕ =====
-<вставь черновой артефакт>`;
+<агент: путь к файлу черновика - чат: вставь черновой артефакт>`;
 
 const SKILL_CREATOR_PROMPT_EN = `Help me turn a repeated BA workflow into one focused agent skill.
 
@@ -376,7 +392,7 @@ const chapters = {
           "<strong>Review gate</strong> - a separate pass where you ask the AI to check its own draft against the source and list what it made up.",
           "<strong>Agent skill</strong> - a saved instruction file, so you stop re-typing the same prompt."
         ] },
-        { t: "note", h: "Before you start:", html: "Three things. <strong>A capable model</strong> - a paid Claude or OpenAI plan, or API credits; Gemini in browser and Perplexity in browser are optional for second opinions and research. <strong>An agent that reads a project folder</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> or <a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> in a terminal (<code>npm i -g @openai/codex</code> or <code>npm i -g @anthropic-ai/claude-code</code>). <strong>An empty project folder</strong> - GitHub is optional but lets you switch between the two agents without losing context. No terminal? Run the route in a browser chat: create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session." },
+        { t: "note", h: "Before you start:", html: "Three things. <strong>A capable model</strong> - a paid Claude or OpenAI plan, or API credits; Gemini in browser and Perplexity in browser are optional for second opinions and research. <strong>An agent that reads a project folder</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> or <a href=\"https://code.claude.com/docs/en/setup\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> in a terminal. Each installs with one command and needs nothing else. macOS: <code>curl -fsSL https://claude.ai/install.sh | bash</code> for Claude Code, <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code> for Codex. Windows, in PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> or <code>powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"</code>. Install commands change, so if one fails, take the current one from the page behind the agent's name. <strong>An empty project folder</strong> - GitHub is optional but lets you switch between the two agents without losing context. No terminal? Run the route in a browser chat: create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session." },
         { t: "note", h: "Tip:", html: "Open this playbook on half your screen and Codex or Claude Code on the other half, then work the route step by step." },
         { t: "h", html: "The Case 1 route" },
         { t: "steps", items: [
@@ -448,7 +464,6 @@ const chapters = {
           "BA artifact or next action"
         ] },
         { t: "note", h: "Optional input preparation:", html: "Codex can transcribe voice/video and extract text from PDFs. Treat that as a separate step before the route: Case 1 starts when meeting notes, a transcript, or extracted text is ready in notes/." },
-        { t: "p", html: "The unlock is treating text as the interface: once your standards live in Markdown files, even a bot built next to that folder inherits your voice and rules for free." },
         { t: "lab", title: "Guided lab", eyebrow: "Raw input only", intro: "Use the refund demo if you do not have your own notes yet. This chapter only prepares source material; the next chapters show the structured notes, PRD draft, and stories in detail. The demo notes are in Russian with embedded English terms - the same mix that shows up in real product capture.", steps: [
           { label: "Raw input", h: "Start with ugly notes", body: "Support: ~200 refund tickets/week.\nProduct: MVP should cover self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Do not clean this up yet. Put the notes into notes/ as source material, then move to the structured notes chapter.", file: "demo-meeting-notes.md" }
         ] },
@@ -522,10 +537,12 @@ const chapters = {
           "PRD Draft → Source Review Gate → User Stories (step 3)"
         ] },
         { t: "flow", items: [
+          { name: "Meeting notes → requirements document", time: "~4h → 1.5h" },
           { name: "Research for features", time: "~3h → 45m" },
+          { name: "Requirements document + research → PRD", time: "~4h → 1.5h" },
           { name: "PRD → Use Cases", time: "~2.5h → 1h" },
           { name: "PRD + Use Cases → User Stories", time: "~4h → 1h" }
-        ], total: "Measured result on the full tuned workflow from the source post, including discovery/context work beyond this v0.3 slice: ~17.5 hours → ~5.75 hours (~67% saved)" },
+        ], total: "Five stages from the source post, a broader workflow than this v0.3 slice. Total: ~17.5 hours → ~5.75 hours (~67% saved)" },
         { t: "p", html: "Source: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">post 197 - from kick-off to user stories in a day</a>. Measured on one tuned workflow, not a guarantee. Your numbers will differ depending on domain, context quality, and review depth." },
         { t: "note", h: "Warnings:", html: "The time moves to review, not away. Cognitive load goes <em>up</em> - you are constantly checking the AI, framing prompts, and deciding. And context quality decides output quality: garbage in, garbage out. See <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">post 156 on writing good prompts</a>." }
       ]
@@ -626,7 +643,7 @@ const chapters = {
           { href: "https://t.me/stepan_builds", label: "Telegram - @stepan_builds", note: "report an issue or broken link" },
           { href: "https://sazanavets.cc/", label: "Portfolio & services" }
         ] },
-        { t: "note", h: "Changelog:", html: "Jul 2026 - Early Access v0.3: added the <a href=\"#skills\">Skills chapter</a>, the next level after Case 1 - how a repeated BA workflow becomes your own agent skill, with a walkthrough of <code>ba-structured-notes</code> and a drafting prompt. Jul 2026 - Early Access v0.2: added the Case 1 Skills Pack and split the guided lab across the route. Jun 2026 - Alpha v0.1: Case 1 as sequential chapters, five-check scorecard, verified downloads." }
+        { t: "note", h: "Changelog:", html: "Oct 2026 - Early Access v0.3 fixes: the route prompts now work both in an agent inside the project folder and in a browser chat, and say where to save each result; the source review gate runs as its own pass instead of the drafting model checking itself; the init prompt copies the canonical formats.md; one-command installers replace npm. Jul 2026 - Early Access v0.3: added the <a href=\"#skills\">Skills chapter</a>, the next level after Case 1 - how a repeated BA workflow becomes your own agent skill, with a walkthrough of <code>ba-structured-notes</code> and a drafting prompt. Jul 2026 - Early Access v0.2: added the Case 1 Skills Pack and split the guided lab across the route. Jun 2026 - Alpha v0.1: Case 1 as sequential chapters, five-check scorecard, verified downloads." }
       ]
     }
   },
@@ -649,7 +666,7 @@ const chapters = {
           "<strong>Review gate</strong> - отдельный проход, где ты просишь AI проверить собственный черновик по источнику и выписать, что он выдумал.",
           "<strong>Agent skill</strong> - сохранённый файл с инструкцией, чтобы не набивать один и тот же промпт заново."
         ] },
-        { t: "note", h: "Перед стартом:", html: "Нужны три вещи. <strong>Доступ к сильной модели</strong> - платный план Claude или OpenAI, либо кредиты API; Gemini in browser и Perplexity in browser - опционально, для второго мнения и ресёрча. <strong>Агент, который читает папку проекта</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> или <a href=\"https://github.com/anthropics/claude-code\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> в терминале (<code>npm i -g @openai/codex</code> или <code>npm i -g @anthropic-ai/claude-code</code>). <strong>Пустая папка под проект</strong> - GitHub опционален, но позволяет переключаться между агентами без потери контекста. Нет терминала? Пройди маршрут в браузерном чате: создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии." },
+        { t: "note", h: "Перед стартом:", html: "Нужны три вещи. <strong>Доступ к сильной модели</strong> - платный план Claude или OpenAI, либо кредиты API; Gemini in browser и Perplexity in browser - опционально, для второго мнения и ресёрча. <strong>Агент, который читает папку проекта</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> или <a href=\"https://code.claude.com/docs/en/setup\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> в терминале. Ставится одной командой, больше ничего не нужно. macOS: <code>curl -fsSL https://claude.ai/install.sh | bash</code> для Claude Code, <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code> для Codex. Windows, в PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> или <code>powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"</code>. Команды установки меняются: если какая-то не сработала, бери актуальную на странице по ссылке на имени агента. <strong>Пустая папка под проект</strong> - GitHub опционален, но позволяет переключаться между агентами без потери контекста. Нет терминала? Пройди маршрут в браузерном чате: создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии." },
         { t: "note", h: "Совет:", html: "Открой этот плейбук на половину экрана, а Codex или Claude Code - на вторую, и иди по шагам маршрута." },
         { t: "h", html: "Маршрут Кейса 1" },
         { t: "steps", items: [
@@ -721,7 +738,6 @@ const chapters = {
           "BA-артефакт или следующее действие"
         ] },
         { t: "note", h: "Опциональная подготовка входа:", html: "Codex умеет транскрибировать voice/video и извлекать текст из PDF. Считай это отдельным шагом перед маршрутом: Кейс 1 начинается, когда заметки встречи, транскрипт или извлечённый текст уже лежат в notes/." },
-        { t: "p", html: "Фишка в том, чтобы относиться к тексту как к интерфейсу: когда твои стандарты лежат в Markdown-файлах, даже бот рядом с этой папкой бесплатно наследует твой голос и правила." },
         { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Только сырой вход", intro: "Используй refund demo, если своих заметок пока нет. Эта глава только готовит исходник; structured notes, PRD draft и stories подробно идут в следующих главах. Demo notes идут на русском с вкраплениями рабочего английского - такая смесь часто появляется в реальном product capture.", steps: [
           { label: "Raw input", h: "Начни с грязных заметок", body: "Support: ~200 refund tickets/week.\nProduct: MVP должен покрыть self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Пока не приглаживай текст. Положи заметки в notes/ как source material, затем переходи к главе про structured notes.", file: "demo-meeting-notes.md" }
         ] },
@@ -795,10 +811,12 @@ const chapters = {
           "PRD Draft → Source Review Gate → User Stories (step 3)"
         ] },
         { t: "flow", items: [
+          { name: "Заметки встречи → документ требований", time: "~4ч → 1.5ч" },
           { name: "Research для фич", time: "~3ч → 45м" },
+          { name: "Документ требований + research → PRD", time: "~4ч → 1.5ч" },
           { name: "PRD → Use Cases", time: "~2.5ч → 1ч" },
           { name: "PRD + Use Cases → User Stories", time: "~4ч → 1ч" }
-        ], total: "Измеренный результат на полном настроенном воркфлоу из исходного поста, включая discovery/context work за пределами среза v0.3: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
+        ], total: "Пять этапов из исходного поста - это шире, чем срез v0.3. Итого: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
         { t: "p", html: "Источник: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">пост 197 - от kick-off до user stories за день</a>. Измеренный результат на одном настроенном воркфлоу, не гарантия. Ваши цифры будут отличаться в зависимости от домена, качества контекста и глубины ревью." },
         { t: "note", h: "Предупреждения:", html: "Время уходит в ревью, а не исчезает. Когнитивная нагрузка <em>растёт</em> - ты постоянно проверяешь за AI, формулируешь промпты и принимаешь решения. И качество контекста решает качество результата: garbage in, garbage out. См. <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">пост 156 про хорошие промпты</a>." }
       ]
@@ -899,7 +917,7 @@ const chapters = {
           { href: "https://t.me/stepan_builds", label: "Telegram - @stepan_builds", note: "сообщить о проблеме или битой ссылке" },
           { href: "https://sazanavets.cc/", label: "Портфолио и услуги" }
         ] },
-        { t: "note", h: "Changelog:", html: "Июль 2026 - Ранний доступ v0.3: добавлена <a href=\"#skills\">глава Skills</a>, следующий уровень после Кейса 1 - как повторяющийся BA-воркфлоу становится твоим agent skill, с разбором <code>ba-structured-notes</code> и промптом для черновика. Июль 2026 - Ранний доступ v0.2: добавлен Skills Pack для Кейса 1, guided lab разнесена по маршруту. Июнь 2026 - Альфа v0.1: Кейс 1 как последовательные главы, скоркарта из пяти проверок, проверенные загрузки." }
+        { t: "note", h: "Changelog:", html: "Октябрь 2026 - правки Раннего доступа v0.3: промпты маршрута работают и в агенте внутри папки проекта, и в браузерном чате, и говорят, куда сохранять результат; source review gate идёт отдельным проходом, а не самопроверкой той же модели; init-промпт копирует канонический formats.md; вместо npm - установка одной командой. Июль 2026 - Ранний доступ v0.3: добавлена <a href=\"#skills\">глава Skills</a>, следующий уровень после Кейса 1 - как повторяющийся BA-воркфлоу становится твоим agent skill, с разбором <code>ba-structured-notes</code> и промптом для черновика. Июль 2026 - Ранний доступ v0.2: добавлен Skills Pack для Кейса 1, guided lab разнесена по маршруту. Июнь 2026 - Альфа v0.1: Кейс 1 как последовательные главы, скоркарта из пяти проверок, проверенные загрузки." }
       ]
     }
   }

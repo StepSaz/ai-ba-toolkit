@@ -11,7 +11,7 @@
   --ice: #9ee7ff;
   --display: "Unbounded", sans-serif;
   --body: "IBM Plex Sans", sans-serif;
-  --mono: "Space Mono", monospace;
+  --mono: "Space Mono", "IBM Plex Mono", monospace;
   --sidebar-w: 312px;
 }
 

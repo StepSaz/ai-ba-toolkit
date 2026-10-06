@@ -31,7 +31,7 @@ No plugins, no CLI commands. You are the agent for file management.
 
 **Track B - Folder agent (Codex, Claude Code, or any agent with folder access)**
 
-Paste everything below the `---` separator into your agent in an empty project folder. The agent detects the environment and sets everything up automatically.
+Paste everything from "You are about to initialize" down to "That's the whole setup" into your agent in an empty project folder. The agent detects the environment and sets everything up automatically.
 
 ---
 
@@ -82,7 +82,7 @@ In the current directory, create this layout. For a non-BA role, swap the `artif
 
 ## Step 4 - Fill each file
 
-Generate the contents of each file based on what I told you in Step 2. Use the specifications below.
+Generate the contents of each file based on what I told you in Step 2. Use the specifications below. Write only what I told you and leave the rest as placeholders: do not invent scope, rules, flows, stakeholders, or example content about my project.
 
 ### AGENTS.md and CLAUDE.md
 
@@ -303,9 +303,9 @@ Author: [Stepan Sazanavets](https://sazanavets.cc/)
 More practical AI for BA/PO: [@psyreq](https://t.me/psyreq)
 ````
 
-## Step 5 - Install tooling
+## Step 5 - Optional tooling (ask first)
 
-Based on what you detected in Step 1, walk me through the items below. For each one: first check what's already there, then propose the exact commands or file contents, wait for my confirmation, then do it.
+Before anything in this step, ask me whether I want to set up tooling now. On a first project the default answer is no: skip to Step 6 and offer this step again after a few working sessions. If I say yes, then based on what you detected in Step 1, walk me through the items below. For each one: first check what's already there, then propose the exact commands or file contents, wait for my confirmation, then do it.
 
 **If you are Claude Code:**
 
@@ -375,7 +375,7 @@ Codex supports MCP. Offer the same shortlist as the Claude Code section (Notion,
 
 ### 5e. Model defaults
 
-For opening shots default to `gpt-5.5` on `exhigh` reasoning in fast mode. For polishing and bulk editing, drop to a cheaper tier. Mention this in your final summary.
+For opening shots default to `gpt-5.5` on `xhigh` reasoning in fast mode. For polishing and bulk editing, drop to a cheaper tier. Mention this in your final summary.
 
 **If you are something else:** report what you are and what equivalents are available (plugin manager? skill packs? sub-agent support? MCP?), then ask how to proceed before doing anything.
 

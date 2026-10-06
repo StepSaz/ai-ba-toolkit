@@ -29,11 +29,13 @@ Then produce:
 - `Revised artifact` using only the findings above.
 - `Ready for BA final pass: yes/no` with a short reason.
 
+Agent in the project folder: read the files I name below, show me the findings first, and overwrite the draft with the revised version only after I approve. Browser chat: I paste both texts below.
+
 ===== PASTE SOURCE MATERIAL BELOW =====
-<paste source notes, structured notes, or PRD draft here>
+<agent: file paths, e.g. notes/ and artifacts/structured-notes/ - chat: paste the source notes, structured notes, or PRD draft here>
 
 ===== PASTE DRAFT ARTIFACT BELOW =====
-<paste draft artifact here>
+<agent: the draft file path - chat: paste the draft artifact here>
 
 ---
 Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)

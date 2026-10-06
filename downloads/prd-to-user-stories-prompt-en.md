@@ -18,7 +18,9 @@ Rules:
 - Mark dependencies and open questions explicitly.
 - Run an INVEST self-review after the stories.
 
-**After generating the stories:** run the source review gate prompt before the BA final pass. Validate the stories against the reviewed PRD draft. Fix findings, then make the BA final pass.
+**Where it goes:** agent in the project folder - read the files I name below and save the stories to `artifacts/user-stories/` as `YYYY-MM-DD-short-name.md`. Browser chat - I paste the PRD draft and structured notes below; return the stories so I can save them.
+
+**When the stories are ready:** stop and remind me to run the source review gate prompt before the BA final pass. Do not review your own stories in this pass: the gate runs separately, in a fresh chat or with the `ba-source-review-gate` skill.
 
 Output format:
 
@@ -28,10 +30,10 @@ Output format:
 4. `INVEST self-review`
 
 ===== PASTE PRD DRAFT BELOW =====
-<paste PRD draft here>
+<agent: the file path in artifacts/prd/ - chat: paste the reviewed PRD draft here>
 
 ===== PASTE STRUCTURED NOTES BELOW =====
-<paste structured notes here>
+<agent: the file path in artifacts/structured-notes/ - chat: paste the structured notes here>
 
 ---
 Canonical source: [AI BA/PO Playbook](https://sazanavets.cc/toolkit/)

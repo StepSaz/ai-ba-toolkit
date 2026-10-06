@@ -284,7 +284,7 @@ const checks = [
   ["the slashless toolkit URL normalizes to the canonical path", normalizedToolkitUrl("/toolkit", "?source=qa", "#start-here") === "/toolkit/?source=qa#start-here" && normalizedToolkitUrl("/toolkit/") === null && html.indexOf(firstHeadScript) < html.indexOf('<link rel="stylesheet" href="styles.css">')],
   ["reader exposes an Early Access feedback hook", html.includes("sidebar-feedback") && js.includes("Early Access - report an issue") && js.includes("Ранний доступ - сообщить о проблеме")],
   ["issue reports point to the dedicated Telegram contact", html.includes('sidebar-feedback" href="https://t.me/stepan_builds"') && js.includes("@stepan_builds") && js.includes("сообщить о проблеме") && (js.match(/https:\/\/t\.me\/stepan_builds/g) || []).length >= 4],
-  ["Start Here lists prerequisites and install paths", js.includes("Before you start") && js.includes("Перед стартом") && js.includes("@anthropic-ai/claude-code") && js.includes("@openai/codex")],
+  ["Start Here lists prerequisites and install paths", js.includes("Before you start") && js.includes("Перед стартом") && js.includes("claude.ai/install.sh") && js.includes("chatgpt.com/codex/install.sh") && !js.includes("npm i -g")],
   ["Start Here suggests the split-screen working setup", js.includes("half your screen") && js.includes("половину экрана")],
   ["Start Here is framed as Case 1", js.includes("Case 1") && js.includes("Кейс 1") && js.includes("first complete route") && js.includes("первый законченный маршрут")],
   ["Case 1 is split into sequential chapters", [
