@@ -10,6 +10,7 @@ Last updated: 2026-10-06.
 - Both `/toolkit` and `/toolkit/` are supported. A head script normalizes `/toolkit` to `/toolkit/` before the Playbook renders; the canonical tag also points to `/toolkit/`.
 - Direct custom domain `toolkit.sazanavets.cc` is configured in Netlify, but is not considered production-ready until DNS resolves publicly. Current launch URL remains `https://sazanavets.cc/toolkit/`.
 - The approved Warsaw pixel-art cover image remains unchanged: `assets/hero-warsaw-office.png`.
+- Default language is Russian (2026-10-06): a first visit opens RU regardless of browser language; a reader's EN/RU choice is remembered in localStorage. Page meta and the social preview stay English.
 - Social preview uses the lightweight `1200x630` JPEG: `assets/og-ai-ba-playbook.jpg`.
 
 ## Git and deployment

@@ -678,7 +678,7 @@ const chapters = {
           { h: "Оцени Кейс 1", b: "Прогони пять проверок по результату и реши: оставить воркфлоу, поменять или отказаться. <a href=\"#check-output\">Глава 7.</a>" }
         ] },
         { t: "note", h: "Почему это не слепое доверие AI:", html: "AI с первого раза истину не пишет. Он делает черновик, а потом отдельный проход - review gate - сверяет его с исходными заметками и выписывает неоднозначности, непомеченные допущения, неподтверждённые утверждения, галлюцинации, противоречия и расползание скоупа. Ты принимаешь финальное решение по короткому списку, а не вычитываешь всё вслепую." },
-        { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг теперь есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в Codex или Claude Code, и агент запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills. Скиллы для тебя новое? <a href=\"#skills\">Глава Skills</a> объясняет, что это и как собрать свой - это не глава Agentic BA, она остаётся to be delivered." },
+        { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в Codex или Claude Code, и агент запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills. Скиллы для тебя новое? <a href=\"#skills\">Глава Skills</a> объясняет, что это и как собрать свой - это не глава Agentic BA, она остаётся to be delivered." },
         { t: "note", h: "Откуда заходишь:", html: "AI в проект ещё не заведён? Начинай с <a href=\"#workspace\">Главы 2</a> - маршрут собирает папку и файлы контекста из пустой директории. Есть проект, который AI уже знает? Пропускай настройку, подкладывай свежие заметки и иди по тому же маршруту до stories. PRD уже написан другим способом? Вставляй его как исходник и сразу иди на review gate и stories - маршрут просто стартует позже. Одна оговорка: у принесённого извне PRD нет следа к первичным заметкам, поэтому гейт проверяет его скорее на консистентность и INVEST, чем на верность источнику." },
         { t: "note", html: "<a href=\"#skills\">Skills</a> - следующий уровень после Кейса 1, а не шаг маршрута. Реальные кейсы и Ресурсы тоже не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
       ]
@@ -739,7 +739,7 @@ const chapters = {
         ] },
         { t: "note", h: "Опциональная подготовка входа:", html: "Codex умеет транскрибировать voice/video и извлекать текст из PDF. Считай это отдельным шагом перед маршрутом: Кейс 1 начинается, когда заметки встречи, транскрипт или извлечённый текст уже лежат в notes/." },
         { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Только сырой вход", intro: "Используй refund demo, если своих заметок пока нет. Эта глава только готовит исходник; structured notes, PRD draft и stories подробно идут в следующих главах. Demo notes идут на русском с вкраплениями рабочего английского - такая смесь часто появляется в реальном product capture.", steps: [
-          { label: "Raw input", h: "Начни с грязных заметок", body: "Support: ~200 refund tickets/week.\nProduct: MVP должен покрыть self-service refund requests.\nFinance: refunds above an unspecified threshold need approval.\nPolicy risk: refund eligibility window exists, but legal must confirm it.", check: "Пока не приглаживай текст. Положи заметки в notes/ как source material, затем переходи к главе про structured notes.", file: "demo-meeting-notes.md" }
+          { label: "Сырой вход", h: "Начни с грязных заметок", body: "Саппорт: ~200 тикетов на возвраты в неделю.\nПродукт: MVP должен покрыть самостоятельный запрос на возврат.\nФинансы: возвраты выше пока не названного порога требуют аппрува.\nРиск по правилам: окно возврата есть, но legal должен подтвердить его.", check: "Пока не приглаживай текст. Положи заметки в notes/ как исходник, затем переходи к главе про structured notes.", file: "demo-meeting-notes.md" }
         ] },
         { t: "cards", items: [
           { tag: "DEMO", h: "Контекст кейса", b: "Минимальный context pack для вымышленного self-service refund кейса.", foot: "<a class=\"download-link\" href=\"downloads/demo-context.md\" download>Скачать .md</a>" }
@@ -753,10 +753,10 @@ const chapters = {
         { t: "note", h: "Почему сначала структурированные заметки?", html: "Сырые заметки встречи - не продуктовый артефакт. Структурированные заметки создают слой с опорой на источник: факты остаются фактами, допущения остаются допущениями, противоречия видны, а PRD draft не делает вид, что модель поняла встречу лучше, чем позволяет источник." },
         { t: "prompt", title: "Заметки встречи → Структурированные заметки", file: "meeting-notes-to-structured-notes-prompt-ru.md", body: NOTES_PROMPT_RU },
         { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Выход шага 1", intro: "Теперь запусти первый шаг воркфлоу на сырых refund notes. Этот кусок показывает форму structured notes до перехода к PRD.", steps: [
-          { label: "Step 1", h: "Сделай структурированные заметки", body: "Факт: ~200 refund tickets/week.\nРешение: self-service refund request - кандидат в MVP.\nДопущение: eligibility window нужен, но не подтверждён.\nОткрытый вопрос: финальное refund window и approval threshold до разработки.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "BA checkpoint: проверь противоречия/open questions, обнови decisions.md, потом продолжай.", file: "demo-structured-notes.md" }
+          { label: "Шаг 1", h: "Сделай структурированные заметки", body: "Факт: ~200 refund tickets/week.\nРешение: self-service refund request - кандидат в MVP.\nДопущение: eligibility window нужен, но не подтверждён.\nОткрытый вопрос: финальное refund window и approval threshold до разработки.\nSuggested decisions.md update: refund eligibility policy is unresolved.", check: "Чекпоинт BA: проверь противоречия и открытые вопросы, обнови decisions.md, потом продолжай.", file: "demo-structured-notes.md" }
         ] },
         { t: "cards", items: [
-          { tag: "STEP 1", h: "Структурированные заметки", b: "Факты, решения, допущения, противоречия, вопросы, риски и кандидаты в scope.", foot: "<a class=\"download-link\" href=\"downloads/demo-structured-notes.md\" download>Скачать .md</a>" }
+          { tag: "ШАГ 1", h: "Структурированные заметки", b: "Факты, решения, допущения, противоречия, вопросы, риски и кандидаты в scope.", foot: "<a class=\"download-link\" href=\"downloads/demo-structured-notes.md\" download>Скачать .md</a>" }
         ] }
       ]
     },
@@ -766,10 +766,10 @@ const chapters = {
         { t: "lead", html: "Используй отревьюенные структурированные заметки для компактного PRD draft. Без деталей реализации, без закрытия открытых вопросов догадками - и запусти source review gate перед переходом к user stories." },
         { t: "prompt", title: "Structured Notes → PRD draft", file: "structured-notes-to-prd-prompt-ru.md", body: PRD_PROMPT_RU },
         { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Выход шага 2", intro: "После ревью structured notes используй их как источник для компактного PRD draft. Этот кусок оставляет нерешённые policy-вопросы видимыми.", steps: [
-          { label: "Step 2", h: "Сделай PRD draft", body: "MVP scope: customer refund request + status tracking.\nOut of scope: partial refunds until policy is confirmed.\nGlobal NFR: customer status text must be clear and auditable.\nOpen question: final refund window.", check: "Source review gate after PRD: найди неподтверждённые утверждения до stories.", file: "demo-prd-draft.md" }
+          { label: "Шаг 2", h: "Сделай PRD draft", body: "MVP scope: customer refund request + status tracking.\nOut of scope: partial refunds until policy is confirmed.\nGlobal NFR: customer status text must be clear and auditable.\nOpen question: final refund window.", check: "Source review gate после PRD: найди неподтверждённые утверждения до stories.", file: "demo-prd-draft.md" }
         ] },
         { t: "cards", items: [
-          { tag: "STEP 2", h: "PRD draft", b: "Компактный продуктовый срез для MVP self-service refund.", foot: "<a class=\"download-link\" href=\"downloads/demo-prd-draft.md\" download>Скачать .md</a>" }
+          { tag: "ШАГ 2", h: "PRD draft", b: "Компактный продуктовый срез для MVP self-service refund.", foot: "<a class=\"download-link\" href=\"downloads/demo-prd-draft.md\" download>Скачать .md</a>" }
         ] },
         { t: "prompt", title: "AI-ревью (source-grounded pass)", file: "source-review-gate-prompt-ru.md", body: REVIEW_GATE_RU },
         { t: "note", h: "Запусти ревью-гейт после PRD draft:", html: "Найди неподтверждённые утверждения, неоднозначности, непомеченные допущения, галлюцинации, неразрешённые противоречия и scope creep до написания user stories. Исправь находки, потом продолжай." }
@@ -781,10 +781,10 @@ const chapters = {
         { t: "lead", html: "Преврати отревьюенный PRD draft в 3-5 user stories с Given-When-Then acceptance criteria. Ссылайся на глобальное NFR только если оно напрямую влияет на acceptance criteria этой story. Запусти source review gate после stories." },
         { t: "prompt", title: "PRD draft → User Stories", file: "prd-to-user-stories-prompt-ru.md", body: STORIES_PROMPT_RU },
         { t: "lab", title: "Тренировочная лаборатория", eyebrow: "Выход шага 3", intro: "Пиши stories только после source review gate для PRD draft. Этот кусок показывает ожидаемую форму story, а не короткий путь из сырых заметок.", steps: [
-          { label: "Step 3", h: "Сделай user stories", body: "Story: request a refund as a customer.\nAcceptance criteria: Given an eligible order, When I submit a request, Then I receive a reference.\nNFR reference: только если global PRD constraint напрямую влияет на эту story.", check: "Source review gate after stories: запусти его ещё раз перед финальным BA-проходом.", file: "demo-user-stories.md" }
+          { label: "Шаг 3", h: "Сделай user stories", body: "Story: request a refund as a customer.\nAcceptance criteria: Given an eligible order, When I submit a request, Then I receive a reference.\nNFR reference: только если global PRD constraint напрямую влияет на эту story.", check: "Source review gate после stories: запусти его ещё раз перед финальным проходом BA.", file: "demo-user-stories.md" }
         ] },
         { t: "cards", items: [
-          { tag: "STEP 3", h: "User stories", b: "Четыре MVP stories с acceptance criteria, опциональными NFR-ссылками где напрямую релевантны, зависимостями и INVEST self-review.", foot: "<a class=\"download-link\" href=\"downloads/demo-user-stories.md\" download>Скачать .md</a>" }
+          { tag: "ШАГ 3", h: "User stories", b: "Четыре MVP stories с acceptance criteria, опциональными NFR-ссылками где напрямую релевантны, зависимостями и INVEST self-review.", foot: "<a class=\"download-link\" href=\"downloads/demo-user-stories.md\" download>Скачать .md</a>" }
         ] },
         { t: "prompt", title: "AI-ревью (source-grounded pass)", file: "source-review-gate-prompt-ru.md", body: REVIEW_GATE_RU },
         { t: "note", h: "User Stories и INVEST:", html: "Шаблон User Story и чек-лист ревью INVEST (independent, negotiable, valuable, estimable, small, testable - без деталей реализации, без тест-кейсов) лежат внутри formats.md. К ним идут по полной цепочке воркфлоу, а не сразу из сырых заметок." },
@@ -817,7 +817,7 @@ const chapters = {
           { name: "PRD → Use Cases", time: "~2.5ч → 1ч" },
           { name: "PRD + Use Cases → User Stories", time: "~4ч → 1ч" }
         ], total: "Пять этапов из исходного поста - это шире, чем срез v0.3. Итого: ~17.5 часов → ~5.75 часов (экономия ~67%)" },
-        { t: "p", html: "Источник: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">пост 197 - от kick-off до user stories за день</a>. Измеренный результат на одном настроенном воркфлоу, не гарантия. Ваши цифры будут отличаться в зависимости от домена, качества контекста и глубины ревью." },
+        { t: "p", html: "Источник: <a href=\"https://t.me/psyreq/197\" target=\"_blank\" rel=\"noreferrer\">пост 197 - от kick-off до user stories за день</a>. Измеренный результат на одном настроенном воркфлоу, не гарантия. Твои цифры будут отличаться в зависимости от домена, качества контекста и глубины ревью." },
         { t: "note", h: "Предупреждения:", html: "Время уходит в ревью, а не исчезает. Когнитивная нагрузка <em>растёт</em> - ты постоянно проверяешь за AI, формулируешь промпты и принимаешь решения. И качество контекста решает качество результата: garbage in, garbage out. См. <a href=\"https://t.me/psyreq/156\" target=\"_blank\" rel=\"noreferrer\">пост 156 про хорошие промпты</a>." }
       ]
     },
@@ -851,11 +851,11 @@ const chapters = {
           { tag: "ПРИМЕР", h: "ba-structured-notes", b: "Открой полный рабочий skill из Skills Pack и сверяйся с ним по ходу walkthrough. Все элементы выше есть в файле, включая проверки валидации и trigger-тесты.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Скачать SKILL.md</a>" }
         ] },
         { t: "h", html: "Дай агенту исходные материалы" },
-        { t: "p", html: "Эти источники объясняют, как собирать skill из реальной работы, держать его сфокусированным, подгружать детали только когда они нужны и тестировать триггер. Третий материал - Опциональное погружение с деталями для Claude, поэтому конкретные лимиты и пути считай примерами одного хоста, а не универсальными правилами." },
+        { t: "p", html: "Эти источники объясняют, как собирать skill из реальной работы, держать его сфокусированным, подгружать детали только когда они нужны и тестировать триггер. Третий материал - опциональное погружение с деталями для Claude, поэтому конкретные лимиты и пути считай примерами одного хоста, а не универсальными правилами." },
         { t: "links", items: [
           { href: "https://agentskills.io/skill-creation/best-practices", label: "Agent Skills - лучшие практики создания skills", note: "основной источник" },
           { href: "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills", label: "Claude - чему научились на skills для Claude Code", note: "основной источник" },
-          { href: "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf", label: "The Complete Guide to Building Skills for Claude", note: "Опциональное погружение" }
+          { href: "https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf", label: "The Complete Guide to Building Skills for Claude", note: "опциональное погружение" }
         ] },
         { t: "note", html: "Если агент не умеет открывать ссылки, приложи файлы или вставь текст источников до проектирования skill." },
         { t: "prompt", title: "Собери черновик skill из моего реального процесса", file: "workflow-to-skill-prompt-ru.md", body: SKILL_CREATOR_PROMPT_RU },
@@ -894,7 +894,7 @@ const chapters = {
         { t: "lead", html: "Справочная глава, не шаг маршрута. Доказательство через конкретные честные примеры - включая то, что не получилось." },
         { t: "cards", items: [
           { tag: "КОНТЕКСТ", h: "Контекст - это инфраструктура", b: "Построено: сырой голос/встречи/PDF переработаны в устойчивый контекст и действия. Сработало: новый тул подхватывает проект за две минуты. Чего нет: голос/видео-инжест пока нельзя проверить независимо.", foot: "<a class=\"download-link\" href=\"https://t.me/psyreq/129\" target=\"_blank\" rel=\"noreferrer\">Проблема контекста</a>" },
-          { tag: "KESHA", h: "Агентам нужны evaluation gates", b: "Построено: автономный контент-пайплайн для канала. Сработало: пишет моим голосом из тех же файлов. Провалилось: датированные эксперименты, слабый eval-тулинг, незалогированная стоимость.", foot: "<a class=\"download-link\" href=\"https://t.me/psyreq/200\" target=\"_blank\" rel=\"noreferrer\">Знакомьтесь, Кеша</a>" },
+          { tag: "KESHA", h: "Агентам нужны evaluation gates", b: "Построено: автономный контент-пайплайн для канала. Сработало: пишет моим голосом из тех же файлов. Провалилось: устаревшие эксперименты, слабый eval-тулинг, незалогированная стоимость.", foot: "<a class=\"download-link\" href=\"https://t.me/psyreq/200\" target=\"_blank\" rel=\"noreferrer\">Знакомьтесь, Кеша</a>" },
           { tag: "CV HERO", h: "Дистрибуция - тоже требование", b: "Построено: CV → RPG-персонаж, выкатили в прод. Провалилось: сломанный виральный цикл, ранний email-гейт, нет аналитики. Изменено: измерять весь путь, а не только фичу.", foot: "<a class=\"download-link\" href=\"https://t.me/psyreq/195\" target=\"_blank\" rel=\"noreferrer\">CV Hero</a>" },
           { tag: "AI COACH", h: "Контекст делает обычный тул персональным", b: "Построено: тренер из файла-профиля плюс данные восстановления - сначала Space в Perplexity, потом кастомный GPT (Alice) с памятью в Notion. Сработало: подстраивает нагрузку под сон и восстановление, бережёт ноги перед футболом; примерно +4кг и +10-20кг в рабочих подходах за полгода. Честное ограничение: один пользователь, оценка - моё ощущение, а не настоящий eval.", foot: "<a class=\"download-link\" href=\"https://t.me/psyreq/204\" target=\"_blank\" rel=\"noreferrer\">Тренировки с AI</a>" },
           { tag: "ЭТОТ PLAYBOOK", h: "Собран панелью моделей", b: "Codex реализовывал; Claude Opus ревьюил продукт и контент; Gemini был скептичным продуктовым критиком. Gemini оспорил выбор первого артефакта и трение онбординга до продолжения реализации." }
@@ -1000,7 +1000,7 @@ const renderBlock = (b, t) => {
 
 /* ---------- State ---------- */
 
-let lang = localStorage.getItem(KEY_LANG) || (navigator.language.startsWith("ru") ? "ru" : "en");
+let lang = localStorage.getItem(KEY_LANG) || "ru";
 let current = normalizeChapterId(localStorage.getItem(KEY_CURRENT));
 if (!ORDER.includes(current)) current = ORDER[0];
 let completed = [];
@@ -1166,7 +1166,7 @@ const syncEmailCapture = () => {
 };
 
 const setLanguage = (next) => {
-  lang = UI[next] ? next : "en";
+  lang = UI[next] ? next : "ru";
   localStorage.setItem(KEY_LANG, lang);
   document.documentElement.lang = lang;
   const ui = t();
