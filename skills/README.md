@@ -23,7 +23,7 @@ skills/
 `-- ba-source-review-gate/SKILL.md
 ```
 
-Use a project-local `skills/` folder for a portable project pack. Claude Code can also read user-level skills from `~/.claude/skills/`. The optional `agents/openai.yaml` files in this repo provide Codex interface metadata; the skills still work from `SKILL.md` alone.
+Keep `skills/` in the project as the one canonical copy, then ask your agent to install the skills from `skills/` for itself: it links them to where its tool looks - `.agents/skills/` for Codex and Cursor, `.claude/skills/` for Claude Code - and copies them where a link does not work. For every project at once, the same goes into `~/.agents/skills/` or `~/.claude/skills/`. The optional `agents/openai.yaml` files in this repo provide Codex interface metadata; the skills still work from `SKILL.md` alone.
 
 Prompts remain the portable path for browser chats and tools without skill support. Skills are the agent-native path for folder-based workflows.
 

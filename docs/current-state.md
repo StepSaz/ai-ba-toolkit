@@ -12,7 +12,7 @@ Last updated: 2026-10-06.
 - The approved Warsaw pixel-art cover image remains unchanged: `assets/hero-warsaw-office.png`.
 - Default language is Russian (2026-10-06): a first visit opens RU regardless of browser language; a reader's EN/RU choice is remembered in localStorage. Page meta and the social preview stay English.
 - `?lang=en` or `?lang=ru` in the URL overrides the default and the remembered choice, for sharing an English link.
-- The workspace chapter has a collapsible "First time in a terminal?" block before the init prompt: open a terminal, install, `cd` by dragging the folder, start and sign in, approve actions, exit and return, plus the official terminal guide and the Claude and Codex desktop apps as a no-terminal path.
+- Agent-neutral onboarding (2026-10-07): the workspace chapter has a "Pick your agent" card row - Codex in the ChatGPT desktop app, Claude Code in the Claude desktop app, Cursor - and four shared steps (empty folder, open it, keep approvals on, paste the init prompt). The terminal path is a short collapsed "Prefer the terminal?" block with the install commands. `AGENTS.md` is the single entry point all three read; `CLAUDE.md` is one line, `@AGENTS.md`. The project `skills/` folder is the one canonical copy of skills; the agent links it into `.agents/skills/` (Codex, Cursor) or `.claude/skills/` (Claude Code) when asked to install them. The full init prompt has a Cursor branch and no pinned model IDs.
 - The Agentic BA status label reads `to be delivered` in EN and `в работе` in RU.
 - Social preview uses the lightweight `1200x630` JPEG: `assets/og-ai-ba-playbook.jpg`.
 

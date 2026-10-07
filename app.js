@@ -114,31 +114,29 @@ const UI = {
 
 /* ---------- Shared, source-grounded fragments ---------- */
 
-const INIT_PROMPT_EN = `Init prompt (starter) - for Codex or Claude Code, or any agent that can read a folder.
+const INIT_PROMPT_EN = `Init prompt (starter) - for any agent that opens a folder: Codex, Claude Code, Cursor.
 If you only have a browser chat, create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session. The full download covers that fallback.
 
-You are initializing a portable, AI-ready project folder.
-Work across tools: write BOTH AGENTS.md (Codex) and CLAUDE.md (Claude Code).
+You are initializing a portable, AI-ready project folder that any agent can read.
 
 1. Ask me four things: my role and what I produce, project name + one line, the domain, and personal (lives in GitHub) or work (local only).
-2. Create: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/, and artifacts/. For BA or PO work use artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/; for any other role name the subfolders after the written outputs I keep and show me the list first.
-3. AGENTS.md and CLAUDE.md (same content, under 40 lines): who I am; "always read context.md and formats.md first, check decisions.md before proposing"; be concise; show me a diff before editing context. For BA or PO work add: no implementation details in artifacts; no test cases in user stories; apply INVEST to every story.
+2. Create: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, skills/, notes/, and artifacts/. For BA or PO work use artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/; for any other role name the subfolders after the written outputs I keep and show me the list first.
+3. AGENTS.md is the single entry point - Codex, Claude Code, and Cursor all read it. Under 40 lines: who I am; "always read context.md and formats.md first, check decisions.md before proposing"; be concise; show me a diff before editing context. For BA or PO work add: no implementation details in artifacts; no test cases in user stories; apply INVEST to every story. Also in AGENTS.md: skills/ is the canonical home for agent skills; when a skill is added there, link it to where the current tool loads skills (.agents/skills/ for Codex and Cursor, .claude/skills/ for Claude Code), or copy it if a link does not work. CLAUDE.md gets exactly one line, @AGENTS.md, so every Claude Code version loads the same rules.
 4. formats.md: for BA or PO work, copy it verbatim from https://sazanavets.cc/toolkit/downloads/formats.md. If a formats.md is already in the folder, use that one; if you cannot open the link, ask me to download it into the folder. For any other role, propose the templates first. Fill context.md only with what I told you and leave the rest as placeholders: no invented scope, rules, flows, or examples.
-5. Show me the folder tree and the two entry files, then stop and wait.
+5. Show me the folder tree and AGENTS.md, then stop and wait.
 
 The full download adds the browser-chat flow, tooling, sub-agents, and MCP.`;
 
-const INIT_PROMPT_RU = `Init-промпт (стартовый) - для Codex или Claude Code, или любого агента, который умеет читать папку.
+const INIT_PROMPT_RU = `Init-промпт (стартовый) - для любого агента, который открывает папку: Codex, Claude Code, Cursor.
 Если под рукой только браузерный чат без доступа к папке, создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии. Полный файл ниже разбирает этот запасной вариант.
 
-Ты инициализируешь переносимую AI-ready папку проекта.
-Пиши для обоих агентов: создай И AGENTS.md (Codex), И CLAUDE.md (Claude Code).
+Ты инициализируешь переносимую AI-ready папку проекта, которую прочитает любой агент.
 
 1. Задай мне четыре вопроса: моя роль и что я произвожу, название проекта + одна строка, домен, и личный (живёт в GitHub) или рабочий (только локально).
-2. Создай: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, notes/ и artifacts/. Для BA- или PO-работы используй artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/; для другой роли назови подпапки по письменным результатам, которые я веду, и сначала покажи список.
-3. AGENTS.md и CLAUDE.md (одинаковые, до 40 строк): кто я; «всегда сначала читай context.md и formats.md, проверяй decisions.md перед предложениями»; коротко; показывай дифф перед правкой контекста. Для BA- или PO-работы добавь: никаких деталей реализации в артефактах, никаких тест-кейсов в user stories, применяй INVEST к каждой story.
+2. Создай: AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, skills/, notes/ и artifacts/. Для BA- или PO-работы используй artifacts/{structured-notes,prd,use-cases,user-stories,diagrams}/; для другой роли назови подпапки по письменным результатам, которые я веду, и сначала покажи список.
+3. AGENTS.md - единственная точка входа, его читают и Codex, и Claude Code, и Cursor. До 40 строк: кто я; «всегда сначала читай context.md и formats.md, проверяй decisions.md перед предложениями»; коротко; показывай дифф перед правкой контекста. Для BA- или PO-работы добавь: никаких деталей реализации в артефактах, никаких тест-кейсов в user stories, применяй INVEST к каждой story. Ещё в AGENTS.md: skills/ - каноническое место для agent skills; когда туда добавляется скилл, подключи его ссылкой туда, где текущий инструмент ищет скиллы (.agents/skills/ для Codex и Cursor, .claude/skills/ для Claude Code), а если ссылка не работает - скопируй. В CLAUDE.md ровно одна строка: @AGENTS.md - так любая версия Claude Code подхватит те же правила.
 4. formats.md: для BA- или PO-работы скопируй его один в один с https://sazanavets.cc/toolkit/downloads/formats.md. Если formats.md уже лежит в папке, бери его; если ссылка не открывается, попроси меня скачать файл в папку. Для другой роли сначала предложи шаблоны. В context.md пиши только то, что я сказал, остальное оставь плейсхолдерами: никаких придуманных scope, правил, флоу или примеров.
-5. Покажи дерево папок и два входных файла, затем остановись и жди.
+5. Покажи дерево папок и AGENTS.md, затем остановись и жди.
 
 Полный файл ниже добавляет вариант с браузерным чатом, тулинг, саб-агентов и MCP.`;
 
@@ -353,20 +351,22 @@ const SKILL_CREATOR_PROMPT_RU = `Помоги превратить повтор�
 Сначала покажи черновик и тесты, и не устанавливай и не записывай файлы skill без моего подтверждения.`;
 
 const TREE_EN = `project-name/
-  AGENTS.md       <- entry point for Codex
-  CLAUDE.md       <- entry point for Claude Code
+  AGENTS.md       <- rules for any agent: Codex, Claude Code, Cursor
+  CLAUDE.md       <- one line, @AGENTS.md, for Claude Code
   context.md      <- 1-2 page, tool-agnostic project brief
   decisions.md    <- one-line log of what we settled
   formats.md      <- templates: structured notes, PRD, user stories, diagrams
+  skills/         <- your agent skills, one canonical copy for any agent
   notes/          <- meeting notes, transcripts, raw drafts
   artifacts/      <- finished deliverables (structured-notes/ prd/ user-stories/ ...)`;
 
 const TREE_RU = `project-name/
-  AGENTS.md       <- вход для Codex
-  CLAUDE.md       <- вход для Claude Code
+  AGENTS.md       <- правила для любого агента: Codex, Claude Code, Cursor
+  CLAUDE.md       <- одна строка @AGENTS.md, для Claude Code
   context.md      <- бриф проекта на 1-2 страницы, без привязки к тулу
   decisions.md    <- однострочный лог принятых решений
   formats.md      <- шаблоны: structured notes, PRD, user stories, диаграммы
+  skills/         <- твои agent skills, одна каноническая копия для любого агента
   notes/          <- заметки со встреч, транскрипты, черновики
   artifacts/      <- готовые документы (structured-notes/ prd/ user-stories/ ...)`;
 
@@ -383,7 +383,7 @@ const chapters = {
         { t: "h", html: "Plain words first" },
         { t: "ul", items: [
           "<strong>AI project</strong> - an ordinary folder on your computer with a few Markdown files in it; the AI reads them instead of asking you to recap.",
-          "<strong>Agent</strong> - Codex or Claude Code in a terminal inside that folder - it reads and writes the files itself. A browser chat also works; you upload the files at the start of each session instead.",
+          "<strong>Agent</strong> - Codex, Claude Code, or Cursor opened on that folder - it reads and writes the files itself. A browser chat also works; you upload the files at the start of each session instead.",
           "<strong>Context</strong> - what the project is, who wants it, and what is already decided.",
           "<strong>Structured notes</strong> - messy notes sorted into facts, decisions, assumptions and open questions, so nothing gets quietly invented later.",
           "<strong>PRD</strong> - Product Requirements Document: a short text describing what the product does and what is out of scope. <strong>MVP</strong> is the smallest version of it worth shipping.",
@@ -392,8 +392,9 @@ const chapters = {
           "<strong>Review gate</strong> - a separate pass where you ask the AI to check its own draft against the source and list what it made up.",
           "<strong>Agent skill</strong> - a saved instruction file, so you stop re-typing the same prompt."
         ] },
-        { t: "note", h: "Before you start:", html: "Three things. <strong>A capable model</strong> - a paid Claude or OpenAI plan, or API credits; Gemini in browser and Perplexity in browser are optional for second opinions and research. <strong>An agent that reads a project folder</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> or <a href=\"https://code.claude.com/docs/en/setup\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> in a terminal. Each installs with one command and needs nothing else. macOS: <code>curl -fsSL https://claude.ai/install.sh | bash</code> for Claude Code, <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code> for Codex. Windows, in PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> or <code>powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"</code>. Install commands change, so if one fails, take the current one from the page behind the agent's name. First time in a terminal? <a href=\"#workspace\">Chapter 2</a> walks you through it step by step. <strong>An empty project folder</strong> - GitHub is optional but lets you switch between the two agents without losing context. No terminal? Run the route in a browser chat: create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session." },
-        { t: "note", h: "Tip:", html: "Open this playbook on half your screen and Codex or Claude Code on the other half, then work the route step by step." },
+        { t: "note", h: "Before you start:", html: "Two things. <strong>An agent that opens a project folder</strong> - Codex, Claude Code, or Cursor, all as desktop apps, no terminal needed. Codex comes with every ChatGPT plan, Free included; Claude Code needs a paid Claude plan; Cursor has a free Hobby plan. Free tiers have tighter limits. <a href=\"#workspace\">Chapter 2</a> shows how to pick one and open your folder in it. <strong>An empty project folder</strong> - GitHub is optional but lets you move between agents and machines without losing context. Gemini in browser and Perplexity in browser are optional for second opinions and research. No agent at all? Run the route in a browser chat: create the folder by hand and upload context.md, decisions.md, and formats.md at the start of each session." },
+
+        { t: "note", h: "Tip:", html: "Open this playbook on half your screen and your agent on the other half, then work the route step by step." },
         { t: "h", html: "The Case 1 route" },
         { t: "steps", items: [
           { h: "Set up the AI workspace", b: "Create the project folder and fill in a short context file. One paste-in prompt does most of it. <a href=\"#workspace\">Chapter 2.</a>" },
@@ -404,7 +405,7 @@ const chapters = {
           { h: "Score Case 1", b: "Run five checks on what came out and decide: keep the workflow, change it, or drop it. <a href=\"#check-output\">Chapter 7.</a>" }
         ] },
         { t: "note", h: "Why this is not blind trust in the AI:", html: "The AI does not get it right the first time. It writes a draft; then a separate pass - the review gate - checks it against the source notes and lists ambiguity, unmarked assumptions, unsupported claims, hallucinations, contradictions and scope creep. You make the final call from a short list instead of rereading everything blind." },
-        { t: "note", h: "Prompts vs Skills Pack:", html: "Every step ships two ways. Prompts: copy into any capable chat - portable, no setup. Skills: drop into Codex or Claude Code so the agent runs the step from your project files without pasting. The Skills Pack packages the Case 1 steps as reusable agent skills. New to skills? <a href=\"#skills\">The Skills chapter</a> explains what they are and how to build your own - it is not the Agentic BA chapter, which stays to be delivered." },
+        { t: "note", h: "Prompts vs Skills Pack:", html: "Every step ships two ways. Prompts: copy into any capable chat - portable, no setup. Skills: drop into your agent so it runs the step from your project files without pasting. The Skills Pack packages the Case 1 steps as reusable agent skills. New to skills? <a href=\"#skills\">The Skills chapter</a> explains what they are and how to build your own - it is not the Agentic BA chapter, which stays to be delivered." },
         { t: "note", h: "Where you enter:", html: "No AI setup yet? Start at <a href=\"#workspace\">Chapter 2</a> - the route builds the folder and the context files from an empty directory. Already have a project the AI knows? Skip the setup, drop in fresh notes, and run the same route down to stories. Already have a PRD written some other way? Paste it in as the source, then go straight to the review gate and the stories - the route just starts later. One caveat: a PRD brought in from outside has no trail back to the original notes, so the gate checks it for consistency and INVEST rather than fidelity to the source." },
         { t: "note", html: "<a href=\"#skills\">Skills</a> is the next level after Case 1, not a route step. Real cases and Resources are not route steps either; use them as field cases, references, and contacts." }
       ]
@@ -413,37 +414,39 @@ const chapters = {
       title: "Set up the AI workspace",
       blocks: [
         { t: "lead", html: "The reusable system behind the route is boring on purpose: one folder per project, a few Markdown files any agent can read. Set it up once, and the next chat reads the project files instead of asking for another recap." },
-        { t: "note", h: "After this chapter you have:", html: "A folder on your machine with <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>context.md</code>, <code>decisions.md</code>, <code>formats.md</code> and empty <code>notes/</code> and <code>artifacts/</code> folders. From then on you open an agent in that folder and it already knows the project." },
+        { t: "note", h: "After this chapter you have:", html: "A folder on your machine with <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>context.md</code>, <code>decisions.md</code>, <code>formats.md</code> and empty <code>skills/</code>, <code>notes/</code> and <code>artifacts/</code> folders. From then on you open an agent in that folder and it already knows the project." },
         { t: "code", body: TREE_EN },
         { t: "h", html: "What each file does" },
         { t: "ul", items: [
-          "<strong>AGENTS.md / CLAUDE.md</strong> - short entry points (under 40 lines). They mostly say: here is who I am, the rules for this repo, now read context.md and formats.md.",
+          "<strong>AGENTS.md</strong> - the one entry point, under 40 lines. Codex, Claude Code, and Cursor all read it. It mostly says: here is who I am, the rules for this project, now read context.md and formats.md. <strong>CLAUDE.md</strong> is a single line, <code>@AGENTS.md</code>, so Claude Code loads the same file.",
           "<strong>context.md</strong> - the heart of it. One to two pages, tool-agnostic. The file you'd hand to any new tool tomorrow.",
           "<strong>decisions.md</strong> - a running one-line log so you (or the AI) can reconstruct why things were built this way.",
           "<strong>formats.md</strong> - templates the AI must follow, so it stops inventing a new format and writing three-page user stories with implementation baked in."
         ] },
-        { t: "h", html: "Default tool for the route" },
-        { t: "p", html: "Use Codex or Claude Code for Case 1, because both can read the project folder directly and you can switch between them through GitHub without losing context. Gemini in browser is useful for a second opinion, and Perplexity in browser is useful for quick research. Tool choice should not block you from starting, but the folder is the center of the workflow." },
-        { t: "note", h: "Rules learned through use:", html: "Keep context.md short - past two pages the model loses the thread, so move detail into separate files. Don't write rigid step-by-step scripts in AGENTS.md/CLAUDE.md - short principled constraints beat choreography. Keep work and personal environments separate; syncing them costs more than it saves." },
+        { t: "h", html: "Pick your agent" },
+        { t: "p", html: "Any agent that opens a project folder and reads AGENTS.md works. The three below all do, and none of them needs a terminal. Switching later costs nothing, because the context lives in the files, not in the tool. Gemini in browser is useful for a second opinion, and Perplexity in browser for quick research." },
+        { t: "cards", items: [
+          { tag: "CODEX", h: "Codex in the ChatGPT desktop app", b: "Install ChatGPT, sign in, open your project folder, switch to Codex. Comes with every ChatGPT plan, Free included.", foot: "<a href=\"https://learn.chatgpt.com/docs/app\" target=\"_blank\" rel=\"noreferrer\">Get started</a>" },
+          { tag: "CLAUDE CODE", h: "Claude Code in the Claude desktop app", b: "Install the Claude app, open the Code tab, pick your project folder. Needs a paid Claude plan.", foot: "<a href=\"https://code.claude.com/docs/en/desktop-quickstart\" target=\"_blank\" rel=\"noreferrer\">Get started</a>" },
+          { tag: "CURSOR", h: "Cursor", b: "Install Cursor, sign in, open your project folder, work in the agent panel. Free Hobby plan to start.", foot: "<a href=\"https://cursor.com/docs/get-started/quickstart\" target=\"_blank\" rel=\"noreferrer\">Get started</a>" }
+        ] },
+        { t: "ol", items: [
+          "<strong>Create an empty folder</strong> for the project, anywhere on your computer.",
+          "<strong>Open it in your agent</strong> - open a folder or pick a project, the wording differs per app.",
+          "<strong>Keep it asking before it acts.</strong> The agent asks before it edits files or runs commands: read what it wants to do, then allow it. If the app offers a mode that skips the questions, leave it off on your first project.",
+          "<strong>Paste the init prompt below and send it.</strong> Next time, open the same folder - the context is in the files, nothing is lost."
+        ] },
+        { t: "note", h: "Rules learned through use:", html: "Keep context.md short - past two pages the model loses the thread, so move detail into separate files. Don't write rigid step-by-step scripts in AGENTS.md - short principled constraints beat choreography. Keep work and personal environments separate; syncing them costs more than it saves." },
         { t: "h", html: "The init prompt and the toolbox" },
-        { t: "p", html: "The init prompt is one paste that scaffolds this whole folder: it asks four questions, then writes AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md, and the artifacts folders so you don't build them by hand. The toolbox is the short set of tools behind the route - Codex and Claude Code for the work, Gemini in browser for a second opinion, Perplexity in browser for quick research. The posts below are the source notes, not required reading." },
-        { t: "details", h: "First time in a terminal? Open this.", blocks: [
-          { t: "p", html: "A terminal is a window where you type commands as text instead of clicking. The agent lives there, inside your project folder. You set this up once." },
-          { t: "ol", items: [
-            "<strong>Open it.</strong> Mac: Cmd+Space, type Terminal, press Enter. Windows: Win+X, pick Terminal or Windows PowerShell.",
-            "<strong>Install the agent.</strong> Paste one install command from <a href=\"#start-here\">Start Here</a> and press Enter. If the agent is then not found (<code>command not found</code> or <code>is not recognized</code>), open a new window and try again; if that does not help, run the fix the installer printed at the end.",
-            "<strong>Go to your project folder.</strong> Create an empty folder in Finder or Explorer. In the terminal type <code>cd</code> and a space, drag the folder into the window, press Enter.",
-            "<strong>Start the agent.</strong> Type <code>claude</code> or <code>codex</code> and press Enter. The first launch opens a browser so you can sign in with your paid account.",
-            "<strong>Work.</strong> Paste the init prompt below and press Enter. The agent asks before it creates files or runs commands: read what it wants to do, then allow it.",
-            "<strong>Leave and come back.</strong> Type <code>exit</code> or press Ctrl+C. Next time open the terminal, <code>cd</code> into the same folder, and start the agent again. The context lives in the files, so nothing is lost."
-          ] },
-          { t: "p", html: "Stuck on a step? The official <a href=\"https://code.claude.com/docs/en/terminal-guide\" target=\"_blank\" rel=\"noreferrer\">Claude Code terminal guide</a> covers the common errors. Rather skip the terminal altogether? Claude Code also runs in the <a href=\"https://code.claude.com/docs/en/desktop-quickstart\" target=\"_blank\" rel=\"noreferrer\">Claude desktop app</a>, and Codex has its own <a href=\"https://developers.openai.com/codex/app\" target=\"_blank\" rel=\"noreferrer\">desktop app</a>: you pick the project folder there instead of typing commands." }
+        { t: "p", html: "The init prompt is one paste that scaffolds this whole folder: it asks four questions, then writes AGENTS.md, a one-line CLAUDE.md, context.md, decisions.md, formats.md, and the artifacts folders so you don't build them by hand. The toolbox is the short set of tools behind the route - your agent (Codex, Claude Code, or Cursor) for the work, Gemini in browser for a second opinion, Perplexity in browser for quick research. The posts below are the source notes, not required reading." },
+        { t: "details", h: "Prefer the terminal?", blocks: [
+          { t: "p", html: "Codex and Claude Code also run as command-line tools. Install with one command - macOS: <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code> for Codex, <code>curl -fsSL https://claude.ai/install.sh | bash</code> for Claude Code. Windows, in PowerShell: <code>powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"</code> or <code>irm https://claude.ai/install.ps1 | iex</code>. Then in the terminal type <code>cd</code> and a space, drag your project folder into the window, press Enter, and start <code>codex</code> or <code>claude</code>. Never used a terminal? The official <a href=\"https://code.claude.com/docs/en/terminal-guide\" target=\"_blank\" rel=\"noreferrer\">terminal guide</a> walks through it, or just use the apps above." }
         ] },
         { t: "prompt", title: "Init prompt (starter)", file: "init-workspace-prompt.md", body: INIT_PROMPT_EN },
         { t: "h", html: "Skills Pack" },
         { t: "p", html: "First, what a skill is: a Markdown file that tells the agent when to act, what to read, which steps to follow, and what the output must look like. Instead of pasting a prompt, you install the file once and the agent picks it up from the project. The Skills Pack is the agent-native version of this same route - the four Case 1 steps already written as skills." },
         { t: "note", h: "Understand first, then install:", html: "Skipping the prompts on your first pass is optional, not recommended. Run the route with prompts once, so you know what good output looks like, then install the pack. Want to build your own skill from a workflow you already repeat? That is <a href=\"#skills\">the Skills chapter</a>, the next level after Case 1." },
-        { t: "p", html: "Each link is that skill's SKILL.md. Create a folder per skill, for example <code>skills/ba-structured-notes/SKILL.md</code>, and save the file as <code>SKILL.md</code>. Use project-local <code>skills/</code> for a portable project pack, or <code>~/.claude/skills/</code> for Claude Code user-level install." },
+        { t: "p", html: "Each link is that skill's SKILL.md. Save it into the project's <code>skills/</code> folder, one folder per skill, the file always named <code>SKILL.md</code>: <code>skills/ba-structured-notes/SKILL.md</code>. That folder is the one canonical copy. Then tell your agent: <em>\"Install the skills from skills/ for yourself.\"</em> It links them to where its tool looks - <code>.agents/skills/</code> for Codex and Cursor, <code>.claude/skills/</code> for Claude Code - and copies them where a link does not work. You edit a skill in one place, and switching agents is the same one sentence." },
         { t: "cards", items: [
           { tag: "SKILL", h: "ba-structured-notes", b: "Turn raw notes into source-grounded structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Download SKILL.md</a>" },
           { tag: "SKILL", h: "ba-prd-draft", b: "Create a compact PRD draft from reviewed structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-prd-draft/SKILL.md\" download=\"ba-prd-draft-SKILL.md\">Download SKILL.md</a>" },
@@ -669,7 +672,7 @@ const chapters = {
         { t: "h", html: "Что значат все эти слова" },
         { t: "ul", items: [
           "<strong>AI-проект</strong> - обычная папка на компьютере, в ней несколько Markdown-файлов; AI читает их сам, а не выпрашивает пересказ.",
-          "<strong>Агент</strong> - Codex или Claude Code, запущенный в терминале внутри этой папки: он сам читает и пишет её файлы. Браузерный чат тоже подходит, только файлы придётся загружать в начале каждой сессии.",
+          "<strong>Агент</strong> - Codex, Claude Code или Cursor, открытый на этой папке: он сам читает и пишет её файлы. Браузерный чат тоже подходит, только файлы придётся загружать в начале каждой сессии.",
           "<strong>Контекст</strong> - что за проект, кому он нужен и что уже решено.",
           "<strong>Структурированные заметки</strong> - грязные заметки, разложенные на факты, решения, допущения и открытые вопросы, чтобы дальше ничего не досочинилось.",
           "<strong>PRD</strong> - Product Requirements Document: короткий текст о том, что продукт делает и что в него не входит. <strong>MVP</strong> - самая маленькая версия, которую уже есть смысл выпускать.",
@@ -678,8 +681,9 @@ const chapters = {
           "<strong>Review gate</strong> - отдельный проход, где ты просишь AI проверить собственный черновик по источнику и выписать, что он выдумал.",
           "<strong>Agent skill</strong> - сохранённый файл с инструкцией, чтобы не набивать один и тот же промпт заново."
         ] },
-        { t: "note", h: "Перед стартом:", html: "Нужны три вещи. <strong>Доступ к сильной модели</strong> - платный план Claude или OpenAI, либо кредиты API; Gemini in browser и Perplexity in browser - опционально, для второго мнения и ресёрча. <strong>Агент, который читает папку проекта</strong> - <a href=\"https://github.com/openai/codex\" target=\"_blank\" rel=\"noreferrer\">Codex</a> или <a href=\"https://code.claude.com/docs/en/setup\" target=\"_blank\" rel=\"noreferrer\">Claude Code</a> в терминале. Ставится одной командой, больше ничего не нужно. macOS: <code>curl -fsSL https://claude.ai/install.sh | bash</code> для Claude Code, <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code> для Codex. Windows, в PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> или <code>powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"</code>. Команды установки меняются: если какая-то не сработала, бери актуальную на странице по ссылке на имени агента. Первый раз в терминале? В <a href=\"#workspace\">Главе 2</a> всё по шагам. <strong>Пустая папка под проект</strong> - GitHub опционален, но позволяет переключаться между агентами без потери контекста. Нет терминала? Пройди маршрут в браузерном чате: создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии." },
-        { t: "note", h: "Совет:", html: "Открой этот плейбук на половину экрана, а Codex или Claude Code - на вторую, и иди по шагам маршрута." },
+        { t: "note", h: "Перед стартом:", html: "Нужны две вещи. <strong>Агент, который открывает папку проекта</strong> - Codex, Claude Code или Cursor, все три есть как десктопные приложения, терминал не нужен. Codex входит в любой план ChatGPT, включая бесплатный; для Claude Code нужен платный план Claude; у Cursor есть бесплатный план Hobby. На бесплатных планах лимиты жёстче. Как выбрать агента и открыть в нём папку - в <a href=\"#workspace\">Главе 2</a>. <strong>Пустая папка под проект</strong> - GitHub опционален, но позволяет переходить между агентами и компьютерами без потери контекста. Gemini in browser и Perplexity in browser - опционально, для второго мнения и ресёрча. Агента нет совсем? Пройди маршрут в браузерном чате: создай папку руками и загружай context.md, decisions.md и formats.md в начале каждой сессии." },
+
+        { t: "note", h: "Совет:", html: "Открой этот плейбук на половину экрана, а своего агента - на вторую, и иди по шагам маршрута." },
         { t: "h", html: "Маршрут Кейса 1" },
         { t: "steps", items: [
           { h: "Собери AI-окружение", b: "Создай папку проекта и заполни короткий файл контекста. Большую часть делает один промпт на вставку. <a href=\"#workspace\">Глава 2.</a>" },
@@ -690,7 +694,7 @@ const chapters = {
           { h: "Оцени Кейс 1", b: "Прогони пять проверок по результату и реши: оставить воркфлоу, поменять или отказаться. <a href=\"#check-output\">Глава 7.</a>" }
         ] },
         { t: "note", h: "Почему это не слепое доверие AI:", html: "AI с первого раза истину не пишет. Он делает черновик, а потом отдельный проход - review gate - сверяет его с исходными заметками и выписывает неоднозначности, непомеченные допущения, неподтверждённые утверждения, галлюцинации, противоречия и раздувание scope. Ты принимаешь финальное решение по короткому списку, а не вычитываешь всё вслепую." },
-        { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в Codex или Claude Code, и агент запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills. Скиллы для тебя новое? <a href=\"#skills\">Глава Skills</a> объясняет, что это и как собрать свой - это не глава Agentic BA, она пока в работе." },
+        { t: "note", h: "Prompts vs Skills Pack:", html: "Каждый шаг есть в двух вариантах. Prompts: копируешь в любой сильный чат - переносимо и без настройки. Skills: кладёшь в своего агента, и он запускает шаг из файлов проекта без копипасты. Skills Pack упаковывает шаги Кейса 1 в переиспользуемые agent skills. Скиллы для тебя новое? <a href=\"#skills\">Глава Skills</a> объясняет, что это и как собрать свой - это не глава Agentic BA, она пока в работе." },
         { t: "note", h: "Откуда заходишь:", html: "AI в проект ещё не заведён? Начинай с <a href=\"#workspace\">Главы 2</a> - маршрут собирает папку и файлы контекста из пустой директории. Есть проект, который AI уже знает? Пропускай настройку, подкладывай свежие заметки и иди по тому же маршруту до stories. PRD уже написан другим способом? Вставляй его как исходник и сразу иди на review gate и stories - маршрут просто стартует позже. Одна оговорка: у принесённого извне PRD нет следа к первичным заметкам, поэтому гейт проверяет его скорее на консистентность и INVEST, чем на верность источнику." },
         { t: "note", html: "<a href=\"#skills\">Skills</a> - следующий уровень после Кейса 1, а не шаг маршрута. Реальные кейсы и Ресурсы тоже не шаги маршрута; используй их как полевые кейсы, источники и контакты." }
       ]
@@ -699,37 +703,39 @@ const chapters = {
       title: "Собери AI-окружение",
       blocks: [
         { t: "lead", html: "Система нарочно скучная: одна папка на проект, пара Markdown-файлов, которые читает любой агент. Настраиваешь один раз - и следующий чат читает файлы проекта вместо очередного пересказа." },
-        { t: "note", h: "После этой главы у тебя есть:", html: "Папка на твоей машине с <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>context.md</code>, <code>decisions.md</code>, <code>formats.md</code> и пустыми <code>notes/</code> и <code>artifacts/</code>. Дальше ты открываешь агента в этой папке, и он уже знает проект." },
+        { t: "note", h: "После этой главы у тебя есть:", html: "Папка на твоей машине с <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>context.md</code>, <code>decisions.md</code>, <code>formats.md</code> и пустыми <code>skills/</code>, <code>notes/</code> и <code>artifacts/</code>. Дальше ты открываешь агента в этой папке, и он уже знает проект." },
         { t: "code", body: TREE_RU },
         { t: "h", html: "Что делает каждый файл" },
         { t: "ul", items: [
-          "<strong>AGENTS.md / CLAUDE.md</strong> - короткие входные точки (до 40 строк). По сути: кто я, правила репозитория, теперь читай context.md и formats.md.",
+          "<strong>AGENTS.md</strong> - единственная точка входа, до 40 строк. Его читают и Codex, и Claude Code, и Cursor. По сути: кто я, правила проекта, теперь читай context.md и formats.md. <strong>CLAUDE.md</strong> - одна строка <code>@AGENTS.md</code>, чтобы Claude Code грузил тот же файл.",
           "<strong>context.md</strong> - сердце всего. Одна-две страницы, без привязки к тулу. Файл, который завтра отдашь любому новому инструменту.",
           "<strong>decisions.md</strong> - однострочный лог, чтобы ты (или AI) могли восстановить, почему сделано именно так.",
           "<strong>formats.md</strong> - шаблоны, которым AI обязан следовать, чтобы не выдумывать формат и не писать user story на три страницы с реализацией внутри."
         ] },
-        { t: "h", html: "Дефолтный тул для маршрута" },
-        { t: "p", html: "Для Кейса 1 используй Codex или Claude Code: оба читают папку проекта напрямую, и между ними можно переключаться через GitHub без потери контекста. Gemini in browser хорош для второго мнения, Perplexity in browser - для быстрого ресёрча. Выбор тула не должен мешать старту, но центр воркфлоу - папка проекта." },
-        { t: "note", h: "Правила, выработанные на практике:", html: "Держи context.md коротким - после двух страниц модель теряет нить, так что выноси детали в отдельные файлы. Не пиши жёсткие пошаговые скрипты в AGENTS.md/CLAUDE.md - короткие принципы работают лучше хореографии. Разделяй рабочее и личное окружение; синхронизация стоит дороже, чем экономит." },
+        { t: "h", html: "Выбери агента" },
+        { t: "p", html: "Подойдёт любой агент, который открывает папку проекта и читает AGENTS.md. Все три ниже это умеют, и ни одному не нужен терминал. Сменить агента потом ничего не стоит: контекст живёт в файлах, а не в инструменте. Gemini in browser хорош для второго мнения, Perplexity in browser - для быстрого ресёрча." },
+        { t: "cards", items: [
+          { tag: "CODEX", h: "Codex в десктопном приложении ChatGPT", b: "Поставь ChatGPT, войди, открой папку проекта, переключись на Codex. Входит в любой план ChatGPT, включая бесплатный.", foot: "<a href=\"https://learn.chatgpt.com/docs/app\" target=\"_blank\" rel=\"noreferrer\">Как начать</a>" },
+          { tag: "CLAUDE CODE", h: "Claude Code в десктопном приложении Claude", b: "Поставь приложение Claude, открой вкладку Code, выбери папку проекта. Нужен платный план Claude.", foot: "<a href=\"https://code.claude.com/docs/en/desktop-quickstart\" target=\"_blank\" rel=\"noreferrer\">Как начать</a>" },
+          { tag: "CURSOR", h: "Cursor", b: "Поставь Cursor, войди, открой папку проекта, работай в панели агента. Для старта есть бесплатный план Hobby.", foot: "<a href=\"https://cursor.com/docs/get-started/quickstart\" target=\"_blank\" rel=\"noreferrer\">Как начать</a>" }
+        ] },
+        { t: "ol", items: [
+          "<strong>Создай пустую папку</strong> под проект, где угодно на компьютере.",
+          "<strong>Открой её в агенте</strong> - «открыть папку» или «выбрать проект», в каждом приложении называется по-своему.",
+          "<strong>Пусть спрашивает, прежде чем действовать.</strong> Перед правкой файлов или запуском команды агент спросит разрешения: прочитай, что он хочет сделать, и только потом разрешай. Если приложение предлагает режим без вопросов, на первом проекте его не включай.",
+          "<strong>Вставь init-промпт ниже и отправь.</strong> В следующий раз открывай ту же папку - контекст лежит в файлах, ничего не потеряется."
+        ] },
+        { t: "note", h: "Правила, выработанные на практике:", html: "Держи context.md коротким - после двух страниц модель теряет нить, так что выноси детали в отдельные файлы. Не пиши жёсткие пошаговые скрипты в AGENTS.md - короткие принципы работают лучше хореографии. Разделяй рабочее и личное окружение; синхронизация стоит дороже, чем экономит." },
         { t: "h", html: "Init-промпт и набор инструментов" },
-        { t: "p", html: "Init-промпт - это одна вставка, которая собирает всю папку: он задаёт четыре вопроса, потом пишет AGENTS.md, CLAUDE.md, context.md, decisions.md, formats.md и папки artifacts, чтобы ты не делал это руками. Набор инструментов - короткий список того, на чём стоит маршрут: Codex и Claude Code для работы, Gemini in browser для второго мнения, Perplexity in browser для быстрого ресёрча. Посты ниже - это источники, а не обязательное чтение." },
-        { t: "details", h: "Первый раз в терминале? Открой.", blocks: [
-          { t: "p", html: "Терминал - это окно, где команды пишут текстом, а не кликают мышкой. Агент живёт там, внутри папки проекта. Настраиваешь один раз." },
-          { t: "ol", items: [
-            "<strong>Открой терминал.</strong> Mac: Cmd+Space, набери Terminal, Enter. Windows: Win+X, выбери Terminal или Windows PowerShell.",
-            "<strong>Поставь агента.</strong> Вставь одну команду установки из <a href=\"#start-here\">«Начни здесь»</a> и нажми Enter. Если потом агент не находится (<code>command not found</code> или <code>is not recognized</code>), открой новое окно и попробуй ещё раз; не помогло - выполни исправление, которое установщик напечатал в конце.",
-            "<strong>Зайди в папку проекта.</strong> Создай пустую папку в Finder или Проводнике. В терминале набери <code>cd</code> и пробел, перетащи папку в окно, нажми Enter.",
-            "<strong>Запусти агента.</strong> Набери <code>claude</code> или <code>codex</code> и нажми Enter. При первом запуске откроется браузер - войди в свой платный аккаунт.",
-            "<strong>Работай.</strong> Вставь init-промпт ниже и нажми Enter. Перед тем как создать файлы или запустить команду, агент спросит разрешения: прочитай, что он хочет сделать, и только потом разрешай.",
-            "<strong>Выйти и вернуться.</strong> Набери <code>exit</code> или нажми Ctrl+C. В следующий раз открой терминал, зайди через <code>cd</code> в ту же папку и запусти агента снова. Контекст лежит в файлах, ничего не потеряется."
-          ] },
-          { t: "p", html: "Застрял на каком-то шаге? В официальном <a href=\"https://code.claude.com/docs/en/terminal-guide\" target=\"_blank\" rel=\"noreferrer\">гайде по терминалу для Claude Code</a> разобраны частые ошибки. Не хочешь терминал вообще? Claude Code работает и в <a href=\"https://code.claude.com/docs/en/desktop-quickstart\" target=\"_blank\" rel=\"noreferrer\">десктопном приложении Claude</a>, а у Codex есть своё <a href=\"https://developers.openai.com/codex/app\" target=\"_blank\" rel=\"noreferrer\">десктопное приложение</a>: там папку проекта выбираешь мышкой, без команд." }
+        { t: "p", html: "Init-промпт - это одна вставка, которая собирает всю папку: он задаёт четыре вопроса, потом пишет AGENTS.md, однострочный CLAUDE.md, context.md, decisions.md, formats.md и папки artifacts, чтобы ты не делал это руками. Набор инструментов - короткий список того, на чём стоит маршрут: твой агент (Codex, Claude Code или Cursor) для работы, Gemini in browser для второго мнения, Perplexity in browser для быстрого ресёрча. Посты ниже - это источники, а не обязательное чтение." },
+        { t: "details", h: "Привык к терминалу?", blocks: [
+          { t: "p", html: "Codex и Claude Code работают и как консольные инструменты. Ставятся одной командой - macOS: <code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code> для Codex, <code>curl -fsSL https://claude.ai/install.sh | bash</code> для Claude Code. Windows, в PowerShell: <code>powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"</code> или <code>irm https://claude.ai/install.ps1 | iex</code>. Потом в терминале набери <code>cd</code> и пробел, перетащи папку проекта в окно, нажми Enter и запусти <code>codex</code> или <code>claude</code>. Терминал впервые? Есть официальный <a href=\"https://code.claude.com/docs/en/terminal-guide\" target=\"_blank\" rel=\"noreferrer\">гайд по терминалу</a>, а проще - бери приложения выше." }
         ] },
         { t: "prompt", title: "Init-промпт (стартовый)", file: "init-workspace-prompt.md", body: INIT_PROMPT_RU },
         { t: "h", html: "Skills Pack" },
         { t: "p", html: "Сначала о том, что такое skill: это Markdown-файл, который говорит агенту, когда включаться, что прочитать, по каким шагам идти и как должен выглядеть результат. Вместо копипасты промпта ты один раз кладёшь файл, и агент подхватывает его из проекта. Skills Pack - agent-native версия того же маршрута, четыре шага Кейса 1 уже оформленные как скиллы." },
         { t: "note", h: "Сначала пойми, потом ставь:", html: "Пропустить промпты на первом проходе можно, но не советую. Пройди маршрут на промптах один раз, чтобы понимать, как выглядит хороший результат, и уже потом ставь пак. Хочешь собрать свой скилл из воркфлоу, который сам повторяешь? Это <a href=\"#skills\">глава Skills</a>, следующий уровень после Кейса 1." },
-        { t: "p", html: "Каждая ссылка скачивает SKILL.md конкретного скилла. Создай отдельную папку на каждый скилл, например <code>skills/ba-structured-notes/SKILL.md</code>, и сохрани файл как SKILL.md. Для переносимого project pack используй локальную папку <code>skills/</code>, для user-level установки Claude Code - <code>~/.claude/skills/</code>." },
+        { t: "p", html: "Каждая ссылка скачивает SKILL.md конкретного скилла. Сохрани его в папку проекта <code>skills/</code>, отдельная папка на каждый скилл, файл всегда называется <code>SKILL.md</code>: <code>skills/ba-structured-notes/SKILL.md</code>. Это единственная каноническая копия. Дальше скажи агенту: <em>«Подключи себе скиллы из skills/».</em> Он сделает ссылки туда, где их ищет его инструмент - <code>.agents/skills/</code> для Codex и Cursor, <code>.claude/skills/</code> для Claude Code, - а где ссылка не работает, скопирует. Правишь скилл в одном месте, а смена агента - та же одна фраза." },
         { t: "cards", items: [
           { tag: "SKILL", h: "ba-structured-notes", b: "Превращает сырые заметки в source-grounded structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-structured-notes/SKILL.md\" download=\"ba-structured-notes-SKILL.md\">Скачать SKILL.md</a>" },
           { tag: "SKILL", h: "ba-prd-draft", b: "Создаёт компактный PRD draft из отревьюенных structured notes.", foot: "<a class=\"download-link\" href=\"skills/ba-prd-draft/SKILL.md\" download=\"ba-prd-draft-SKILL.md\">Скачать SKILL.md</a>" },

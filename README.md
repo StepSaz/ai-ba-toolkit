@@ -40,7 +40,7 @@ Gemini, Claude, and the local agents converged on the same correction: raw meeti
 Every step ships two ways:
 
 - Prompts: copy into any capable chat - portable, no setup.
-- Skills: drop into Codex or Claude Code so the agent runs the step from your project files without pasting.
+- Skills: drop into your agent (Codex, Claude Code, Cursor) so it runs the step from your project files without pasting.
 
 The minimal Skills Pack includes `ba-structured-notes`, `ba-prd-draft`, `ba-user-stories`, and `ba-source-review-gate`. The Skills Pack packages the Case 1 steps as reusable agent skills - it is not the Agentic BA chapter, which stays to be delivered.
 

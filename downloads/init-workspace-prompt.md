@@ -29,7 +29,7 @@ No plugins, no CLI commands. You are the agent for file management.
 
 ---
 
-**Track B - Folder agent (Codex, Claude Code, or any agent with folder access)**
+**Track B - Folder agent (Codex, Claude Code, Cursor, or any agent with folder access)**
 
 Paste everything from "You are about to initialize" down to "That's the whole setup" into your agent in an empty project folder. The agent detects the environment and sets everything up automatically.
 
@@ -43,7 +43,7 @@ Do all of the following in order. Stop and wait for me where a step explicitly s
 
 First, figure out which agent you are. Look at your own runtime and tell me:
 
-- Are you Claude Code or Codex (or something else)?
+- Are you Codex, Claude Code, Cursor, or something else?
 - What is your working directory?
 - Do I already have any of these installed: the `superpowers` plugin, the `frontend-design` skill, the `brainstorming` skill, any custom user skills?
 
@@ -66,11 +66,12 @@ In the current directory, create this layout. For a non-BA role, swap the `artif
 
 ```
 ./
-├── AGENTS.md          (instructions for Codex / OpenAI agents)
-├── CLAUDE.md          (instructions for Claude Code)
+├── AGENTS.md          (instructions for any agent: Codex, Claude Code, Cursor)
+├── CLAUDE.md          (one line: @AGENTS.md, for Claude Code)
 ├── context.md         (tool-agnostic project context)
 ├── decisions.md       (running log of decisions)
 ├── formats.md         (templates for my artifacts)
+├── skills/            (canonical home for agent skills)
 ├── notes/             (meeting notes, raw drafts, research)
 └── artifacts/         (finished deliverables)
     ├── structured-notes/
@@ -86,13 +87,14 @@ Generate the contents of each file based on what I told you in Step 2. Use the s
 
 ### AGENTS.md and CLAUDE.md
 
-Entry points each agent reads automatically. Keep them short - under 40 lines each. Both files should contain the same content. Required content:
+`AGENTS.md` is the single entry point: Codex, Claude Code, and Cursor all read it automatically. Keep it short - under 40 lines. `CLAUDE.md` contains exactly one line, `@AGENTS.md`, so every Claude Code version loads the same rules instead of a second copy that drifts. Required content of `AGENTS.md`:
 
 - Who I am: `{my role}` working on `{project name}` in the `{domain}` space.
 - Where to find context: "Always read `context.md` and `formats.md` before producing any deliverable. Check `decisions.md` for past decisions before proposing new ones."
 - Communication rules: respond in the language I write in; be concise; no fluff; ask before assuming.
 - Output rules: follow `formats.md` strictly for every deliverable it covers. For business analyst and product owner work that means: no implementation details in user stories; no test cases in user stories (separate step); apply INVEST to every story.
 - Update rules: after any significant working session, propose updates to `context.md` and `decisions.md`. Show me the diff first, don't update silently.
+- Skills rule: `skills/` is the canonical home for agent skills, one folder per skill with a `SKILL.md`. When a skill is added there, link it to where the current tool loads skills (`.agents/skills/` for Codex and Cursor, `.claude/skills/` for Claude Code), or copy it if a link does not work. Edit skills only in `skills/`.
 
 ### context.md
 
@@ -375,7 +377,25 @@ Codex supports MCP. Offer the same shortlist as the Claude Code section (Notion,
 
 ### 5e. Model defaults
 
-For opening shots default to `gpt-5.5` on `xhigh` reasoning in fast mode. For polishing and bulk editing, drop to a cheaper tier. Mention this in your final summary.
+For opening shots use the strongest model the model picker offers, with high reasoning. For polishing and bulk editing, drop to a cheaper tier. Model names change every few months, so read them from the picker, not from this file. Mention this in your final summary.
+
+**If you are Cursor:**
+
+### 5a. Inventory Cursor customization
+
+Check the project `AGENTS.md` you created in Step 3 (Cursor reads it), any `.cursor/rules/`, and skills in `.agents/skills/`, `.cursor/skills/`, and `.claude/skills/`. Report what's configured.
+
+### 5b. Custom rules / skills
+
+Do NOT generate anything custom yet. After two or three working sessions, offer to look at what we actually did and propose skills for what repeats, saved in `skills/` and linked per the skills rule. Generate them with my approval only.
+
+### 5c. MCP servers (optional, ask first)
+
+Cursor supports MCP. Offer the same shortlist as the Claude Code section (Notion, GitHub, Calendar) with Cursor's current config location. Don't install without my OK.
+
+### 5d. Model defaults
+
+Same as Codex: the strongest model in the picker for opening shots, a cheaper one for polishing. Mention this in your final summary.
 
 **If you are something else:** report what you are and what equivalents are available (plugin manager? skill packs? sub-agent support? MCP?), then ask how to proceed before doing anything.
 
