@@ -1031,6 +1031,23 @@ const renderBlock = (b, t) => {
 
 /* ---------- State ---------- */
 
+// With site data blocked every localStorage access throws and the Playbook would
+// not render at all. Fall back to an in-memory store for this visit.
+(() => {
+  try { window.localStorage.getItem(KEY_LANG); return; } catch (_) { /* blocked */ }
+  const mem = new Map();
+  try {
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      value: {
+        getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+        setItem: (k, v) => { mem.set(k, String(v)); },
+        removeItem: (k) => { mem.delete(k); },
+      },
+    });
+  } catch (_) { /* leave it; nothing better to do */ }
+})();
+
 const urlLang = new URLSearchParams(location.search).get("lang");
 let lang = (urlLang === "en" || urlLang === "ru") ? urlLang : (localStorage.getItem(KEY_LANG) || "ru");
 let current = normalizeChapterId(localStorage.getItem(KEY_CURRENT));
